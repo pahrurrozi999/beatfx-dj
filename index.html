@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#090812" name="theme-color"/>
-<title>BEATFX DJ v2.3 — Preview First / Avee Wave Test</title>
+<title>BEATFX DJ v2.4 — Dual Band Wave + Live Music Cards</title>
 <style>
 :root{--bg:#080711;--panel:#121020;--panel2:#19152b;--line:#30264c;--purple:#9b55ff;--blue:#19c8ff;--pink:#ff42c8;--muted:#aaa4bd;--white:#f8f6ff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#29205a 0%,var(--bg) 48%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
@@ -14,7 +14,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
 .section{margin-top:27px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:13px}.section h3{font-size:17px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
 .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.quick button{min-height:82px;text-align:left;padding:13px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#1a1530,#100f1b);color:#fff}.quick b{display:block;font-size:13px;margin-top:7px}.quick i{font-style:normal;font-size:21px;color:#c69bff}
 .templates{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.template{border:1px solid var(--line);border-radius:17px;background:#12101f;padding:10px;text-align:left;color:#fff;min-width:0}.template.active{border-color:var(--blue);box-shadow:0 0 0 1px #19c8ff55,0 0 22px #19c8ff22}.art{height:115px;border-radius:12px;display:grid;place-items:center;overflow:hidden;position:relative;background:radial-gradient(circle at center,#372064,#090914 70%)}.art.glass{background:linear-gradient(135deg,#5b5a67,#15131d 55%,#2b1c42)}.art.reflection{background:linear-gradient(#100b1c,#25132b 65%,#8c4a27)}.art.neon{background:radial-gradient(circle,#00536a,#10102d 65%)}.music-card{width:78%;height:68px;border:1px solid #ffffff80;border-radius:12px;background:#ffffff18;backdrop-filter:blur(8px);padding:10px;box-shadow:0 0 22px #8e50ff55}.bars{height:23px;display:flex;align-items:center;gap:3px;justify-content:center}.bars i{width:3px;border-radius:5px;background:linear-gradient(#29d9ff,#ba5cff);height:var(--h)}.art-label{font-size:10px;color:#fff;margin-top:5px}.template strong{display:block;font-size:13px;margin:9px 2px 2px}.template small{color:var(--muted);font-size:11px;margin-left:2px}
-.workspace{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}.preview,.controls{background:#11101d;border:1px solid var(--line);border-radius:18px;padding:14px}.preview-screen{aspect-ratio:16/9;min-height:190px;border-radius:13px;background:radial-gradient(circle at 50% 55%,#28125b,#080711 68%);display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid #3d2c63}.preview-screen canvas{position:absolute;inset:0;width:100%;height:100%}.preview-info{position:relative;z-index:1;text-align:center;text-shadow:0 2px 10px #000}.preview-info b{display:block;font-size:clamp(14px,2vw,22px)}.preview-info small{color:#c6b8e8}.control-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.file-label{display:inline-flex;align-items:center;justify-content:center;border:1px solid #51436f;background:#1a1630;padding:10px 13px;border-radius:11px;font-size:12px;font-weight:700}.file-label input{display:none}.track{margin-top:12px;color:var(--muted);font-size:12px}.track audio{width:100%;height:35px;margin-top:6px}.controls label{display:block;color:#c8c0d8;font-size:12px;margin:13px 0 6px}.controls input[type=text]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#090812;color:white}.controls input[type=color]{width:100%;height:38px;background:#090812;border:1px solid var(--line);border-radius:9px}.hint{font-size:11px;color:var(--muted);line-height:1.5}.effect-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#11101d}.effect-controls label{display:flex;align-items:center;gap:8px;margin:0;color:#d8d1e8;font-size:12px}.effect-controls input[type=range]{width:120px;accent-color:var(--purple)}.effect-status{font-size:11px;color:var(--muted)}.effect-active{border-color:var(--purple)!important;box-shadow:0 0 18px #9b55ff33}.footer{text-align:center;color:#77718a;font-size:11px;margin-top:28px}
+.workspace{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}.preview,.controls{background:#11101d;border:1px solid var(--line);border-radius:18px;padding:14px}.preview-screen{aspect-ratio:16/9;min-height:190px;border-radius:13px;background:radial-gradient(circle at 50% 55%,#28125b,#080711 68%);display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid #3d2c63}.preview-screen canvas{position:absolute;inset:0;width:100%;height:100%}.live-music-card{display:none;position:absolute;z-index:3;left:10%;right:10%;top:50%;transform:translateY(-50%);min-height:74px;padding:12px 16px;border:1px solid #ffffff88;border-radius:15px;background:#ffffff1c;backdrop-filter:blur(12px);box-shadow:0 0 24px #9b55ff66;text-align:center;pointer-events:none}.live-music-card.show{display:block}.live-music-card b{display:block;font-size:clamp(12px,2.3vw,19px);letter-spacing:.6px}.live-music-card small{display:block;color:#ded7f5;font-size:10px;margin-top:3px}.live-card-bars{height:25px;display:flex;align-items:center;justify-content:center;gap:4px;margin-top:5px}.live-card-bars i{width:4px;height:var(--h);border-radius:4px;background:linear-gradient(#27eaff,#b64fff,#ff4cc9);box-shadow:0 0 7px #9b55ff}.preview-info{position:relative;z-index:1;text-align:center;text-shadow:0 2px 10px #000}.preview-info b{display:block;font-size:clamp(14px,2vw,22px)}.preview-info small{color:#c6b8e8}.control-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.file-label{display:inline-flex;align-items:center;justify-content:center;border:1px solid #51436f;background:#1a1630;padding:10px 13px;border-radius:11px;font-size:12px;font-weight:700}.file-label input{display:none}.track{margin-top:12px;color:var(--muted);font-size:12px}.track audio{width:100%;height:35px;margin-top:6px}.controls label{display:block;color:#c8c0d8;font-size:12px;margin:13px 0 6px}.controls input[type=text]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#090812;color:white}.controls input[type=color]{width:100%;height:38px;background:#090812;border:1px solid var(--line);border-radius:9px}.hint{font-size:11px;color:var(--muted);line-height:1.5}.effect-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#11101d}.effect-controls label{display:flex;align-items:center;gap:8px;margin:0;color:#d8d1e8;font-size:12px}.effect-controls input[type=range]{width:120px;accent-color:var(--purple)}.effect-status{font-size:11px;color:var(--muted)}.effect-active{border-color:var(--purple)!important;box-shadow:0 0 18px #9b55ff33}.footer{text-align:center;color:#77718a;font-size:11px;margin-top:28px}
 .viz-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
 .viz-template{padding:9px;text-align:left;color:#f8f6ff;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#171329,#0e0d18);min-width:0;transition:border-color .18s,box-shadow .18s,transform .18s}
 .viz-template:active{transform:scale(.985)}
@@ -201,7 +201,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
 <div class="section-head"><h3>Live Studio Preview</h3><span id="selectedTemplate">Neon Bass Circle</span></div>
 <div class="workspace">
 <div class="preview">
-<div class="preview-screen"><canvas id="visualizer"></canvas><div aria-label="Movable effect layers" class="effect-layer-root" id="effectLayerRoot"></div><div class="preview-info"><b id="songTitle">BEATFX DJ</b><small id="songArtist">Upload musik untuk memulai</small></div></div>
+<div class="preview-screen"><canvas id="visualizer"></canvas><div aria-label="Movable effect layers" class="effect-layer-root" id="effectLayerRoot"></div><div class="live-music-card show" id="liveMusicCard"><b id="liveCardTitle">BEATFX DJ</b><small id="liveCardArtist">YOUR MUSIC</small><div class="live-card-bars"><i style="--h:9px"></i><i style="--h:18px"></i><i style="--h:13px"></i><i style="--h:23px"></i><i style="--h:12px"></i><i style="--h:19px"></i><i style="--h:8px"></i></div></div><div class="preview-info"><b id="songTitle">BEATFX DJ</b><small id="songArtist">Upload musik untuk memulai</small></div></div>
 <div class="control-row">
 <label class="file-label">♫ Upload Musik <input accept="audio/*" id="audioFile" type="file"/></label>
 <label class="file-label">▧ Foto Background <input accept="image/*" id="imageFile" type="file"/></label>
@@ -486,7 +486,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
 <div class="section-head"><h3>My Projects</h3><span>Local preview</span></div>
 <div class="preview"><p style="margin:0;color:var(--muted);font-size:13px">Belum ada proyek tersimpan. Sistem penyimpanan proyek akan ditambahkan pada tahap berikutnya.</p></div>
 </section>
-<div class="footer">BEATFX DJ • v2.2 • Wave Composer Editor</div>
+<div class="footer">BEATFX DJ • v2.4 • Avee-style Dual Wave + Music Cards</div>
 </div>
 <script>
 const audio = document.getElementById('audio');
@@ -553,6 +553,7 @@ let trebleColorIndex = 0;
 let currentBassColor = bassPalette[0];
 let currentMidColor = midPalette[0];
 let currentTrebleColor = treblePalette[0];
+let activeMusicCard = 'Glass Music';
 
 let effectLayers = [];
 let selectedLayerId = null;
@@ -1289,6 +1290,41 @@ function shadeWaveColor(hex, amount) {
   return `rgb(${r},${g},${b})`;
 }
 
+function drawMidImpactWave(innerBase, bands, now) {
+  if (!midEffectEnabled) return;
+  const pulse = clamp(midWavePulse * 1.18 + bands.mid * 0.12, 0, 1.25);
+  if (pulse < 0.035) return;
+  const TAU = Math.PI * 2;
+  const outer = innerBase + 25 + pulse * 30;
+  const band = 7 + pulse * 13;
+  const points = 180;
+  const phase = now * 0.0011;
+  const color = currentMidColor || '#ff42c8';
+  const dark = shadeWaveColor(color, 0.42);
+  ctx.save();
+  // Mid frequencies form their own filled, scalloped ribbon outside the bass wave.
+  ctx.beginPath();
+  for (let i=0;i<=points;i++) {
+    const a=i/points*TAU;
+    const ripple=(Math.sin(a*7+phase)*0.52+Math.cos(a*11-phase*.7)*0.28+Math.sin(a*17+phase*.4)*0.2);
+    const r=outer + ripple*(5+pulse*9) + Math.sin(a*3-phase)*pulse*3;
+    const x=Math.cos(a)*r, y=Math.sin(a)*r*.92;
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }
+  for(let i=points;i>=0;i--) {
+    const a=i/points*TAU;
+    const ripple=(Math.sin(a*7+phase)*.52+Math.cos(a*11-phase*.7)*.28+Math.sin(a*17+phase*.4)*.2);
+    const r=outer-band + ripple*(3+pulse*5);
+    ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r*.92);
+  }
+  ctx.closePath();
+  const g=ctx.createLinearGradient(-outer,-outer,outer,outer);
+  g.addColorStop(0,'#fff2ff'); g.addColorStop(.18,color); g.addColorStop(.58,dark); g.addColorStop(1,color);
+  ctx.fillStyle=g; ctx.globalAlpha=.72+pulse*.2; ctx.shadowColor=color; ctx.shadowBlur=12+pulse*18; ctx.fill();
+  ctx.globalAlpha=.8; ctx.lineWidth=1.2; ctx.strokeStyle='#fff'; ctx.shadowBlur=5; ctx.stroke();
+  ctx.restore();
+}
+
 function drawPhotoBassCircle(radius, bands, sample, now) {
   const impact = bassImpact / 100;
   const base = radius * 0.66 * (photoSize / 72);
@@ -1307,6 +1343,7 @@ function drawPhotoBassCircle(radius, bands, sample, now) {
   } else if (bassEffectEnabled && bassImpactPulse > 0.035) {
     drawSelectedImpactStyle(selectedModel, outerBase, sample, bassImpactPulse, now);
   }
+  drawMidImpactWave(outerBase, bands, now);
 
   // The selected model is the only main visualizer silhouette.
   // Mid/treble detection and their optional effects controls remain available in
@@ -1573,13 +1610,43 @@ document.getElementById('accentInput').addEventListener('input', event => {
   accent = event.target.value;
 });
 
+function applyMusicCardTemplate(name) {
+  activeMusicCard = name;
+  const card = document.getElementById('liveMusicCard');
+  const title = document.getElementById('liveCardTitle');
+  const artist = document.getElementById('liveCardArtist');
+  card.className = 'live-music-card show';
+  card.style.transform = 'translateY(-50%)';
+  card.style.borderColor = '#ffffff88';
+  card.style.background = '#ffffff1c';
+  card.style.boxShadow = '0 0 24px #9b55ff66';
+  if (name === '3D Music Card') {
+    card.style.transform = 'translateY(-50%) perspective(500px) rotateY(-8deg)';
+    card.style.background = 'linear-gradient(120deg,#211a3dcc,#090914ee)';
+    card.style.boxShadow = '12px 15px 25px #000b,0 0 20px #8755ff66';
+  } else if (name === 'Reflection Music') {
+    card.style.borderColor = '#e6b56d';
+    card.style.background = 'linear-gradient(#180e1dcc,#4a241fcc)';
+    card.style.boxShadow = '0 12px 28px #ff9e3b77';
+  } else if (name === 'DJ Neon Card') {
+    card.style.borderColor = '#31eaff';
+    card.style.background = '#071b2ddd';
+    card.style.boxShadow = '0 0 28px #00cfffaa,inset 0 0 18px #00cfff33';
+  }
+  title.textContent = document.getElementById('titleInput').value || 'BEATFX DJ';
+  artist.textContent = document.getElementById('artistInput').value || 'YOUR MUSIC';
+  document.getElementById('selectedTemplate').textContent = name;
+}
 document.querySelectorAll('.template').forEach(button => {
   button.addEventListener('click', () => {
     document.querySelectorAll('.template').forEach(item => item.classList.remove('active'));
     button.classList.add('active');
-    document.getElementById('selectedTemplate').textContent = button.dataset.template;
+    applyMusicCardTemplate(button.dataset.template);
   });
 });
+document.getElementById('titleInput').addEventListener('input', event => { document.getElementById('liveCardTitle').textContent = event.target.value || 'BEATFX DJ'; });
+document.getElementById('artistInput').addEventListener('input', event => { document.getElementById('liveCardArtist').textContent = event.target.value || 'YOUR MUSIC'; });
+applyMusicCardTemplate('Glass Music');
 
 document.querySelectorAll('[data-jump]').forEach(button => {
   button.addEventListener('click', () => {
