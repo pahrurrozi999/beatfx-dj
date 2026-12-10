@@ -198,10 +198,10 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
 <p>Buat visualizer musik, Music Card, dan efek DJ yang bergerak mengikuti irama lagu.</p>
 <button class="primary" id="startBtn">＋ Buat Proyek Baru</button>
 </section><section class="section" id="workspace">
-<div class="section-head"><h3>Live Studio Preview</h3><span id="selectedTemplate">Neon Bass Circle</span></div>
+<div class="section-head"><h3>Live Studio Preview</h3><span id="selectedTemplate">Belum memilih Music Card</span></div>
 <div class="workspace">
 <div class="preview">
-<div class="preview-screen"><canvas id="visualizer"></canvas><div aria-label="Movable effect layers" class="effect-layer-root" id="effectLayerRoot"></div><div class="live-music-card show" id="liveMusicCard"><b id="liveCardTitle">BEATFX DJ</b><small id="liveCardArtist">YOUR MUSIC</small><div class="live-card-bars"><i style="--h:9px"></i><i style="--h:18px"></i><i style="--h:13px"></i><i style="--h:23px"></i><i style="--h:12px"></i><i style="--h:19px"></i><i style="--h:8px"></i></div></div><div class="preview-info"><b id="songTitle">BEATFX DJ</b><small id="songArtist">Upload musik untuk memulai</small></div></div>
+<div class="preview-screen"><canvas id="visualizer"></canvas><div aria-label="Movable effect layers" class="effect-layer-root" id="effectLayerRoot"></div><div class="live-music-card" id="liveMusicCard"><b id="liveCardTitle">BEATFX DJ</b><small id="liveCardArtist">YOUR MUSIC</small><div class="live-card-bars"><i style="--h:9px"></i><i style="--h:18px"></i><i style="--h:13px"></i><i style="--h:23px"></i><i style="--h:12px"></i><i style="--h:19px"></i><i style="--h:8px"></i></div></div><div class="preview-info"><b id="songTitle">BEATFX DJ</b><small id="songArtist">Upload musik untuk memulai</small></div></div>
 <div class="control-row">
 <label class="file-label">♫ Upload Musik <input accept="audio/*" id="audioFile" type="file"/></label>
 <label class="file-label">▧ Foto Background <input accept="image/*" id="imageFile" type="file"/></label>
@@ -231,7 +231,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
 <section class="section" id="templates">
 <div class="section-head"><h3>Music Card Templates</h3><span>4 gaya awal</span></div>
 <div class="templates">
-<button class="template active" data-template="Glass Music"><div class="art glass"><div class="music-card"><div style="font-size:10px">♫   YOUR MUSIC</div><div class="bars"><i style="--h:9px"></i><i style="--h:18px"></i><i style="--h:13px"></i><i style="--h:22px"></i><i style="--h:11px"></i><i style="--h:19px"></i><i style="--h:8px"></i></div></div></div><strong>Glass Music</strong><small>Transparan seperti kaca</small></button>
+<button class="template" data-template="Glass Music"><div class="art glass"><div class="music-card"><div style="font-size:10px">♫   YOUR MUSIC</div><div class="bars"><i style="--h:9px"></i><i style="--h:18px"></i><i style="--h:13px"></i><i style="--h:22px"></i><i style="--h:11px"></i><i style="--h:19px"></i><i style="--h:8px"></i></div></div></div><strong>Glass Music</strong><small>Transparan seperti kaca</small></button>
 <button class="template" data-template="3D Music Card"><div class="art"><div class="music-card" style="transform:perspective(300px) rotateY(-9deg);box-shadow:0 12px 24px #000"><div style="font-size:10px">◉   3D MUSIC</div><div class="bars"><i style="--h:8px"></i><i style="--h:20px"></i><i style="--h:15px"></i><i style="--h:24px"></i><i style="--h:12px"></i><i style="--h:19px"></i></div></div></div><strong>3D Music Card</strong><small>Kartu musik melayang</small></button>
 <button class="template" data-template="Reflection Music"><div class="art reflection"><div class="music-card" style="border-color:#e6b56d;background:#180e1dcc;box-shadow:0 10px 25px #ff9e3b55"><div style="font-size:10px;text-align:center">REFLECTION</div><div class="bars"><i style="--h:8px"></i><i style="--h:20px"></i><i style="--h:15px"></i><i style="--h:24px"></i><i style="--h:12px"></i><i style="--h:19px"></i></div></div></div><strong>Reflection Music</strong><small>Efek pantulan cahaya</small></button>
 <button class="template" data-template="DJ Neon Card"><div class="art neon"><div class="music-card" style="border-color:#31eaff;box-shadow:0 0 25px #00cfff88"><div style="font-size:10px;color:#9ff5ff;text-align:center">DJ NEON</div><div class="bars"><i style="--h:8px"></i><i style="--h:20px"></i><i style="--h:15px"></i><i style="--h:24px"></i><i style="--h:12px"></i><i style="--h:19px"></i></div></div></div><strong>DJ Neon Card</strong><small>Neon biru dan cyan</small></button>
@@ -553,7 +553,7 @@ let trebleColorIndex = 0;
 let currentBassColor = bassPalette[0];
 let currentMidColor = midPalette[0];
 let currentTrebleColor = treblePalette[0];
-let activeMusicCard = 'Glass Music';
+let activeMusicCard = null;
 
 let effectLayers = [];
 let selectedLayerId = null;
@@ -1661,7 +1661,7 @@ document.querySelectorAll('.template').forEach(button => {
 });
 document.getElementById('titleInput').addEventListener('input', event => { document.getElementById('liveCardTitle').textContent = event.target.value || 'BEATFX DJ'; });
 document.getElementById('artistInput').addEventListener('input', event => { document.getElementById('liveCardArtist').textContent = event.target.value || 'YOUR MUSIC'; });
-applyMusicCardTemplate('Glass Music');
+
 
 document.querySelectorAll('[data-jump]').forEach(button => {
   button.addEventListener('click', () => {
