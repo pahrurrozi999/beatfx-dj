@@ -517,7 +517,8 @@ let trebleSparkPulse = 0;
 let drumImpactPulse = 0;
 let drumTransientLevel = 0;
 let previousDrumTransient = 0;
-let drumAverage = 0.025;
+let previousDrumSpectrum = null;
+let drumAverage = 0.0012;
 let lastDrumAt = 0;
 let currentDrumColor = '#35f5e6';
 const drumPalette = ['#35f5e6', '#54a8ff', '#b5ff36', '#ff4bd8'];
@@ -1301,37 +1302,116 @@ function shadeWaveColor(hex, amount) {
 }
 
 function drawMidImpactWave(innerBase, bands, now) {
-  if (!midEffectEnabled) return;
-  const pulse = clamp(midWavePulse * 1.18 + bands.mid * 0.12, 0, 1.25);
+  // MID: smooth, filled ribbon with its own mid-band pulse and color.
+  const pulse = clamp(midWavePulse, 0, 1.35);
   if (pulse < 0.035) return;
-  const TAU = Math.PI * 2;
-  const outer = innerBase + 25 + pulse * 30;
-  const band = 7 + pulse * 13;
-  const points = 180;
-  const phase = now * 0.0011;
+  const points = 160;
+  const phase = now * 0.00105;
   const color = currentMidColor || '#ff42c8';
-  const dark = shadeWaveColor(color, 0.42);
+  const dark = shadeWaveColor(color, 0.40);
+  const outer = innerBase + 45 + pulse * 3.5;
+  const thickness = 5 + pulse * 3.5;
   ctx.save();
-  // Mid frequencies form their own filled, scalloped ribbon outside the bass wave.
   ctx.beginPath();
-  for (let i=0;i<=points;i++) {
-    const a=i/points*TAU;
-    const ripple=(Math.sin(a*7+phase)*0.52+Math.cos(a*11-phase*.7)*0.28+Math.sin(a*17+phase*.4)*0.2);
-    const r=outer + ripple*(5+pulse*9) + Math.sin(a*3-phase)*pulse*3;
-    const x=Math.cos(a)*r, y=Math.sin(a)*r*.92;
-    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  for (let i = 0; i <= points; i++) {
+    const a = i / points * Math.PI * 2;
+    const ripple = Math.sin(a * 9 + phase) * 0.58 +
+                   Math.cos(a * 13 - phase * 0.72) * 0.27 +
+                   Math.sin(a * 5 + phase * 0.4) * 0.15;
+    const r = outer + ripple * (2.5 + pulse * 3.2);
+    if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+    else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
   }
-  for(let i=points;i>=0;i--) {
-    const a=i/points*TAU;
-    const ripple=(Math.sin(a*7+phase)*.52+Math.cos(a*11-phase*.7)*.28+Math.sin(a*17+phase*.4)*.2);
-    const r=outer-band + ripple*(3+pulse*5);
-    ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r*.92);
+  for (let i = points; i >= 0; i--) {
+    const a = i / points * Math.PI * 2;
+    const ripple = Math.sin(a * 9 + phase) * 0.58 +
+                   Math.cos(a * 13 - phase * 0.72) * 0.27 +
+                   Math.sin(a * 5 + phase * 0.4) * 0.15;
+    const r = outer - thickness + ripple * (1.6 + pulse * 1.7);
+    ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
   }
   ctx.closePath();
-  const g=ctx.createLinearGradient(-outer,-outer,outer,outer);
-  g.addColorStop(0,'#fff2ff'); g.addColorStop(.18,color); g.addColorStop(.58,dark); g.addColorStop(1,color);
-  ctx.fillStyle=g; ctx.globalAlpha=.72+pulse*.2; ctx.shadowColor=color; ctx.shadowBlur=12+pulse*18; ctx.fill();
-  ctx.globalAlpha=.8; ctx.lineWidth=1.2; ctx.strokeStyle='#fff'; ctx.shadowBlur=5; ctx.stroke();
+  const gradient = ctx.createLinearGradient(-outer, -outer, outer, outer);
+  gradient.addColorStop(0, '#ffffff');
+  gradient.addColorStop(0.22, color);
+  gradient.addColorStop(0.72, dark);
+  gradient.addColorStop(1, color);
+  ctx.fillStyle = gradient;
+  ctx.globalAlpha = 0.76;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 8 + pulse * 13;
+  ctx.fill();
+  ctx.globalAlpha = 0.78;
+  ctx.lineWidth = 1;
+  ctx.strokeStyle = '#ffffff';
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawDrumImpactWave(innerBase, now) {
+  // DRUM: sharper scalloped ring, driven only by the independent drum onset pulse.
+  const pulse = clamp(drumImpactPulse, 0, 1.5);
+  if (pulse < 0.035) return;
+  const points = 192;
+  const color = currentDrumColor || '#35f5e6';
+  const outerBase = innerBase + 56 + pulse * 3;
+  const innerBaseRing = outerBase - (5 + pulse * 2.5);
+  const phase = now * 0.0038;
+  ctx.save();
+  ctx.beginPath();
+  for (let i = 0; i <= points; i++) {
+    const a = i / points * Math.PI * 2;
+    const kickPeaks = Math.pow(Math.max(0, Math.sin(a * 8 + phase)), 8);
+    const snarePeaks = Math.pow(Math.max(0, Math.cos(a * 13 - phase * 0.7)), 9);
+    const peak = (kickPeaks * 0.62 + snarePeaks * 0.38) * (7 + pulse * 10);
+    const r = outerBase + peak;
+    if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+    else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  for (let i = points; i >= 0; i--) {
+    const a = i / points * Math.PI * 2;
+    const r = innerBaseRing + Math.sin(a * 8 + phase) * pulse * 1.1;
+    ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.globalAlpha = 0.60 + pulse * 0.20;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 12 + pulse * 16;
+  ctx.fill();
+  ctx.globalAlpha = 0.9;
+  ctx.lineWidth = 1.25 + pulse * 0.45;
+  ctx.strokeStyle = '#ffffff';
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawTrebleSparkWave(innerBase, now) {
+  // TREBLE: short, bright outward ticks; a separate quick response from high frequencies.
+  const pulse = clamp(trebleSparkPulse, 0, 1.35);
+  if (pulse < 0.035) return;
+  const color = currentTrebleColor || '#c7ff50';
+  const count = 44;
+  const inner = innerBase + 67;
+  const phase = now * 0.0024;
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = color;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 8 + pulse * 13;
+  ctx.lineWidth = 1.4 + pulse * 0.7;
+  ctx.globalAlpha = 0.5 + pulse * 0.38;
+  for (let i = 0; i < count; i++) {
+    const a = i / count * Math.PI * 2;
+    const variation = 0.5 + 0.5 * Math.sin(i * 2.41 + phase);
+    const length = 2.5 + variation * (3 + pulse * 5.5);
+    const r1 = inner + (i % 2 ? 0 : 1.5);
+    const r2 = r1 + length;
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
+    ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
+    ctx.stroke();
+  }
   ctx.restore();
 }
 
@@ -1379,38 +1459,10 @@ function drawPhotoBassCircle(radius, bands, sample, now) {
   ctx.fill();
   ctx.restore();
 
-  // Independent DRUM layer: a short, sharper outer pulse with its own color.
-  if (drumImpactPulse > 0.025) {
-    const drumPulse = drumImpactPulse;
-    const drumBase = pulseRadius + 47;
-    const drumColor = currentDrumColor;
-    ctx.save();
-    ctx.beginPath();
-    const drumPoints = 144;
-    for (let i = 0; i <= drumPoints; i++) {
-      const a = (i / drumPoints) * Math.PI * 2;
-      const kickShape = Math.pow(Math.max(0, Math.sin(a * 8 + now * 0.006)), 5);
-      const snareShape = Math.pow(Math.max(0, Math.cos(a * 5 - now * 0.004)), 7);
-      const spike = (kickShape * 0.68 + snareShape * 0.32) * (7 + drumPulse * 23);
-      const ripple = Math.sin(a * 17 + now * 0.002) * (2 + drumPulse * 3);
-      const r = drumBase + spike + ripple;
-      const x = Math.cos(a) * r;
-      const y = Math.sin(a) * r;
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    ctx.closePath();
-    ctx.globalAlpha = 0.28 + drumPulse * 0.48;
-    ctx.fillStyle = drumColor;
-    ctx.shadowColor = drumColor;
-    ctx.shadowBlur = 10 + drumPulse * 22;
-    ctx.fill();
-    ctx.globalAlpha = 0.9;
-    ctx.lineWidth = 1.5 + drumPulse * 1.3;
-    ctx.strokeStyle = '#ffffff';
-    ctx.shadowBlur = 7 + drumPulse * 12;
-    ctx.stroke();
-    ctx.restore();
-  }
+  // Independent impact layers. They do not alter the filled Bass waveform above.
+  drawMidImpactWave(pulseRadius, bands, now);
+  drawDrumImpactWave(pulseRadius, now);
+  drawTrebleSparkWave(pulseRadius, now);
 
   // Center photo uses the same pulse radius as the reference code.
   ctx.save();
@@ -1431,38 +1483,42 @@ function drawPhotoBassCircle(radius, bands, sample, now) {
 
 function detectDrumTransient(now) {
   if (!analyser || !frequencyData || audio.paused) {
-    drumTransientLevel *= 0.82;
-    previousDrumTransient *= 0.88;
-    drumAverage *= 0.96;
+    drumAverage = Math.max(0.0008, drumAverage * 0.97);
+    previousDrumSpectrum = null;
+    drumImpactPulse *= 0.92;
     return false;
   }
 
-  // Focus on the attack-rich upper low/mid and high range, not the deepest Bass bins.
+  // Spectral flux from upper low/mid through treble; sub-bass is excluded so
+  // a sustained Bass note does not automatically drive the Drum layer.
   const binHz = audioContext.sampleRate / analyser.fftSize;
-  const first = Math.max(2, Math.floor(180 / binHz));
-  const last = Math.min(frequencyData.length - 1, Math.ceil(5200 / binHz));
-  let sum = 0, count = 0;
-  for (let i = first; i <= last; i++) {
-    sum += frequencyData[i] / 255;
-    count++;
+  const first = Math.max(1, Math.floor(170 / binHz));
+  const last = Math.min(frequencyData.length - 1, Math.ceil(7600 / binHz));
+
+  if (!previousDrumSpectrum || previousDrumSpectrum.length !== frequencyData.length) {
+    previousDrumSpectrum = new Uint8Array(frequencyData);
+    return false;
   }
 
-  const raw = count ? sum / count : 0;
-  drumTransientLevel += (raw - drumTransientLevel) * (raw > drumTransientLevel ? 0.72 : 0.24);
-  drumAverage += (drumTransientLevel - drumAverage) * 0.035;
-  const rise = drumTransientLevel - previousDrumTransient;
-  const threshold = Math.max(0.035, drumAverage * 1.32);
+  let positiveFlux = 0;
+  let bins = 0;
+  for (let i = first; i <= last; i++) {
+    const rise = frequencyData[i] - previousDrumSpectrum[i];
+    if (rise > 3) positiveFlux += rise / 255;
+    bins++;
+  }
+  previousDrumSpectrum.set(frequencyData);
 
-  const hit = drumTransientLevel > threshold &&
-              rise > 0.018 &&
-              now - lastDrumAt > 145;
-  previousDrumTransient = drumTransientLevel * 0.72 + previousDrumTransient * 0.28;
+  const onset = bins ? positiveFlux / bins : 0;
+  drumAverage += (onset - drumAverage) * (onset > drumAverage ? 0.075 : 0.012);
+  const threshold = Math.max(0.0015, drumAverage * 1.62);
+  const hit = onset > threshold && onset - drumAverage > 0.00055 && now - lastDrumAt > 125;
 
   if (hit) {
     lastDrumAt = now;
     drumColorIndex = (drumColorIndex + 1) % drumPalette.length;
     currentDrumColor = drumPalette[drumColorIndex];
-    drumImpactPulse = Math.max(drumImpactPulse, clamp(0.58 + rise * 8.5, 0.58, 1.35));
+    drumImpactPulse = Math.max(drumImpactPulse, clamp(0.68 + (onset - threshold) * 90, 0.68, 1.42));
   }
   return hit;
 }
@@ -1507,7 +1563,7 @@ function draw() {
   bassImpactPulse *= Math.exp(-delta / 145);
   midWavePulse *= Math.exp(-delta / 225);
   trebleSparkPulse *= Math.exp(-delta / 90);
-  drumImpactPulse *= Math.exp(-delta / 105);
+  drumImpactPulse *= Math.exp(-delta / 205);
   const bandStatus = document.getElementById('bandStatus');
   if (bandStatus && !audio.paused) bandStatus.textContent = `Bass ${Math.round(bands.bass*100)}% · Mid ${Math.round(bands.mid*100)}% · Treble ${Math.round(bands.treble*100)}%`;
 
@@ -1656,6 +1712,7 @@ fileInput.addEventListener('change', event => {
   midEnergy = 0; midAverage = 0.035; previousMidEnergy = 0;
   trebleEnergy = 0; trebleAverage = 0.025; previousTrebleEnergy = 0;
   beatPulse = 0; bassImpactPulse = 0; midWavePulse = 0; trebleSparkPulse = 0;
+  drumImpactPulse = 0; drumAverage = 0.0012; previousDrumSpectrum = null;
   document.getElementById('bandStatus').textContent = 'Audio bands: siap menganalisis';
 });
 
