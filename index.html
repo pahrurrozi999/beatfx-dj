@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#090812" name="theme-color"/>
-<title>BEATFX DJ v2.5 — Vivu Blob & Aura Visualizer</title>
+<title>BEATFX DJ v2.7 — Vivu Tri-Lobe Shield & Rim Glow</title>
 <style>
 :root{--bg:#080711;--panel:#121020;--panel2:#19152b;--line:#30264c;--purple:#9b55ff;--blue:#19c8ff;--pink:#ff42c8;--muted:#aaa4bd;--white:#f8f6ff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#29205a 0%,var(--bg) 48%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
@@ -194,7 +194,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
 <p>Buat visualizer musik, Music Card, dan efek DJ yang bergerak mengikuti irama lagu.</p>
 <button class="primary" id="startBtn">＋ Buat Proyek Baru</button>
 </section><section class="section" id="workspace">
-<div class="section-head"><h3>Live Studio Preview</h3><span id="selectedTemplate">Vivu Blob Aura</span></div>
+<div class="section-head"><h3>Live Studio Preview</h3><span id="selectedTemplate">Vivu Tri-Lobe Shield</span></div>
 <div class="workspace">
 <div class="preview">
 <div class="preview-screen"><canvas id="visualizer"></canvas><div aria-label="Movable effect layers" class="effect-layer-root" id="effectLayerRoot"></div><div class="live-music-card" id="liveMusicCard"><b id="liveCardTitle">BEATFX DJ</b><small id="liveCardArtist">YOUR MUSIC</small><div class="live-card-bars"><i style="--h:9px"></i><i style="--h:18px"></i><i style="--h:13px"></i><i style="--h:23px"></i><i style="--h:12px"></i><i style="--h:19px"></i><i style="--h:8px"></i></div></div><div class="preview-info"><b id="songTitle">BEATFX DJ</b><small id="songArtist">Upload musik untuk memulai</small></div></div>
@@ -210,8 +210,8 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
 <h3 style="margin:2px 0 8px;font-size:15px">Pengaturan Music Card &amp; Visualizer</h3>
 <label for="titleInput">Judul lagu</label><input id="titleInput" placeholder="Judul lagu" type="text" value="BEATFX DJ"/>
 <label for="artistInput">Nama penyanyi</label><input id="artistInput" placeholder="Nama penyanyi" type="text" value="Your Artist"/>
-<label for="accentInput">Warna visualizer</label><input id="accentInput" type="color" value="#19e6ff"/>
-<p class="hint" id="visualizerHint">Gaya Vivu Blob Aura: kelopak/gelombang lembut melingkari foto tengah dengan aura neon cyan &amp; magenta.</p>
+<label for="accentInput">Warna visualizer</label><input id="accentInput" type="color" value="#9b55ff"/>
+<p class="hint" id="visualizerHint">Vivu Tri-Lobe Shield: selubung hitam memeluk tepi foto lingkaran, melebar menjadi 3 cuping (kiri-atas, kanan-atas, bawah) dengan garis tepi neon.</p>
 </div>
 </div>
 </section>
@@ -240,8 +240,8 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
 </div>
 <div class="viz-gallery" id="visualizerTemplateGallery">
 <button class="viz-template active" data-viz-shape="circle" data-viz-template="photo-bass-circle" type="button">
-<div class="viz-thumb"><span class="mini-ring" style="width:66px;height:66px;border-color:#19e6ff;box-shadow:0 0 12px #19e6ff,0 0 22px #ff42c8"></span><span style="position:absolute;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#7a5b9c,#1b8caa);border:2px solid #fff9"></span></div>
-<strong>Vivu Blob Aura</strong><small>Kelopak blob neon mengitari foto tengah</small>
+<div class="viz-thumb"><span class="mini-ring" style="width:66px;height:66px;border-color:#a855ff;box-shadow:0 0 14px #a855ff"></span><span style="position:absolute;width:38px;height:38px;border-radius:50%;background:#0a0814;border:2px solid #d5b3ff"></span></div>
+<strong>Vivu Tri-Lobe Shield</strong><small>Selubung hitam 3 cuping + garis tepi neon</small>
 </button>
 <button class="viz-template" data-viz-shape="circle" data-viz-template="neon-circle" type="button">
 <div class="viz-thumb"><span class="mini-ring"></span></div>
@@ -280,7 +280,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
 <strong>Heart Pulse</strong><small>Bentuk hati yang berdenyut</small>
 </button>
 </div>
-<div class="viz-gallery-status" id="visualizerTemplateStatus">Template aktif: Vivu Blob Aura</div>
+<div class="viz-gallery-status" id="visualizerTemplateStatus">Template aktif: Vivu Tri-Lobe Shield</div>
 </section>
 
 <div aria-hidden="true" class="editor-overlay" id="editorOverlay">
@@ -306,7 +306,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
 <div class="editor-panel-body">
 <div class="impact-style-grid" id="impactStylePicker">
 <button aria-pressed="true" class="impact-style-btn active" data-impact-style="layered-wave" type="button">
-<span class="impact-style-art layered-wave-art"></span><b>Vivu Blob Wave</b><small>Gelombang blob lembut ala Vivu</small>
+<span class="impact-style-art layered-wave-art"></span><b>Vivu Tri-Lobe Shield</b><small>Selubung hitam 3 cuping ala Vivu</small>
 </button>
 <button aria-pressed="false" class="impact-style-btn" data-impact-style="neon-petals" type="button">
 <span class="impact-style-art petals-art"></span><b>3D Petal Crown</b><small>Kelopak 3D berlapis metalik</small>
@@ -339,7 +339,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
 <div class="impact-color-controls">
 <label for="effectColorPalette">Warna efek
               <select id="effectColorPalette">
-<option value="rainbow">Vivu Cyan &amp; Pink</option>
+<option value="rainbow">Vivu Purple &amp; Cyan</option>
 <option value="electric-blue">Electric Blue</option>
 <option value="purple-pink">Purple Pink</option>
 <option value="fire">Fire</option>
@@ -348,29 +348,29 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
 </select>
 </label>
 <label for="customEffectColor">Pilih warna sendiri
-              <input disabled="" id="customEffectColor" type="color" value="#19e6ff"/>
+              <input disabled="" id="customEffectColor" type="color" value="#9b55ff"/>
 </label>
 </div>
 <div class="premium-visual-controls">
-<label for="visualDepthInput">Kedalaman Aura <output id="visualDepthValue">75%</output>
-<input id="visualDepthInput" max="100" min="20" type="range" value="75"/>
+<label for="visualDepthInput">Glow tepi <output id="visualDepthValue">80%</output>
+<input id="visualDepthInput" max="100" min="20" type="range" value="80"/>
 </label>
 <label for="visualRotationInput">Kecepatan gerak <output id="visualRotationValue">55%</output>
 <input id="visualRotationInput" max="100" min="0" type="range" value="55"/>
 </label>
 </div>
 <div class="wave-composer-controls">
-<label for="waveAmplitudeInput">Amplitudo blob <output id="waveAmplitudeValue">110%</output>
-<input id="waveAmplitudeInput" max="160" min="50" type="range" value="110"/>
+<label for="waveAmplitudeInput">Lebar cuping <output id="waveAmplitudeValue">115%</output>
+<input id="waveAmplitudeInput" max="160" min="50" type="range" value="115"/>
 </label>
-<label for="waveLayerCountInput">Jumlah lapisan <output id="waveLayerCountValue">4</output>
-<input id="waveLayerCountInput" max="7" min="2" type="range" value="4"/>
+<label for="waveLayerCountInput">Garis kontur <output id="waveLayerCountValue">2</output>
+<input id="waveLayerCountInput" max="5" min="1" type="range" value="2"/>
 </label>
-<label for="waveThicknessInput">Ketebalan blob <output id="waveThicknessValue">20</output>
-<input id="waveThicknessInput" max="30" min="8" type="range" value="20"/>
+<label for="waveThicknessInput">Tebal garis <output id="waveThicknessValue">18</output>
+<input id="waveThicknessInput" max="30" min="8" type="range" value="18"/>
 </label>
 </div>
-<p class="hint" id="impactStyleStatus">Model Vivu Blob Wave aktif dengan aura lembut berlapis.</p>
+<p class="hint" id="impactStyleStatus">Model Vivu Tri-Lobe Shield aktif: selubung hitam memeluk lingkaran foto &amp; melebar menjadi 3 cuping saat beat.</p>
 </div>
 </details>
 </div>
@@ -396,11 +396,11 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
 <summary>⚙ Atur Foto &amp; Intensitas Bass</summary>
 <div class="editor-panel-body photo-settings">
 <label for="photoSizeInput">Ukuran foto tengah</label>
-<input id="photoSizeInput" max="100" min="50" type="range" value="76"/>
-<p class="hint"><span id="photoSizeValue">76%</span> · Ukuran foto tengah di dalam blob visualizer.</p>
+<input id="photoSizeInput" max="100" min="50" type="range" value="78"/>
+<p class="hint"><span id="photoSizeValue">78%</span> · Ukuran foto tengah di dalam selubung Vivu.</p>
 <label for="bassImpactInput">Kekuatan efek bass</label>
-<input id="bassImpactInput" max="150" min="0" type="range" value="100"/>
-<p class="hint"><span id="bassImpactValue">100%</span> · Mengatur mekarnya kelopak blob mengikuti beat.</p>
+<input id="bassImpactInput" max="150" min="0" type="range" value="105"/>
+<p class="hint"><span id="bassImpactValue">105%</span> · Mengatur mekarnya 3 cuping saat hentakan bass.</p>
 </div>
 </details>
 </div>
@@ -445,9 +445,9 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
 <summary>♫ Efek Tambahan (Opsional)</summary>
 <div class="editor-panel-body">
 <div class="band-options">
-<label class="band-option"><input checked="" id="bassEffectToggle" type="checkbox"/> <span><b>Bass / Kick Impact</b><br/><small class="hint">Kelopak blob mekar lembut saat kick/bass muncul.</small></span></label>
-<label class="band-option"><input checked="" id="midEffectToggle" type="checkbox"/> <span><b>Mid Wave</b><br/><small class="hint">Gelombang kedua bergoyang secara terpisah.</small></span></label>
-<label class="band-option"><input checked="" id="trebleEffectToggle" type="checkbox"/> <span><b>Treble Sparks</b><br/><small class="hint">Percikan kecil muncul saat frekuensi tinggi terdengar.</small></span></label>
+<label class="band-option"><input checked="" id="bassEffectToggle" type="checkbox"/> <span><b>Bass / Kick Impact</b><br/><small class="hint">3 cuping Vivu melebar saat kick/bass muncul.</small></span></label>
+<label class="band-option"><input checked="" id="midEffectToggle" type="checkbox"/> <span><b>Mid Wave</b><br/><small class="hint">Riak halus tambahan pada tepi selubung.</small></span></label>
+<label class="band-option"><input checked="" id="trebleEffectToggle" type="checkbox"/> <span><b>Treble Sparks</b><br/><small class="hint">Kilau tepi saat frekuensi tinggi terdengar.</small></span></label>
 </div>
 <p class="hint" id="bandEffectStatus">Bass, mid, dan treble aktif secara terpisah.</p>
 </div>
@@ -481,7 +481,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
 <div class="section-head"><h3>My Projects</h3><span>Local preview</span></div>
 <div class="preview"><p style="margin:0;color:var(--muted);font-size:13px">Belum ada proyek tersimpan. Sistem penyimpanan proyek akan ditambahkan pada tahap berikutnya.</p></div>
 </section>
-<div class="footer">BEATFX DJ • v2.5 • Vivu Blob &amp; Aura Visualizer</div>
+<div class="footer">BEATFX DJ • v2.7 • Vivu Tri-Lobe Shield &amp; Rim Glow</div>
 </div>
 <script>
 const audio = document.getElementById('audio');
@@ -494,14 +494,14 @@ let analyser = null;
 let source = null;
 let frequencyData = null;
 let currentUrl = null;
-let accent = '#19e6ff';
+let accent = '#9b55ff';
 let visualizerType = 'circle';
 let visualizerTemplate = 'photo-bass-circle';
 let centerPhoto = null;
 let centerPhotoUrl = null;
 let bgPhotoUrl = null;
-let photoSize = 76;
-let bassImpact = 100;
+let photoSize = 78;
+let bassImpact = 105;
 let photoShape = 'circle';
 let bassEffectEnabled = true;
 let midEffectEnabled = true;
@@ -518,8 +518,8 @@ let drumImpactPulse = 0;
 let previousDrumSpectrum = null;
 let drumAverage = 0.0012;
 let lastDrumAt = 0;
-let currentDrumColor = '#19e6ff';
-const drumPalette = ['#19e6ff', '#ff42c8', '#52f2ff', '#c85bff'];
+let currentDrumColor = '#9b55ff';
+const drumPalette = ['#9b55ff', '#19e6ff', '#ff42c8', '#b879ff'];
 let drumColorIndex = 0;
 
 let midEnergy = 0;
@@ -531,22 +531,21 @@ let previousTrebleEnergy = 0;
 let lastMidAt = 0;
 let lastTrebleAt = 0;
 
-// Vivu-inspired cyan + pink + purple aura palette
-const bassPalette = ['#19e6ff', '#ff42c8', '#38d6ff', '#e848d6', '#72f3ff', '#b85cff'];
-const midPalette = ['#ff42c8', '#25e4ff', '#d954ff', '#ff6ad5'];
-const treblePalette = ['#7cf7ff', '#ff85e2', '#b8f7ff', '#ffffff'];
+const bassPalette = ['#9b55ff', '#19e6ff', '#ff42c8', '#b77aff', '#48d6ff'];
+const midPalette = ['#b879ff', '#25e4ff', '#ff5bd5', '#d954ff'];
+const treblePalette = ['#e4c7ff', '#7cf7ff', '#ff9ae6', '#ffffff'];
 
 let impactStyle = 'layered-wave';
-let waveAmplitude = 110;
-let waveLayerCount = 4;
-let waveThickness = 20;
-let visualDepth = 75;
+let waveAmplitude = 115;
+let waveLayerCount = 2;
+let waveThickness = 18;
+let visualDepth = 80;
 let visualRotation = 55;
 let effectColorMode = 'rainbow';
-let customEffectColor = '#19e6ff';
+let customEffectColor = '#9b55ff';
 const effectColorPalettes = {
   'electric-blue':['#00eaff','#168dff','#63f4ff','#2454ff','#b7fbff'],
-  'purple-pink':['#ff29c8','#c13cff','#8e5dff','#ff70e8','#f4b0ff'],
+  'purple-pink':['#b85cff','#ff29c8','#8e5dff','#ff70e8','#f4b0ff'],
   fire:['#ff3b24','#ff741f','#ffc22e','#ff286f','#fff05a'],
   'aqua-green':['#00f5d4','#00c9ff','#72ff45','#00ff91','#a6fff0']
 };
@@ -585,17 +584,17 @@ let lastBeatUiAt = 0;
 let lastFrameAt = 0;
 let beatCount = 0;
 
-const particleColors = ['#19e6ff', '#ff42c8', '#b879ff', '#ffffff'];
+const particleColors = ['#b879ff', '#19e6ff', '#ff5bd5', '#ffffff'];
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
 
 function hexToRgba(hex, alpha) {
-  const clean = String(hex || '#19e6ff').replace('#', '');
+  const clean = String(hex || '#9b55ff').replace('#', '');
   const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
   const n = parseInt(full, 16);
-  if (Number.isNaN(n)) return `rgba(25,230,255,${alpha})`;
+  if (Number.isNaN(n)) return `rgba(155,85,255,${alpha})`;
   const r = (n >> 16) & 255;
   const g = (n >> 8) & 255;
   const b = n & 255;
@@ -647,7 +646,7 @@ async function ensureAudioGraph() {
   if (!analyser) {
     analyser = audioContext.createAnalyser();
     analyser.fftSize = 2048;
-    analyser.smoothingTimeConstant = 0.22;
+    analyser.smoothingTimeConstant = 0.25;
     analyser.minDecibels = -90;
     analyser.maxDecibels = -18;
 
@@ -665,12 +664,12 @@ async function ensureAudioGraph() {
 
 function readAudioBands() {
   if (!analyser || !frequencyData || audio.paused) {
-    bassEnergy *= 0.87;
-    midEnergy *= 0.89;
+    bassEnergy *= 0.86;
+    midEnergy *= 0.88;
     trebleEnergy *= 0.9;
-    previousBassEnergy *= 0.93;
-    previousMidEnergy *= 0.93;
-    previousTrebleEnergy *= 0.93;
+    previousBassEnergy *= 0.92;
+    previousMidEnergy *= 0.92;
+    previousTrebleEnergy *= 0.92;
     return { bass: bassEnergy, mid: midEnergy, treble: trebleEnergy, beat: false, strength: 0, bassHit: false, midHit: false, trebleHit: false, bassStrength: 0, midStrength: 0, trebleStrength: 0 };
   }
 
@@ -689,7 +688,7 @@ function readAudioBands() {
   const treble = averageBand(2500, 10000);
 
   const smooth = (current, raw, attack, release) => current + (raw - current) * (raw > current ? attack : release);
-  bassEnergy = smooth(bassEnergy, rawKick, 0.65, 0.18);
+  bassEnergy = smooth(bassEnergy, rawKick, 0.68, 0.2);
   midEnergy = smooth(midEnergy, mid, 0.5, 0.2);
   trebleEnergy = smooth(trebleEnergy, treble, 0.58, 0.22);
 
@@ -703,11 +702,11 @@ function readAudioBands() {
   const midRise = midEnergy - previousMidEnergy;
   const trebleRise = trebleEnergy - previousTrebleEnergy;
 
-  const bassThreshold = Math.max(0.025, bassAverage * (1.25 - sensitivity * 0.32));
+  const bassThreshold = Math.max(0.025, bassAverage * (1.24 - sensitivity * 0.32));
   const midThreshold = Math.max(0.018, midAverage * 1.12);
   const trebleThreshold = Math.max(0.014, trebleAverage * 1.16);
 
-  const bassHit = bassEffectEnabled && bassEnergy > bassThreshold && bassRise > (0.008 - sensitivity * 0.003) && now - lastBeatAt > 150;
+  const bassHit = bassEffectEnabled && bassEnergy > bassThreshold && bassRise > (0.008 - sensitivity * 0.003) && now - lastBeatAt > 145;
   const midHit = midEffectEnabled && midEnergy > midThreshold && midRise > 0.0045 && now - lastMidAt > 120;
   const trebleHit = trebleEffectEnabled && trebleEnergy > trebleThreshold && trebleRise > 0.0035 && now - lastTrebleAt > 80;
 
@@ -720,16 +719,7 @@ function readAudioBands() {
     beatCount++;
     bassColorIndex = (bassColorIndex + 1) % bassPalette.length;
     currentBassColor = getEffectColor(bassColorIndex, 'bass');
-    vivuPunch = Math.max(vivuPunch, bassStrength * (0.65 + (bassImpact / 100) * 0.6));
-
-    if (now - lastShockwaveAt > 160 && shockwaves.length < 4) {
-      shockwaves.push({
-        radius: 0,
-        alpha: clamp(0.5 + bassStrength * 0.2, 0.25, 0.72),
-        color: currentBassColor
-      });
-      lastShockwaveAt = now;
-    }
+    vivuPunch = Math.max(vivuPunch, bassStrength * (0.7 + (bassImpact / 100) * 0.6));
 
     if (now - lastBeatUiAt > 200) {
       document.getElementById('beatStatus').textContent = 'Vivu Beat: ' + beatCount;
@@ -824,24 +814,49 @@ function getPhotoBox(shape, base) {
   if (shape === 'rectangle') return { width: base * 2.05, height: base * 1.38 };
   if (shape === 'heart') return { width: base * 1.85, height: base * 1.72 };
   if (shape === 'triangle' || shape === 'diamond') return { width: base * 1.72, height: base * 1.72 };
-  return { width: base * 1.86, height: base * 1.86 };
+  return { width: base * 2.0, height: base * 2.0 };
 }
 
-// Vivu-style organic blob contour: smooth rounded lobes rather than sharp spiky needles
-function buildVivuBlobPoints(baseR, sample, now, ampScale, lobes = 8, phaseOffset = 0, radialOffset = 0) {
-  const segs = 128;
+function buildVivuTriLobePoints(photoR, sample, bands, now, scaleBoost = 1.0, extraRadial = 0) {
+  const segs = 180;
   const pts = [];
-  const rot = now * 0.00035 * (visualRotation / 55);
-  const punchBoost = clamp(vivuPunch, 0, 1.4) * (10 + (bassImpact / 100) * 10) * ampScale;
+  const ampScale = (waveAmplitude / 100) * (0.45 + (bassImpact / 100) * 0.75) * scaleBoost;
+  const energy = clamp(bands.bass * 0.85 + vivuPunch * 0.75, 0.05, 1.6);
+  const rotWobble = Math.sin(now * 0.0018 * (visualRotation / 55)) * 0.06;
+
+  const lobes = [
+    { angle: -2.42 + rotWobble, weight: 1.05, width: 0.56 },
+    { angle: -0.72 - rotWobble, weight: 1.05, width: 0.56 },
+    { angle:  1.57 + rotWobble * 0.5, weight: 0.88, width: 0.50 }
+  ];
+
+  const shortestAngleDiff = (a, b) => {
+    let d = a - b;
+    while (d > Math.PI) d -= Math.PI * 2;
+    while (d < -Math.PI) d += Math.PI * 2;
+    return d;
+  };
 
   for (let i = 0; i < segs; i++) {
     const a = (i / segs) * Math.PI * 2;
-    const freqBin = Math.floor(((Math.sin(a * lobes) + 1) * 0.5) * 24);
-    const v = sample(freqBin, 24);
-    const lobeWave =
-      Math.sin(a * lobes + rot + phaseOffset) * (5 + v * 15 * ampScale) +
-      Math.cos(a * (lobes / 2) - rot * 0.7 + phaseOffset) * (3 + v * 9 * ampScale);
-    const r = Math.max(12, baseR + radialOffset + lobeWave + punchBoost * (0.45 + v * 0.55));
+
+    let lobeBump = 0;
+    for (let k = 0; k < lobes.length; k++) {
+      const diff = shortestAngleDiff(a, lobes[k].angle);
+      const norm = diff / lobes[k].width;
+      const bell = Math.exp(-0.5 * norm * norm * norm * norm);
+      lobeBump += bell * lobes[k].weight;
+    }
+
+    const freqIdx = Math.floor(((Math.sin(a * 6) + 1) * 0.5) * 22);
+    const v = sample(freqIdx, 22);
+    const audioRipple =
+      Math.sin(a * 9 + now * 0.0055) * (v * 5.5 + midWavePulse * 3.5) * lobeBump +
+      Math.cos(a * 5 - now * 0.004) * (v * 4.0) * lobeBump;
+
+    const maxExpansion = photoR * (0.14 + energy * 0.34) * ampScale;
+    const r = photoR + 1.5 + extraRadial + lobeBump * maxExpansion + audioRipple;
+
     pts.push({ x: Math.cos(a) * r, y: Math.sin(a) * r });
   }
   return pts;
@@ -865,49 +880,53 @@ function traceSmoothClosedPath(pts) {
   ctx.closePath();
 }
 
-// Draws Vivu-style layered neon blob aura behind the center photo
-function drawVivuBlobAura(innerR, sample, bands, now) {
-  const ampScale = (waveAmplitude / 100) * (0.55 + (bassImpact / 100) * 0.65);
-  const auraStrength = 0.45 + (visualDepth / 100) * 0.75;
-  const layers = clamp(waveLayerCount, 2, 6);
+function drawVivuShieldVisualizer(photoR, sample, bands, now) {
+  const glowPower = 0.45 + (visualDepth / 100) * 0.85;
+  const strokeW = clamp(waveThickness * 0.14, 1.8, 4.2);
+
+  const primaryCol = effectColorMode === 'custom'
+    ? customEffectColor
+    : (effectColorMode === 'rainbow' ? accent : getEffectColor(0, 'bass'));
+  const secondaryCol = effectColorMode === 'custom'
+    ? customEffectColor
+    : getEffectColor(1, 'mid');
 
   ctx.save();
 
-  // Outer soft ambient glow halo (cyan + pink/purple)
-  const outerPts = buildVivuBlobPoints(innerR + 18, sample, now, ampScale * 1.15, 8, 0.4, 6);
+  const outerPts = buildVivuTriLobePoints(photoR, sample, bands, now, 1.0, 0);
   traceSmoothClosedPath(outerPts);
-  const glowGrad = ctx.createRadialGradient(0, 0, innerR * 0.7, 0, 0, innerR + 52);
-  const c1 = effectColorMode === 'custom' ? customEffectColor : '#19e6ff';
-  const c2 = effectColorMode === 'custom' ? customEffectColor : '#ff42c8';
-  glowGrad.addColorStop(0, hexToRgba(c1, 0.08 * auraStrength));
-  glowGrad.addColorStop(0.65, hexToRgba(c1, 0.28 * auraStrength));
-  glowGrad.addColorStop(1, hexToRgba(c2, 0.0));
-  ctx.fillStyle = glowGrad;
-  ctx.shadowColor = c1;
-  ctx.shadowBlur = 24 * auraStrength;
+
+  ctx.fillStyle = '#040308';
+  ctx.shadowColor = primaryCol;
+  ctx.shadowBlur = (16 + vivuPunch * 16) * glowPower;
   ctx.fill();
 
-  // Stacked Vivu blob layers
-  for (let l = layers - 1; l >= 0; l--) {
-    const offset = 5 + l * (waveThickness * 0.36);
-    const lobes = 6 + (l % 3) * 2;
-    const pts = buildVivuBlobPoints(innerR + offset, sample, now, ampScale, lobes, l * 0.9, l * 2);
-    traceSmoothClosedPath(pts);
+  ctx.strokeStyle = primaryCol;
+  ctx.lineWidth = strokeW;
+  ctx.shadowColor = primaryCol;
+  ctx.shadowBlur = (18 + vivuPunch * 18) * glowPower;
+  ctx.stroke();
 
-    const col = getEffectColor(l, l % 2 === 0 ? 'bass' : 'mid');
-    if (l === layers - 1) {
-      ctx.fillStyle = hexToRgba(col, 0.16 * auraStrength);
-      ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.72)';
+  ctx.lineWidth = Math.max(0.9, strokeW * 0.34);
+  ctx.shadowBlur = 6;
+  ctx.stroke();
+
+  const contourLines = clamp(waveLayerCount, 1, 5);
+  if (contourLines >= 2 && (vivuPunch > 0.08 || bands.bass > 0.08)) {
+    for (let c = 1; c < contourLines; c++) {
+      const shrink = 0.72 - (c - 1) * 0.14;
+      if (shrink <= 0.25) break;
+      const innerPts = buildVivuTriLobePoints(photoR, sample, bands, now, shrink, 0);
+      traceSmoothClosedPath(innerPts);
+      ctx.strokeStyle = hexToRgba(c % 2 === 1 ? primaryCol : secondaryCol, 0.55 / c);
+      ctx.lineWidth = Math.max(1.1, strokeW * 0.55);
+      ctx.shadowColor = primaryCol;
+      ctx.shadowBlur = 8;
+      ctx.stroke();
     }
-    ctx.strokeStyle = col;
-    ctx.lineWidth = l === 0 ? Math.max(2.6, waveThickness * 0.16) : Math.max(1.8, waveThickness * 0.11);
-    ctx.globalAlpha = clamp(0.88 - l * 0.13, 0.28, 0.92);
-    ctx.shadowColor = col;
-    ctx.shadowBlur = 14 + vivuPunch * 10;
-    ctx.stroke();
   }
 
-  ctx.globalAlpha = 1;
   ctx.restore();
 }
 
@@ -965,93 +984,10 @@ function drawDjNeonFrame(width, height, bass, pulse) {
   ctx.restore();
 }
 
-function drawVivuShockwaves(baseRadius, delta) {
-  if (!shockwaves.length) return;
-  ctx.save();
-  for (let i = shockwaves.length - 1; i >= 0; i--) {
-    const sw = shockwaves[i];
-    sw.radius += delta * (0.11 + (bassImpact / 100) * 0.09);
-    sw.alpha *= Math.exp(-delta / 310);
-    if (sw.alpha <= 0.02) {
-      shockwaves.splice(i, 1);
-      continue;
-    }
-    const r = baseRadius + 14 + sw.radius;
-    ctx.beginPath();
-    ctx.arc(0, 0, r, 0, Math.PI * 2);
-    ctx.strokeStyle = hexToRgba(sw.color || accent, sw.alpha * 0.65);
-    ctx.lineWidth = 1.8 * sw.alpha + 0.5;
-    ctx.shadowColor = sw.color || accent;
-    ctx.shadowBlur = 10 * sw.alpha;
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
-function drawMidImpactWave(innerBase, bands, now) {
-  const pulse = clamp(midWavePulse, 0, 1.35);
-  if (pulse < 0.04) return;
-  const color = currentMidColor || '#ff42c8';
-  const rBase = innerBase + 14 + pulse * 6;
-  ctx.save();
-  ctx.beginPath();
-  for (let i = 0; i <= 120; i++) {
-    const a = (i / 120) * Math.PI * 2;
-    const wave = Math.sin(a * 6 + now * 0.0012) * (2.5 + pulse * 4);
-    const r = rBase + wave;
-    if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
-    else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
-  }
-  ctx.closePath();
-  ctx.strokeStyle = hexToRgba(color, 0.58);
-  ctx.lineWidth = 1.8;
-  ctx.shadowColor = color;
-  ctx.shadowBlur = 9;
-  ctx.stroke();
-  ctx.restore();
-}
-
-function drawDrumImpactWave(innerBase, now) {
-  const pulse = clamp(drumImpactPulse, 0, 1.4);
-  if (pulse < 0.04) return;
-  const color = currentDrumColor || '#19e6ff';
-  const r = innerBase + 8 + pulse * 8;
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(0, 0, r, 0, Math.PI * 2);
-  ctx.strokeStyle = hexToRgba(color, 0.65);
-  ctx.lineWidth = 2;
-  ctx.shadowColor = color;
-  ctx.shadowBlur = 11;
-  ctx.stroke();
-  ctx.restore();
-}
-
-function drawTrebleSparkWave(innerBase, now) {
-  const pulse = clamp(trebleSparkPulse, 0, 1.3);
-  if (pulse < 0.04) return;
-  const color = currentTrebleColor || '#7cf7ff';
-  const count = 24;
-  const rInner = innerBase + 22 + pulse * 6;
-  ctx.save();
-  ctx.strokeStyle = color;
-  ctx.shadowColor = color;
-  ctx.shadowBlur = 7;
-  ctx.lineWidth = 1.4;
-  for (let i = 0; i < count; i++) {
-    const a = (i / count) * Math.PI * 2 + now * 0.0018;
-    const len = 2.5 + pulse * 4.5 * (0.5 + 0.5 * Math.sin(i * 2.7));
-    ctx.beginPath();
-    ctx.moveTo(Math.cos(a) * rInner, Math.sin(a) * rInner);
-    ctx.lineTo(Math.cos(a) * (rInner + len), Math.sin(a) * (rInner + len));
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
-function drawCenterPhotoIfAny(baseRadius, kickScale) {
+function drawCenterPhotoIfAny(photoR, kickScale) {
+  const effectiveR = photoR * kickScale;
   if (!centerPhoto || !centerPhoto.complete || centerPhoto.naturalWidth <= 0) return false;
-  const box = getPhotoBox(photoShape, baseRadius * 0.72 * kickScale);
+  const box = getPhotoBox(photoShape, effectiveR);
   ctx.save();
   photoShapePath(photoShape, box.width, box.height);
   ctx.clip();
@@ -1064,15 +1000,6 @@ function drawCenterPhotoIfAny(baseRadius, kickScale) {
     drawH = box.width / imgRatio;
   }
   ctx.drawImage(centerPhoto, -drawW / 2, -drawH / 2, drawW, drawH);
-  ctx.restore();
-
-  ctx.save();
-  photoShapePath(photoShape, box.width, box.height);
-  ctx.strokeStyle = 'rgba(255,255,255,0.75)';
-  ctx.lineWidth = 2;
-  ctx.shadowColor = '#19e6ff';
-  ctx.shadowBlur = 10;
-  ctx.stroke();
   ctx.restore();
   return true;
 }
@@ -1267,7 +1194,7 @@ function draw() {
   const values = frequencyData || new Uint8Array(128);
   const centerX = width / 2;
   const centerY = height / 2;
-  const baseRadius = Math.min(width, height) * 0.22 * (photoSize / 76);
+  const photoRadius = Math.min(width, height) * 0.21 * (photoSize / 78);
 
   if (bands.beat) {
     beatPulse = Math.max(beatPulse, bands.strength);
@@ -1285,10 +1212,10 @@ function draw() {
   if (bands.midHit) midWavePulse = Math.max(midWavePulse, bands.midStrength);
   if (bands.trebleHit) trebleSparkPulse = Math.max(trebleSparkPulse, bands.trebleStrength);
 
-  beatPulse *= Math.exp(-delta / 180);
+  beatPulse *= Math.exp(-delta / 175);
   bassImpactPulse *= Math.exp(-delta / 145);
-  vivuPunch *= Math.exp(-delta / 160);
-  midWavePulse *= Math.exp(-delta / 220);
+  vivuPunch *= Math.exp(-delta / 155);
+  midWavePulse *= Math.exp(-delta / 210);
   trebleSparkPulse *= Math.exp(-delta / 100);
   drumImpactPulse *= Math.exp(-delta / 200);
 
@@ -1298,30 +1225,22 @@ function draw() {
   }
 
   const sample = (i, total) => values[Math.min(values.length - 1, Math.floor((i / total) * values.length * 0.85))] / 255;
-  const kickScale = 1 + vivuPunch * 0.08 * (bassImpact / 100);
-  const activeRingRadius = baseRadius * kickScale;
+  const kickScale = 1 + vivuPunch * 0.05 * (bassImpact / 100);
+  const activePhotoR = photoRadius * kickScale;
 
   ctx.save();
   ctx.translate(centerX, centerY);
 
-  drawVivuShockwaves(activeRingRadius, delta);
-
   if (visualizerTemplate === 'photo-bass-circle') {
-    drawVivuBlobAura(activeRingRadius, sample, bands, now);
-    drawSelectedImpactStyle(impactStyle, activeRingRadius + 10, sample, beatPulse, now);
-    drawMidImpactWave(activeRingRadius, bands, now);
-    drawDrumImpactWave(activeRingRadius, now);
-    drawTrebleSparkWave(activeRingRadius, now);
+    drawVivuShieldVisualizer(activePhotoR, sample, bands, now);
+    drawSelectedImpactStyle(impactStyle, activePhotoR + 10, sample, beatPulse, now);
 
-    const hasPhoto = drawCenterPhotoIfAny(baseRadius, kickScale);
+    const hasPhoto = drawCenterPhotoIfAny(photoRadius, kickScale);
     if (!hasPhoto) {
-      const pts = buildVivuBlobPoints(activeRingRadius * 0.75, sample, now, 0.5, 6, 0, 0);
-      traceSmoothClosedPath(pts);
-      ctx.fillStyle = 'rgba(18,16,36,0.75)';
+      ctx.beginPath();
+      ctx.arc(0, 0, activePhotoR, 0, Math.PI * 2);
+      ctx.fillStyle = '#090814';
       ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.65)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
     }
   } else if (visualizerType === 'bars' || visualizerType === 'spectrum') {
     const count = visualizerType === 'spectrum' ? 42 : 36;
@@ -1333,13 +1252,13 @@ function draw() {
       const h = 7 + v * height * (visualizerType === 'spectrum' ? 0.46 : 0.38) + vivuPunch * 20 * (bassImpact / 100);
       const x = -totalWidth / 2 + i * (barWidth + barGap);
       const y = height * 0.26 - h;
-      const col = i % 2 === 0 ? '#19e6ff' : '#ff42c8';
+      const col = i % 2 === 0 ? '#9b55ff' : '#19e6ff';
       ctx.fillStyle = col;
       ctx.shadowColor = col;
       ctx.shadowBlur = 10;
       ctx.fillRect(x, y, barWidth, h);
     }
-    drawCenterPhotoIfAny(baseRadius * 0.75, kickScale);
+    drawCenterPhotoIfAny(photoRadius * 0.75, kickScale);
   } else if (visualizerType === 'wave') {
     ctx.beginPath();
     for (let i = 0; i <= 150; i++) {
@@ -1353,24 +1272,24 @@ function draw() {
     ctx.shadowBlur = 14;
     ctx.lineWidth = 3;
     ctx.stroke();
-    drawCenterPhotoIfAny(baseRadius * 0.7, kickScale);
+    drawCenterPhotoIfAny(photoRadius * 0.7, kickScale);
   } else if (visualizerType === 'hexagon' || visualizerType === 'triangle' || visualizerType === 'star' || visualizerType === 'heart') {
     const sides = visualizerType === 'hexagon' ? 6 : (visualizerType === 'triangle' ? 3 : (visualizerType === 'star' ? 10 : 64));
     const points = [];
     for (let i = 0; i < sides; i++) {
       const angle = -Math.PI / 2 + (i / sides) * Math.PI * 2;
-      let r = activeRingRadius * 1.05 + sample(i, sides) * 20;
+      let r = activePhotoR * 1.05 + sample(i, sides) * 20;
       if (visualizerType === 'star' && i % 2) r *= 0.48;
       if (visualizerType === 'heart') {
         const t = angle;
         const hx = 16 * Math.pow(Math.sin(t), 3);
         const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-        points.push([hx * (activeRingRadius / 15), hy * (activeRingRadius / 15)]);
+        points.push([hx * (activePhotoR / 15), hy * (activePhotoR / 15)]);
       } else {
         points.push([Math.cos(angle) * r, Math.sin(angle) * r]);
       }
     }
-    drawVivuBlobAura(activeRingRadius * 0.9, sample, bands, now);
+    drawVivuShieldVisualizer(activePhotoR * 0.9, sample, bands, now);
     ctx.beginPath();
     points.forEach((pt, i) => { if (i === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]); });
     ctx.closePath();
@@ -1379,14 +1298,11 @@ function draw() {
     ctx.shadowBlur = 15;
     ctx.lineWidth = 2.6;
     ctx.stroke();
-    drawCenterPhotoIfAny(baseRadius * 0.72, kickScale);
+    drawCenterPhotoIfAny(photoRadius * 0.72, kickScale);
   } else {
-    drawVivuBlobAura(activeRingRadius, sample, bands, now);
-    drawSelectedImpactStyle(impactStyle, activeRingRadius + 6, sample, beatPulse, now);
-    drawMidImpactWave(activeRingRadius, bands, now);
-    drawDrumImpactWave(activeRingRadius, now);
-    drawTrebleSparkWave(activeRingRadius, now);
-    drawCenterPhotoIfAny(baseRadius * 0.85, kickScale);
+    drawVivuShieldVisualizer(activePhotoR, sample, bands, now);
+    drawSelectedImpactStyle(impactStyle, activePhotoR + 6, sample, beatPulse, now);
+    drawCenterPhotoIfAny(photoRadius * 0.85, kickScale);
   }
 
   ctx.restore();
@@ -1578,7 +1494,7 @@ document.getElementById('proBtn').addEventListener('click', () => {
 });
 
 const visualizerNames = {
-  circle: 'Vivu Blob Aura: kelopak blob lembut & aura neon melingkari foto tengah.',
+  circle: 'Vivu Tri-Lobe Shield: selubung hitam memeluk tepi foto lingkaran dan melebar menjadi 3 cuping neon saat beat.',
   bars: 'Equalizer Bars: batang frekuensi naik turun mengikuti energi musik.',
   wave: 'Waveform: gelombang horizontal bergerak mengikuti dinamika audio.',
   spectrum: '3D Spectrum: terowongan dan spektrum berlapis dengan nuansa kedalaman.',
@@ -1588,7 +1504,7 @@ const visualizerNames = {
   heart: 'Heart: bentuk hati neon yang berdenyut mengikuti audio.'
 };
 const visualizerTemplateNames = {
-  'photo-bass-circle': 'Vivu Blob Aura',
+  'photo-bass-circle': 'Vivu Tri-Lobe Shield',
   'neon-circle': 'Neon Bass Circle',
   '3d-tunnel': '3D Tunnel',
   'neon-equalizer': 'Neon Equalizer',
@@ -1664,7 +1580,7 @@ function updateBandEffectState() {
 });
 
 const impactStyleNames = {
-  'layered-wave':'Vivu Blob Wave',
+  'layered-wave':'Vivu Tri-Lobe Shield',
   'neon-petals':'3D Petal Crown',
   'double-pulse':'3D Thunder Orbit',
   'energy-burst':'3D Reactor Burst',
@@ -1676,7 +1592,7 @@ const impactStyleNames = {
   'plasma-vortex':'3D Plasma Vortex'
 };
 const colorModeNames = {
-  rainbow:'Vivu Cyan & Pink',
+  rainbow:'Vivu Purple & Cyan',
   'electric-blue':'Electric Blue',
   'purple-pink':'Purple Pink',
   fire:'Fire',
@@ -1688,7 +1604,7 @@ function refreshEffectColors() {
   currentMidColor = getEffectColor(midColorIndex, 'mid');
   currentTrebleColor = getEffectColor(trebleColorIndex, 'treble');
   document.getElementById('customEffectColor').disabled = effectColorMode !== 'custom';
-  document.getElementById('impactStyleStatus').textContent = 'Model utama: ' + impactStyleNames[impactStyle] + ' · warna ' + colorModeNames[effectColorMode] + ' · blob Vivu aktif.';
+  document.getElementById('impactStyleStatus').textContent = 'Model utama: ' + impactStyleNames[impactStyle] + ' · warna ' + colorModeNames[effectColorMode] + ' · 3 cuping Vivu aktif.';
 }
 document.querySelectorAll('[data-impact-style]').forEach(button => {
   button.addEventListener('click', () => {
@@ -1743,7 +1659,7 @@ centerPhotoInput.addEventListener('change', event => {
     centerPhoto = image;
     const photoTemplate = document.querySelector('[data-viz-template="photo-bass-circle"]');
     if (photoTemplate) photoTemplate.click();
-    document.getElementById('visualizerTemplateStatus').textContent = 'Template aktif: Vivu Blob Aura · Foto siap';
+    document.getElementById('visualizerTemplateStatus').textContent = 'Template aktif: Vivu Tri-Lobe Shield · Foto siap';
   };
   image.onerror = () => {
     if (centerPhotoUrl) URL.revokeObjectURL(centerPhotoUrl);
