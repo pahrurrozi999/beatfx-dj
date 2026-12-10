@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#090812" name="theme-color"/>
-<title>BEATFX DJ v2.5 — Mid Wave + Music Card Styles</title>
+<title>BEATFX DJ v2.4 — Dual Band Wave + Live Music Cards</title>
 <style>
 :root{--bg:#080711;--panel:#121020;--panel2:#19152b;--line:#30264c;--purple:#9b55ff;--blue:#19c8ff;--pink:#ff42c8;--muted:#aaa4bd;--white:#f8f6ff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#29205a 0%,var(--bg) 48%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
@@ -176,43 +176,6 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
   .preview,.controls{padding:10px}
   .preview-screen{aspect-ratio:9/16;min-height:360px;max-height:68vh}
 }
-
-
-/* v2.5 — distinct live Music Card preview treatments */
-.live-music-card{isolation:isolate;transition:transform .28s ease,background .28s ease,border-color .28s ease,box-shadow .28s ease}
-.live-music-card::before,.live-music-card::after{content:"";position:absolute;pointer-events:none;z-index:0;border-radius:inherit}
-.live-music-card::before{inset:0;opacity:.9}
-.live-music-card::after{left:9%;right:9%;bottom:-11px;height:9px;opacity:0;filter:blur(7px)}
-.live-music-card>*{position:relative;z-index:1}
-.live-music-card b{transition:color .25s ease;text-transform:uppercase}
-.live-music-card small{transition:color .25s ease;letter-spacing:1.4px}
-.live-music-card .live-card-bars i{transition:filter .25s ease,background .25s ease}
-
-.live-music-card.music-card-glass{border:1px solid #ffffffaa;background:linear-gradient(125deg,#ffffff38,#b9a6ff16 48%,#ffffff0b);backdrop-filter:blur(17px) saturate(1.5);box-shadow:inset 0 1px 0 #ffffffa8,0 12px 35px #8d5bff45,0 0 22px #a98cff33}
-.live-music-card.music-card-glass::before{background:linear-gradient(112deg,#ffffff35 0%,transparent 34%,#c7aaff12 68%,#ffffff20 100%);border:1px solid #ffffff20}
-.live-music-card.music-card-glass b{color:#fff}
-.live-music-card.music-card-glass .live-card-bars i{background:linear-gradient(180deg,#ffffff,#c9a8ff 45%,#7b58ff);box-shadow:0 0 9px #bd9aff}
-
-.live-music-card.music-card-3d{transform:translateY(-50%) perspective(650px) rotateY(-11deg) rotateX(3deg) translateZ(10px);transform-origin:center center;border:1px solid #9b86ff;background:linear-gradient(135deg,#30205bdc 0%,#17152cee 44%,#080a18f5 100%);box-shadow:12px 17px 0 #070611,15px 21px 27px #000d,0 0 24px #7958ff88,inset 0 1px 0 #e8deff88}
-.live-music-card.music-card-3d::before{inset:0;background:linear-gradient(115deg,#ffffff2c,transparent 28%,#8c61ff20 55%,#07071866 100%);border:1px solid #d7caff55}
-.live-music-card.music-card-3d::after{opacity:.85;background:linear-gradient(90deg,#6b4bff,#32d9ff,#a25bff);filter:blur(8px);bottom:-13px;height:8px}
-.live-music-card.music-card-3d b{color:#f3eaff;text-shadow:0 2px 0 #34205e,0 0 12px #a78bff}
-.live-music-card.music-card-3d .live-card-bars i{background:linear-gradient(180deg,#f4eaff,#8d6cff 52%,#2de1ff);box-shadow:0 0 10px #8b6aff}
-
-.live-music-card.music-card-reflection{border:1px solid #f0c477;background:linear-gradient(180deg,#24162beF 0%,#281a22f2 55%,#100d18f7 100%);box-shadow:0 12px 30px #ff9e3b66,inset 0 1px 0 #fff0c488,inset 0 -9px 18px #ff8d3b1f}
-.live-music-card.music-card-reflection::before{background:linear-gradient(180deg,#ffd89c29 0%,transparent 36%,#f17a3719 100%);border:1px solid #ffd58b40}
-.live-music-card.music-card-reflection::after{opacity:.92;background:linear-gradient(90deg,transparent,#ffd18a,#ff8b45,transparent);filter:blur(8px);bottom:-15px;height:10px}
-.live-music-card.music-card-reflection b{color:#ffe2b3;text-shadow:0 0 12px #ff9b4d88}
-.live-music-card.music-card-reflection small{color:#f3c68e}
-.live-music-card.music-card-reflection .live-card-bars i{background:linear-gradient(180deg,#fff0ba,#ffb34f 55%,#e45d36);box-shadow:0 0 9px #ff9d43}
-
-.live-music-card.music-card-neon{border:1px solid #43efff;background:linear-gradient(135deg,#062b3beF,#071526f5 55%,#101039f5);box-shadow:0 0 8px #30eaffcc,0 0 24px #00cfff88,inset 0 0 18px #00cfff35,inset 0 1px 0 #d8ffffaa}
-.live-music-card.music-card-neon::before{background:repeating-linear-gradient(0deg,transparent 0 9px,#58eaff0b 10px 11px),linear-gradient(120deg,#48eaff24,transparent 45%,#7e56ff24);border:1px solid #7bf5ff66}
-.live-music-card.music-card-neon::after{opacity:.9;background:linear-gradient(90deg,transparent,#22eaff,#a36aff,#22eaff,transparent);filter:blur(7px);bottom:-13px;height:8px}
-.live-music-card.music-card-neon b{color:#e1fdff;text-shadow:0 0 7px #26eaff,0 0 17px #00cfff}
-.live-music-card.music-card-neon small{color:#8ff7ff}
-.live-music-card.music-card-neon .live-card-bars i{background:linear-gradient(180deg,#ffffff,#37f2ff 52%,#258aff);box-shadow:0 0 10px #00eaff}
-
 </style>
 </head>
 <body>
@@ -1329,140 +1292,97 @@ function shadeWaveColor(hex, amount) {
 
 function drawMidImpactWave(innerBase, bands, now) {
   if (!midEffectEnabled) return;
-
-  // Mid is rendered as its own filled 3D ribbon stack. Its movement uses only
-  // the Mid band's energy/pulse and never changes the Bass detector or renderer.
-  const energy = clamp((bands.mid || 0) * 1.65, 0, 1);
-  const pulse = clamp(midWavePulse * 0.95 + energy * 0.8, 0, 1.3);
-  if (pulse < 0.018) return;
-
+  const pulse = clamp(midWavePulse * 1.18 + bands.mid * 0.12, 0, 1.25);
+  if (pulse < 0.035) return;
   const TAU = Math.PI * 2;
-  const minSide = Math.min(canvas.clientWidth || 320, canvas.clientHeight || 480);
-  const available = Math.max(24, minSide * 0.5 - innerBase - 6);
-  const bandWidth = clamp(available * 0.12 + energy * 3.5, 8, 15);
-  const phase = now * 0.00125;
+  const outer = innerBase + 25 + pulse * 30;
+  const band = 7 + pulse * 13;
+  const points = 180;
+  const phase = now * 0.0011;
   const color = currentMidColor || '#ff42c8';
-  const dark = shadeWaveColor(color, 0.34);
-  const deep = shadeWaveColor(color, 0.18);
-  const points = 220;
-
-  // Three separated contours make the Mid band visibly distinct from Bass.
-  // The outer-to-inner order gives the ribbon a layered, extruded appearance.
-  for (let layer = 0; layer < 3; layer++) {
-    const radiusOffset = available * (0.94 - layer * 0.085) +
-      energy * available * 0.04 + midWavePulse * available * 0.025;
-    const outerBase = innerBase + Math.min(available * 0.985, radiusOffset);
-    const layerPhase = phase + layer * 0.52;
-    const outer = [];
-    const inner = [];
-
-    for (let i = 0; i <= points; i++) {
-      const a = i / points * TAU;
-      const wave =
-        Math.sin(a * 7 + layerPhase) * (2.4 + energy * 4 + pulse * 2.2) +
-        Math.cos(a * 13 - layerPhase * 0.78) * (1.3 + energy * 2.5) +
-        Math.sin(a * 19 + layerPhase * 0.43) * (1.1 + pulse * 1.8);
-      const rOuter = outerBase + wave;
-      const rInner = outerBase - bandWidth + wave * 0.55;
-      outer.push([Math.cos(a) * rOuter, Math.sin(a) * rOuter * 0.92]);
-      inner.push([Math.cos(a) * rInner, Math.sin(a) * rInner * 0.92]);
-    }
-
-    ctx.save();
-    ctx.lineJoin = 'round';
-
-    // Dark lower extrusion creates depth beneath each filled Mid ribbon.
-    ctx.beginPath();
-    outer.forEach((p, i) => i ? ctx.lineTo(p[0] + 1.5, p[1] + 4 + layer * 0.7) : ctx.moveTo(p[0] + 1.5, p[1] + 4 + layer * 0.7));
-    for (let i = inner.length - 1; i >= 0; i--) ctx.lineTo(inner[i][0] + 1.5, inner[i][1] + 4 + layer * 0.7);
-    ctx.closePath();
-    ctx.fillStyle = deep;
-    ctx.globalAlpha = 0.72 + energy * 0.16;
-    ctx.shadowColor = color;
-    ctx.shadowBlur = 8 + pulse * 9;
-    ctx.fill();
-
-    ctx.beginPath();
-    outer.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
-    for (let i = inner.length - 1; i >= 0; i--) ctx.lineTo(inner[i][0], inner[i][1]);
-    ctx.closePath();
-    const gradient = ctx.createLinearGradient(-outerBase, -outerBase, outerBase, outerBase);
-    gradient.addColorStop(0, '#fff2fc');
-    gradient.addColorStop(0.16, color);
-    gradient.addColorStop(0.48, dark);
-    gradient.addColorStop(0.78, color);
-    gradient.addColorStop(1, deep);
-    ctx.fillStyle = gradient;
-    ctx.globalAlpha = 0.66 + energy * 0.25 + pulse * 0.04;
-    ctx.shadowColor = color;
-    ctx.shadowBlur = 10 + pulse * 13;
-    ctx.fill();
-
-    // Bright outer crest and inner edge distinguish this layer from the Bass wave.
-    ctx.beginPath();
-    outer.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
-    ctx.strokeStyle = '#fff4ff';
-    ctx.lineWidth = 1.1 + energy * 0.65;
-    ctx.globalAlpha = 0.62 + energy * 0.24;
-    ctx.shadowColor = '#ffffff';
-    ctx.shadowBlur = 4 + pulse * 4;
-    ctx.stroke();
-
-    ctx.beginPath();
-    inner.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1.6;
-    ctx.globalAlpha = 0.78;
-    ctx.shadowColor = color;
-    ctx.shadowBlur = 6;
-    ctx.stroke();
-    ctx.restore();
+  const dark = shadeWaveColor(color, 0.42);
+  ctx.save();
+  // Mid frequencies form their own filled, scalloped ribbon outside the bass wave.
+  ctx.beginPath();
+  for (let i=0;i<=points;i++) {
+    const a=i/points*TAU;
+    const ripple=(Math.sin(a*7+phase)*0.52+Math.cos(a*11-phase*.7)*0.28+Math.sin(a*17+phase*.4)*0.2);
+    const r=outer + ripple*(5+pulse*9) + Math.sin(a*3-phase)*pulse*3;
+    const x=Math.cos(a)*r, y=Math.sin(a)*r*.92;
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
   }
+  for(let i=points;i>=0;i--) {
+    const a=i/points*TAU;
+    const ripple=(Math.sin(a*7+phase)*.52+Math.cos(a*11-phase*.7)*.28+Math.sin(a*17+phase*.4)*.2);
+    const r=outer-band + ripple*(3+pulse*5);
+    ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r*.92);
+  }
+  ctx.closePath();
+  const g=ctx.createLinearGradient(-outer,-outer,outer,outer);
+  g.addColorStop(0,'#fff2ff'); g.addColorStop(.18,color); g.addColorStop(.58,dark); g.addColorStop(1,color);
+  ctx.fillStyle=g; ctx.globalAlpha=.72+pulse*.2; ctx.shadowColor=color; ctx.shadowBlur=12+pulse*18; ctx.fill();
+  ctx.globalAlpha=.8; ctx.lineWidth=1.2; ctx.strokeStyle='#fff'; ctx.shadowBlur=5; ctx.stroke();
+  ctx.restore();
 }
 
 function drawPhotoBassCircle(radius, bands, sample, now) {
-  const impact = bassImpact / 100;
-  const base = radius * 0.66 * (photoSize / 72);
-  const box = getPhotoBox(photoShape, base);
-  const outerBase = Math.max(box.width, box.height) * 0.5 + 1.2;
-  const points = 180;
-
-  // Selected bass style is the complete impact silhouette. Detection, pulse strength,
-  // sensitivity and bassImpact control remain the same as the v0.9 baseline.
-
-  // Render exactly one selected bass-impact model; no generic ring is layered underneath.
-  const selectedModelButton = document.querySelector('[data-impact-style].active');
-  const selectedModel = selectedModelButton ? selectedModelButton.dataset.impactStyle : impactStyle;
-  if (bassEffectEnabled && selectedModel === 'layered-wave') {
-    drawLayeredAudioWave(outerBase, sample, bands, bassImpactPulse, now);
-  } else if (bassEffectEnabled && bassImpactPulse > 0.035) {
-    drawSelectedImpactStyle(selectedModel, outerBase, sample, bassImpactPulse, now);
+  // Visualizer mengikuti kode referensi yang dikirim: gelombang penuh,
+  // gradient neon, dan pulse dari rata-rata 16 bin bass pertama.
+  const baseRadius = radius * 0.80 * (photoSize / 72);
+  let bassAvg = 0;
+  if (frequencyData && frequencyData.length) {
+    const bassSlice = frequencyData.slice(0, 16);
+    bassAvg = bassSlice.reduce((a, b) => a + b, 0) / bassSlice.length;
   }
-  drawMidImpactWave(outerBase, bands, now);
 
-  // The selected model is the only main visualizer silhouette.
-  // Mid/treble detection and their optional effects controls remain available in
-  // the separate-effects panel; they are deliberately not drawn over this model,
-  // because that identical overlay made every selected model look like petals.
+  const beatScale = 1 + (bassAvg / 255) * 0.22;
+  const pulseRadius = baseRadius * beatScale;
 
-  ctx.globalAlpha=1;ctx.shadowBlur=0;
+  const grad = ctx.createConicGradient(0, 0, 0);
+  grad.addColorStop(0.0, '#38f9d7');
+  grad.addColorStop(0.35, '#ff4ecd');
+  grad.addColorStop(0.7, '#4facfe');
+  grad.addColorStop(1.0, '#38f9d7');
 
-  // Keep the center photo a stable size; only the surrounding effects react.
+  // Filled outer waveform copied from the supplied reference algorithm.
   ctx.save();
-  photoShapePath(photoShape, box.width, box.height);
+  ctx.beginPath();
+  const points = 96;
+  for (let i = 0; i <= points; i++) {
+    const angle = (i / points) * Math.PI * 2;
+    const binIndex = frequencyData && frequencyData.length
+      ? Math.floor(((i % (points / 2)) / (points / 2)) * (frequencyData.length * 0.6))
+      : 0;
+    const amp = frequencyData && frequencyData.length
+      ? (frequencyData[binIndex] / 255) * 34
+      : Math.sin(angle * 6) * 4;
+    const r = pulseRadius + 8 + amp;
+    const x = Math.cos(angle) * r;
+    const y = Math.sin(angle) * r;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.shadowColor = 'rgba(255, 78, 205, 0.65)';
+  ctx.shadowBlur = 24;
+  ctx.fill();
+  ctx.restore();
+
+  // Center photo uses the same pulse radius as the reference code.
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(0, 0, pulseRadius, 0, Math.PI * 2);
+  ctx.closePath();
   ctx.clip();
   if (centerPhoto && centerPhoto.complete && centerPhoto.naturalWidth > 0) {
-    const scale=Math.max(box.width/centerPhoto.naturalWidth,box.height/centerPhoto.naturalHeight);
-    const drawWidth=centerPhoto.naturalWidth*scale,drawHeight=centerPhoto.naturalHeight*scale;
-    ctx.drawImage(centerPhoto,-drawWidth/2,-drawHeight/2,drawWidth,drawHeight);
+    const size = pulseRadius * 2;
+    ctx.drawImage(centerPhoto, -pulseRadius, -pulseRadius, size, size);
   } else {
-    const placeholder=ctx.createLinearGradient(-base,-base,base,base);
-    placeholder.addColorStop(0,'#35245a');placeholder.addColorStop(.5,'#18536c');placeholder.addColorStop(1,'#080711');
-    ctx.fillStyle=placeholder;ctx.fillRect(-box.width/2,-box.height/2,box.width,box.height);
+    ctx.fillStyle = '#222';
+    ctx.fillRect(-pulseRadius, -pulseRadius, pulseRadius * 2, pulseRadius * 2);
   }
   ctx.restore();
-  photoShapePath(photoShape,box.width,box.height);
-  ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.shadowColor=currentBassColor;ctx.shadowBlur=9;ctx.stroke();ctx.shadowBlur=0;
 }
 
 function draw() {
@@ -1710,19 +1630,24 @@ function applyMusicCardTemplate(name) {
   const card = document.getElementById('liveMusicCard');
   const title = document.getElementById('liveCardTitle');
   const artist = document.getElementById('liveCardArtist');
-  const styleClass = {
-    'Glass Music': 'music-card-glass',
-    '3D Music Card': 'music-card-3d',
-    'Reflection Music': 'music-card-reflection',
-    'DJ Neon Card': 'music-card-neon'
-  }[name] || 'music-card-glass';
-
-  // Template changes are applied to the actual preview card, not only thumbnails.
-  card.className = 'live-music-card show ' + styleClass;
-  card.style.removeProperty('transform');
-  card.style.removeProperty('border-color');
-  card.style.removeProperty('background');
-  card.style.removeProperty('box-shadow');
+  card.className = 'live-music-card show';
+  card.style.transform = 'translateY(-50%)';
+  card.style.borderColor = '#ffffff88';
+  card.style.background = '#ffffff1c';
+  card.style.boxShadow = '0 0 24px #9b55ff66';
+  if (name === '3D Music Card') {
+    card.style.transform = 'translateY(-50%) perspective(500px) rotateY(-8deg)';
+    card.style.background = 'linear-gradient(120deg,#211a3dcc,#090914ee)';
+    card.style.boxShadow = '12px 15px 25px #000b,0 0 20px #8755ff66';
+  } else if (name === 'Reflection Music') {
+    card.style.borderColor = '#e6b56d';
+    card.style.background = 'linear-gradient(#180e1dcc,#4a241fcc)';
+    card.style.boxShadow = '0 12px 28px #ff9e3b77';
+  } else if (name === 'DJ Neon Card') {
+    card.style.borderColor = '#31eaff';
+    card.style.background = '#071b2ddd';
+    card.style.boxShadow = '0 0 28px #00cfffaa,inset 0 0 18px #00cfff33';
+  }
   title.textContent = document.getElementById('titleInput').value || 'BEATFX DJ';
   artist.textContent = document.getElementById('artistInput').value || 'YOUR MUSIC';
   document.getElementById('selectedTemplate').textContent = name;
