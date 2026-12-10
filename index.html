@@ -513,6 +513,16 @@ let trebleEffectEnabled = true;
 let bassImpactPulse = 0;
 let midWavePulse = 0;
 let trebleSparkPulse = 0;
+// Drum transient detector and pulse are independent from the existing Bass hit logic.
+let drumImpactPulse = 0;
+let drumTransientLevel = 0;
+let previousDrumTransient = 0;
+let drumAverage = 0.025;
+let lastDrumAt = 0;
+let currentDrumColor = '#35f5e6';
+const drumPalette = ['#35f5e6', '#54a8ff', '#b5ff36', '#ff4bd8'];
+let drumColorIndex = 0;
+
 let midEnergy = 0;
 let midAverage = 0.035;
 let previousMidEnergy = 0;
@@ -1369,6 +1379,39 @@ function drawPhotoBassCircle(radius, bands, sample, now) {
   ctx.fill();
   ctx.restore();
 
+  // Independent DRUM layer: a short, sharper outer pulse with its own color.
+  if (drumImpactPulse > 0.025) {
+    const drumPulse = drumImpactPulse;
+    const drumBase = pulseRadius + 47;
+    const drumColor = currentDrumColor;
+    ctx.save();
+    ctx.beginPath();
+    const drumPoints = 144;
+    for (let i = 0; i <= drumPoints; i++) {
+      const a = (i / drumPoints) * Math.PI * 2;
+      const kickShape = Math.pow(Math.max(0, Math.sin(a * 8 + now * 0.006)), 5);
+      const snareShape = Math.pow(Math.max(0, Math.cos(a * 5 - now * 0.004)), 7);
+      const spike = (kickShape * 0.68 + snareShape * 0.32) * (7 + drumPulse * 23);
+      const ripple = Math.sin(a * 17 + now * 0.002) * (2 + drumPulse * 3);
+      const r = drumBase + spike + ripple;
+      const x = Math.cos(a) * r;
+      const y = Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.globalAlpha = 0.28 + drumPulse * 0.48;
+    ctx.fillStyle = drumColor;
+    ctx.shadowColor = drumColor;
+    ctx.shadowBlur = 10 + drumPulse * 22;
+    ctx.fill();
+    ctx.globalAlpha = 0.9;
+    ctx.lineWidth = 1.5 + drumPulse * 1.3;
+    ctx.strokeStyle = '#ffffff';
+    ctx.shadowBlur = 7 + drumPulse * 12;
+    ctx.stroke();
+    ctx.restore();
+  }
+
   // Center photo uses the same pulse radius as the reference code.
   ctx.save();
   ctx.beginPath();
@@ -1385,6 +1428,45 @@ function drawPhotoBassCircle(radius, bands, sample, now) {
   ctx.restore();
 }
 
+
+function detectDrumTransient(now) {
+  if (!analyser || !frequencyData || audio.paused) {
+    drumTransientLevel *= 0.82;
+    previousDrumTransient *= 0.88;
+    drumAverage *= 0.96;
+    return false;
+  }
+
+  // Focus on the attack-rich upper low/mid and high range, not the deepest Bass bins.
+  const binHz = audioContext.sampleRate / analyser.fftSize;
+  const first = Math.max(2, Math.floor(180 / binHz));
+  const last = Math.min(frequencyData.length - 1, Math.ceil(5200 / binHz));
+  let sum = 0, count = 0;
+  for (let i = first; i <= last; i++) {
+    sum += frequencyData[i] / 255;
+    count++;
+  }
+
+  const raw = count ? sum / count : 0;
+  drumTransientLevel += (raw - drumTransientLevel) * (raw > drumTransientLevel ? 0.72 : 0.24);
+  drumAverage += (drumTransientLevel - drumAverage) * 0.035;
+  const rise = drumTransientLevel - previousDrumTransient;
+  const threshold = Math.max(0.035, drumAverage * 1.32);
+
+  const hit = drumTransientLevel > threshold &&
+              rise > 0.018 &&
+              now - lastDrumAt > 145;
+  previousDrumTransient = drumTransientLevel * 0.72 + previousDrumTransient * 0.28;
+
+  if (hit) {
+    lastDrumAt = now;
+    drumColorIndex = (drumColorIndex + 1) % drumPalette.length;
+    currentDrumColor = drumPalette[drumColorIndex];
+    drumImpactPulse = Math.max(drumImpactPulse, clamp(0.58 + rise * 8.5, 0.58, 1.35));
+  }
+  return hit;
+}
+
 function draw() {
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
@@ -1395,6 +1477,7 @@ function draw() {
   ctx.clearRect(0, 0, width, height);
 
   const bands = readAudioBands();
+  detectDrumTransient(now);
   if (visualizerTemplate === '3d-tunnel') {
     drawTunnelBackdrop(width, height, now, bands.bass, beatPulse);
   }
@@ -1424,6 +1507,7 @@ function draw() {
   bassImpactPulse *= Math.exp(-delta / 145);
   midWavePulse *= Math.exp(-delta / 225);
   trebleSparkPulse *= Math.exp(-delta / 90);
+  drumImpactPulse *= Math.exp(-delta / 105);
   const bandStatus = document.getElementById('bandStatus');
   if (bandStatus && !audio.paused) bandStatus.textContent = `Bass ${Math.round(bands.bass*100)}% · Mid ${Math.round(bands.mid*100)}% · Treble ${Math.round(bands.treble*100)}%`;
 
@@ -1654,6 +1738,18 @@ function applyMusicCardTemplate(name) {
 }
 document.querySelectorAll('.template').forEach(button => {
   button.addEventListener('click', () => {
+    const card = document.getElementById('liveMusicCard');
+    const selectedLabel = document.getElementById('selectedTemplate');
+
+    // Tekan template yang sedang aktif sekali lagi untuk menonaktifkannya.
+    if (button.classList.contains('active')) {
+      button.classList.remove('active');
+      card.classList.remove('show');
+      activeMusicCard = null;
+      selectedLabel.textContent = 'Belum memilih Music Card';
+      return;
+    }
+
     document.querySelectorAll('.template').forEach(item => item.classList.remove('active'));
     button.classList.add('active');
     applyMusicCardTemplate(button.dataset.template);
