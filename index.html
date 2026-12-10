@@ -1,31 +1,201 @@
 <!DOCTYPE html>
+
 <html lang="id">
 <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <meta content="#090812" name="theme-color"/>
-  <title>BEATFX DJ v2.4 — Dual Band Wave + Live Music Cards</title>
-  <link rel="stylesheet" href="css/style.css"/>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#090812" name="theme-color"/>
+<title>BEATFX DJ v2.4 — Vivu Impact + Live Music Cards</title>
+<style>
+:root{--bg:#080711;--panel:#121020;--panel2:#19152b;--line:#30264c;--purple:#9b55ff;--blue:#19c8ff;--pink:#ff42c8;--muted:#aaa4bd;--white:#f8f6ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#29205a 0%,var(--bg) 48%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:18px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:11px}.logo{width:48px;height:48px;border:1.5px solid #bca4ff;border-radius:15px;display:grid;place-items:center;color:#d9c7ff;box-shadow:0 0 22px #804cff88;background:#17112d}.logo svg{width:35px}.brand h1{font-size:19px;letter-spacing:1.4px;margin:0}.brand small{color:var(--muted);font-size:11px}.pro{border:1px solid #7543b9;background:#24143c;color:#e5caff;border-radius:30px;padding:9px 14px;font-weight:700}
+.hero{padding:25px 22px;border:1px solid #46316c;border-radius:24px;background:linear-gradient(120deg,#21133d,#101426 60%,#101d34);box-shadow:0 12px 45px #0008;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-65px;top:-95px;background:#9d4dff33;filter:blur(5px)}.eyebrow{color:#c7a5ff;font-size:12px;font-weight:800;letter-spacing:2px}.hero h2{font-size:clamp(26px,5vw,42px);line-height:1.1;margin:10px 0}.hero p{color:#c5bfd6;max-width:580px;margin:0 0 20px}.primary{border:0;border-radius:13px;padding:12px 18px;color:#fff;font-weight:800;background:linear-gradient(100deg,#843cff,#287dff);box-shadow:0 5px 20px #713dff55}.secondary{border:1px solid #51436f;border-radius:12px;padding:11px 15px;color:#eee;background:#171329;font-weight:700}
+.section{margin-top:27px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-bottom:13px}.section h3{font-size:17px;margin:0}.section-head span{font-size:12px;color:var(--muted)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.quick button{min-height:82px;text-align:left;padding:13px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#1a1530,#100f1b);color:#fff}.quick b{display:block;font-size:13px;margin-top:7px}.quick i{font-style:normal;font-size:21px;color:#c69bff}
+.templates{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.template{border:1px solid var(--line);border-radius:17px;background:#12101f;padding:10px;text-align:left;color:#fff;min-width:0}.template.active{border-color:var(--blue);box-shadow:0 0 0 1px #19c8ff55,0 0 22px #19c8ff22}.art{height:115px;border-radius:12px;display:grid;place-items:center;overflow:hidden;position:relative;background:radial-gradient(circle at center,#372064,#090914 70%)}.art.glass{background:linear-gradient(135deg,#5b5a67,#15131d 55%,#2b1c42)}.art.reflection{background:linear-gradient(#100b1c,#25132b 65%,#8c4a27)}.art.neon{background:radial-gradient(circle,#00536a,#10102d 65%)}.music-card{width:78%;height:68px;border:1px solid #ffffff80;border-radius:12px;background:#ffffff18;backdrop-filter:blur(8px);padding:10px;box-shadow:0 0 22px #8e50ff55}.bars{height:23px;display:flex;align-items:center;gap:3px;justify-content:center}.bars i{width:3px;border-radius:5px;background:linear-gradient(#29d9ff,#ba5cff);height:var(--h)}.art-label{font-size:10px;color:#fff;margin-top:5px}.template strong{display:block;font-size:13px;margin:9px 2px 2px}.template small{color:var(--muted);font-size:11px;margin-left:2px}
+.workspace{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}.preview,.controls{background:#11101d;border:1px solid var(--line);border-radius:18px;padding:14px}.preview-screen{aspect-ratio:16/9;min-height:190px;border-radius:13px;background:radial-gradient(circle at 50% 55%,#28125b,#080711 68%);display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid #3d2c63}.preview-screen canvas{position:absolute;inset:0;width:100%;height:100%}.live-music-card{display:none;position:absolute;z-index:3;left:10%;right:10%;top:50%;transform:translateY(-50%);min-height:74px;padding:12px 16px;border:1px solid #ffffff88;border-radius:15px;background:#ffffff1c;backdrop-filter:blur(12px);box-shadow:0 0 24px #9b55ff66;text-align:center;pointer-events:none;transition:transform .12s ease-out,box-shadow .12s ease-out,border-color .15s ease}.live-music-card.show{display:block}.live-music-card b{display:block;font-size:clamp(12px,2.3vw,19px);letter-spacing:.6px}.live-music-card small{display:block;color:#ded7f5;font-size:10px;margin-top:3px}.live-card-bars{height:25px;display:flex;align-items:center;justify-content:center;gap:4px;margin-top:5px}.live-card-bars i{width:4px;height:var(--h,12px);border-radius:4px;background:linear-gradient(#27eaff,#b64fff,#ff4cc9);box-shadow:0 0 7px #9b55ff;transition:height .06s linear}.preview-info{position:relative;z-index:1;text-align:center;text-shadow:0 2px 10px #000}.preview-info b{display:block;font-size:clamp(14px,2vw,22px)}.preview-info small{color:#c6b8e8}.control-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.file-label{display:inline-flex;align-items:center;justify-content:center;border:1px solid #51436f;background:#1a1630;padding:10px 13px;border-radius:11px;font-size:12px;font-weight:700}.file-label input{display:none}.track{margin-top:12px;color:var(--muted);font-size:12px}.track audio{width:100%;height:35px;margin-top:6px}.controls label{display:block;color:#c8c0d8;font-size:12px;margin:13px 0 6px}.controls input[type=text]{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:#090812;color:white}.controls input[type=color]{width:100%;height:38px;background:#090812;border:1px solid var(--line);border-radius:9px}.hint{font-size:11px;color:var(--muted);line-height:1.5}.effect-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#11101d}.effect-controls label{display:flex;align-items:center;gap:8px;margin:0;color:#d8d1e8;font-size:12px}.effect-controls input[type=range]{width:120px;accent-color:var(--purple)}.effect-status{font-size:11px;color:var(--muted)}.effect-active{border-color:var(--purple)!important;box-shadow:0 0 18px #9b55ff33}.footer{text-align:center;color:#77718a;font-size:11px;margin-top:28px}
+.viz-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.viz-template{padding:9px;text-align:left;color:#f8f6ff;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#171329,#0e0d18);min-width:0;transition:border-color .18s,box-shadow .18s,transform .18s}
+.viz-template:active{transform:scale(.985)}
+.viz-template.active{border-color:var(--blue);box-shadow:0 0 0 1px #19c8ff44,0 0 20px #19c8ff22}
+.viz-thumb{height:104px;border-radius:10px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,#272052,#090812 72%);border:1px solid #ffffff12}
+.viz-thumb .mini-ring{width:54px;height:54px;border:3px solid #b477ff;border-radius:50%;box-shadow:0 0 12px #9b55ff, inset 0 0 12px #9b55ff66}
+.viz-thumb .mini-bars{height:55px;display:flex;align-items:center;gap:4px}
+.viz-thumb .mini-bars i{display:block;width:5px;border-radius:5px;background:linear-gradient(#25d8ff,#a34dff 65%,#ff42c8);height:var(--bar);box-shadow:0 0 7px #9b55ff}
+.viz-thumb .mini-wave{width:90%;height:42px;border-top:3px solid #9b55ff;border-bottom:2px solid #19c8ff;border-radius:50%;transform:skewY(-8deg);filter:drop-shadow(0 0 6px #9b55ff)}
+.viz-thumb .mini-hex{width:58px;height:58px;border:3px solid #28d8ff;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#19c8ff18;box-shadow:0 0 13px #19c8ff}
+.viz-thumb .mini-frame{position:absolute;inset:12px;border:2px solid #19c8ff;border-radius:8px;box-shadow:0 0 12px #19c8ff,inset 0 0 12px #19c8ff44}
+.viz-thumb .mini-tunnel{position:absolute;inset:0;background:repeating-radial-gradient(ellipse at center,#19c8ff00 0 10px,#19c8ff99 11px 12px,#9b55ff00 13px 21px);transform:perspective(110px) rotateX(48deg) scale(1.35);filter:drop-shadow(0 0 6px #19c8ff)}
+.viz-template strong{display:block;font-size:12px;margin:8px 2px 3px}
+.viz-template small{display:block;color:var(--muted);font-size:10px;line-height:1.35;margin:0 2px 2px}
+.viz-gallery-status{font-size:11px;color:var(--muted);margin-top:9px}
+.photo-settings{margin-top:14px;padding:12px;border:1px solid #30264c;border-radius:12px;background:#0d0b18}
+.photo-settings input[type=range]{width:100%;accent-color:var(--purple)}
+.photo-settings label{margin-top:8px}
+
+/* v0.7 compact editor panels */
+.editor-panel{margin-top:10px;border:1px solid var(--line);border-radius:13px;background:#0d0b18;overflow:hidden}
+.editor-panel summary{list-style:none;cursor:pointer;padding:13px 14px;font-size:13px;font-weight:800;color:#f4edff;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.editor-panel summary::-webkit-details-marker{display:none}
+.editor-panel summary:after{content:'＋';color:#bba0ff;font-size:17px}
+.editor-panel[open] summary:after{content:'−'}
+.editor-panel-body{padding:0 12px 13px;border-top:1px solid #30264c}
+.shape-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:11px}
+.shape-option{min-height:62px;border:1px solid var(--line);border-radius:10px;background:#171329;color:#e8e0f7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11px}
+.shape-option .shape-icon{width:25px;height:25px;border:2px solid #8edfff;display:block;box-shadow:0 0 10px #19c8ff55}
+.shape-option.active{border-color:var(--blue);background:#14253a;box-shadow:0 0 14px #19c8ff22}
+.shape-circle{border-radius:50%}.shape-square{border-radius:2px}.shape-rounded{border-radius:8px}.shape-rectangle{width:31px!important;height:20px!important;border-radius:3px}.shape-diamond{transform:rotate(45deg);width:19px!important;height:19px!important}.shape-hex{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}.shape-triangle{clip-path:polygon(50% 0,100% 100%,0 100%)}.shape-star{clip-path:polygon(50% 0,62% 35%,100% 35%,69% 58%,80% 100%,50% 74%,20% 100%,31% 58%,0 35%,38% 35%)}.shape-heart{border:0!important;background:#ff55c5;clip-path:path('M12 23 C-7 10 2 -2 12 5 C22 -2 31 10 12 23')}
+.band-options{display:grid;grid-template-columns:1fr;gap:8px;padding-top:11px}
+.band-option{display:flex!important;align-items:center;gap:9px!important;margin:0!important;padding:9px 10px;border:1px solid #30264c;border-radius:9px;background:#151226}
+.band-option input{accent-color:var(--purple);width:17px;height:17px}
+.photo-settings{margin-top:10px;padding:0;border:0;background:transparent}
+.photo-settings input[type=range],.layer-controls input[type=range]{width:100%;accent-color:var(--purple)}
+.photo-settings label,.layer-controls label{display:block;color:#c8c0d8;font-size:12px;margin:11px 0 5px}
+.photo-settings .hint{margin:4px 0 8px}
+.effect-layer-root{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.effect-layer{position:absolute;left:50%;top:50%;width:35%;height:35%;transform:translate(-50%,-50%);pointer-events:auto;touch-action:none;cursor:grab;display:grid;place-items:center;user-select:none;outline:1px dashed transparent;border-radius:10px}
+.effect-layer:active{cursor:grabbing}
+.effect-layer.selected{outline:1px dashed #ffffffbb;filter:drop-shadow(0 0 5px #19c8ff)}
+.layer-halo{border:2px solid #35eaff;border-radius:50%;box-shadow:0 0 8px #35eaff,0 0 20px #35eaff88,inset 0 0 18px #35eaff44;background:radial-gradient(circle,transparent 58%,#35eaff12 72%,transparent 74%)}
+.layer-orbit{border:2px solid transparent;border-top-color:#ff55d7;border-bottom-color:#28eaff;border-radius:50%;box-shadow:0 0 13px #ff42c8;outline:1px solid #ffffff55;outline-offset:5px}
+.layer-spark{color:#fff;font-size:clamp(24px,7vw,58px);text-shadow:0 0 5px #fff,0 0 13px #19c8ff,0 0 25px #ff42c8;letter-spacing:.18em;background:radial-gradient(ellipse, #b879ff22,transparent 68%);}
+.layer-laser{height:7%!important;background:linear-gradient(90deg,transparent,#19c8ff 18%,#fff 48%,#ff42c8 82%,transparent);box-shadow:0 0 7px #19c8ff,0 0 18px #ff42c8;border-radius:99px}
+.layer-frame{border:2px solid #b879ff;border-radius:16px;box-shadow:0 0 8px #b879ff,0 0 20px #19c8ff66,inset 0 0 16px #b879ff33;background:linear-gradient(135deg,#19c8ff12,transparent 45%,#ff42c812)}
+.layer-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:11px}
+.layer-preset{border:1px solid var(--line);border-radius:10px;padding:10px;background:#171329;color:#eee;font-size:12px;font-weight:700;text-align:left}
+.layer-preset span{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}
+.layer-list{display:flex;flex-direction:column;gap:6px;padding-top:10px}
+.layer-list-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#151226;color:#eee;border-radius:9px;padding:7px 8px;font-size:11px}
+.layer-list-item.active{border-color:var(--blue);background:#122438}
+.layer-select-btn{flex:1;min-width:0;text-align:left;border:0;background:transparent;color:inherit;padding:4px;font-size:11px}
+.layer-delete-mini{border:1px solid #a33b69;background:#321629;color:#ffc1d9;border-radius:8px;padding:7px 9px;font-size:11px;font-weight:700}
+.layer-selected-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.layer-selected-actions .danger{background:#321629;border-color:#a33b69;color:#ffc1d9}
+.layer-controls{padding-top:10px}
+.layer-action-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.layer-action-row button{border:1px solid var(--line);border-radius:9px;background:#1a1630;color:#eee;padding:8px 10px;font-size:11px}
+.layer-action-row button.danger{border-color:#8c385f;color:#ffb6d7}
+.layer-empty{padding:11px 0;color:var(--muted);font-size:11px}
+.impact-style-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding-top:11px}
+.impact-style-btn{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px;border:1px solid var(--line);border-radius:12px;background:#151226;color:#f8f6ff;text-align:left}
+.impact-style-btn.active{border-color:#19dfff;background:#10243a;box-shadow:0 0 0 1px #19dfff55,0 0 17px #19dfff22}
+.impact-style-btn b{font-size:12px}.impact-style-btn small{font-size:10px;color:var(--muted)}
+.premium-visual-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;padding:11px;border:1px solid var(--line);border-radius:11px;background:#0d0b18}.premium-visual-controls label{display:block!important;margin:0!important;color:#d8d1e8!important;font-size:11px!important}.premium-visual-controls input[type=range]{display:block;width:100%;margin-top:8px;accent-color:var(--blue)}.premium-visual-controls output{color:#fff;font-weight:800;float:right}
+
+.impact-style-art{width:100%;height:76px;display:block;border-radius:9px;overflow:hidden;background-color:#070912;position:relative;border:1px solid #ffffff18;isolation:isolate;box-shadow:inset 0 8px 18px #000a,inset 0 -5px 12px #ffffff08}
+.impact-style-art:before,.impact-style-art:after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
+.petals-art{background:radial-gradient(ellipse at 50% 48%,#111b32 0 24%,#060914 25% 100%)}
+.petals-art:before{width:57px;height:57px;border:7px solid #123d59;border-radius:50%;box-shadow:0 0 0 2px #ff42c8,0 0 15px #19dfff,inset 0 0 12px #19dfff;transform:translate(-50%,-50%) rotateX(58deg);background:conic-gradient(#19dfff,#a45aff,#ff42c8,#19dfff)}
+.petals-art:after{width:40px;height:40px;border-radius:50%;border:4px solid #efffff;box-shadow:0 0 12px #19dfff,inset 0 0 10px #19dfff;transform:translate(-50%,-50%) rotateX(58deg)}
+.double-art{background:radial-gradient(ellipse at 50% 50%,#13233d,#070914 70%)}
+.double-art:before{width:65px;height:47px;border:6px solid #073e75;border-top-color:#75f8ff;border-right-color:#178dff;border-bottom-color:#1944a1;border-radius:50%;box-shadow:0 0 0 2px #168dff,0 0 15px #18dfff;transform:translate(-50%,-50%) rotateX(62deg) rotateZ(-18deg)}
+.double-art:after{width:45px;height:29px;border:3px solid #ff42c8;border-radius:50%;box-shadow:0 0 14px #ff42c8;transform:translate(-50%,-50%) rotateX(62deg) rotateZ(18deg)}
+.burst-art{background:radial-gradient(circle,#4a170d 0 12%,#11101d 36%,#070914 75%)}
+.burst-art:before{width:70px;height:70px;background:repeating-conic-gradient(from 7deg,#ffef8a 0deg 4deg,#ff741f 5deg 10deg,#8f1c48 11deg 14deg,transparent 15deg 22deg);clip-path:polygon(50% 0,61% 34%,100% 15%,70% 50%,100% 84%,59% 68%,50% 100%,39% 68%,0 84%,30% 50%,0 15%,41% 34%);filter:drop-shadow(0 0 8px #ff6a24);transform:translate(-50%,-50%) rotateX(52deg)}
+.burst-art:after{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#fffbd0,#ff8e25 45%,#9d1d3d);box-shadow:0 0 16px #ff6a24}
+.liquid-art{background:radial-gradient(ellipse,#132b48,#070914 74%)}
+.liquid-art:before{width:70px;height:47px;border:9px solid #103f65;border-top-color:#d7ffff;border-left-color:#19dfff;border-right-color:#ba63ff;border-bottom-color:#ff42c8;border-radius:48%;box-shadow:0 0 0 2px #1a9fca,0 0 16px #19dfff;transform:translate(-50%,-50%) rotateX(62deg) rotateZ(-12deg)}
+.liquid-art:after{width:49px;height:29px;border:3px solid #ffffff;border-radius:50%;box-shadow:0 0 10px #ff42c8;transform:translate(-50%,-50%) rotateX(62deg) rotateZ(10deg)}
+.equalizer-art{background:radial-gradient(circle,#0e2c42 0 22%,#070914 72%)}
+.equalizer-art:before{width:68px;height:68px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#19dfff 0deg 4deg,transparent 4deg 7deg,#ff42c8 7deg 10deg,transparent 10deg 14deg);mask:radial-gradient(circle,transparent 0 35%,#000 38% 70%,transparent 73%);filter:drop-shadow(0 0 7px #19dfff);transform:translate(-50%,-50%) rotateX(58deg)}
+.equalizer-art:after{width:25px;height:25px;border-radius:50%;border:3px solid #eaffff;box-shadow:0 0 12px #19dfff,inset 0 0 8px #19dfff}
+
+.prism-art{background:radial-gradient(ellipse at 50% 55%,#163451,#070914 72%)}
+.prism-art:before{width:72px;height:53px;border:7px solid #105078;border-top-color:#e8ffff;border-right-color:#28dfff;border-bottom-color:#6745ca;border-radius:15%;transform:translate(-50%,-50%) rotateX(62deg) rotateZ(22deg);box-shadow:0 0 0 3px #174a8a,0 0 18px #19dfff}
+.prism-art:after{width:49px;height:34px;border:4px solid #dfffff;border-radius:14%;transform:translate(-50%,-50%) rotateX(62deg) rotateZ(22deg);box-shadow:0 0 12px #19dfff}
+.helix-art{background:radial-gradient(ellipse,#17274b,#070914 72%)}
+.helix-art:before{width:69px;height:43px;border:8px solid #153f77;border-left-color:#ff42c8;border-right-color:#1bdfff;border-radius:50%;transform:translate(-50%,-50%) rotateX(66deg) rotateZ(38deg);box-shadow:0 0 16px #19dfff}
+.helix-art:after{width:69px;height:43px;border:7px solid #14345f;border-left-color:#19dfff;border-right-color:#bc63ff;border-radius:50%;transform:translate(-50%,-50%) rotateX(66deg) rotateZ(-38deg);box-shadow:0 0 14px #ff42c8}
+.crystal-art{background:radial-gradient(circle,#39254f,#080914 72%)}
+.crystal-art:before{width:72px;height:64px;background:conic-gradient(from 20deg,#fff,#ffb54e,#a13bff,#19dfff,#fff);clip-path:polygon(50% 0,64% 33%,100% 18%,73% 53%,94% 91%,52% 72%,15% 100%,29% 58%,0 27%,39% 35%);transform:translate(-50%,-50%) rotateX(48deg);filter:drop-shadow(0 0 9px #a75bff)}
+.crystal-art:after{width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 18px #fff,0 0 30px #19dfff}
+.vortex-art{background:radial-gradient(ellipse,#172c4b,#070914 72%)}
+.vortex-art:before{width:68px;height:60px;border:8px solid transparent;border-top-color:#19dfff;border-right-color:#a65cff;border-bottom-color:#ff42c8;border-left-color:#fff;border-radius:50%;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(35deg);box-shadow:0 0 16px #19dfff}
+.vortex-art:after{width:45px;height:37px;border:5px solid transparent;border-top-color:#fff;border-right-color:#19dfff;border-bottom-color:#ff42c8;border-radius:50%;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-25deg)}
+
+
+.impact-color-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:11px;background:#121020}
+.impact-color-controls label{display:block;margin:0;color:#d8d1e8;font-size:11px}
+.impact-color-controls select,.impact-color-controls input[type=color]{width:100%;height:38px;margin-top:6px;padding:6px;background:#090812;color:#fff;border:1px solid var(--line);border-radius:9px}
+.impact-color-controls input:disabled{opacity:.42}
+
+.top-actions{display:flex;align-items:center;gap:8px}
+.editor-trigger{border:1px solid #7e62c5;border-radius:12px;padding:9px 15px;background:linear-gradient(120deg,#30205a,#142b48);color:#f7f3ff;font-weight:800;box-shadow:0 0 18px #7f52ff33}
+.editor-overlay{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:12px;background:#05040de8;backdrop-filter:blur(12px)}
+.editor-overlay.open{display:flex}
+.editor-shell{width:min(960px,100%);height:min(92dvh,900px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #514078;border-radius:20px;background:linear-gradient(160deg,#171329,#090812 75%);box-shadow:0 25px 90px #000c}
+.editor-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid #30264c;background:linear-gradient(110deg,#241544,#11172b)}
+.editor-header h2{font-size:20px;margin:4px 0}
+.editor-header p{font-size:11px;color:var(--muted);margin:0}
+.editor-eyebrow{font-size:9px;letter-spacing:2px;color:#c4a2ff;font-weight:900}
+.editor-close{width:40px;height:40px;flex:0 0 40px;border:1px solid #6b548c;border-radius:50%;background:#211a34;color:#fff;font-size:26px;line-height:1}
+.editor-tabs{display:flex;gap:7px;padding:10px 13px;border-bottom:1px solid #30264c;background:#0e0c19}
+.editor-tab{flex:1;min-height:40px;border:1px solid #30264c;border-radius:10px;background:#151226;color:#dcd4ec;font-size:12px;font-weight:800}
+.editor-tab.active{border-color:#26d9ff;background:#102b40;color:#fff;box-shadow:0 0 15px #19c8ff22}
+.editor-content{flex:1;min-height:0;overflow:auto;padding:13px 16px 18px;overscroll-behavior:contain}
+.editor-page{display:none}
+.editor-page.active{display:block}
+.editor-page .editor-panel{margin-top:0;margin-bottom:10px}
+.editor-page .impact-style-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.editor-page .impact-style-btn{background:linear-gradient(145deg,#1b1830,#0e0d18)}
+.editor-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 15px;border-top:1px solid #30264c;background:#100e1c}
+.editor-footer span{font-size:11px;color:var(--muted)}
+.editor-footer .primary{padding:9px 18px}
+.layered-wave-art{background:radial-gradient(ellipse,#20134e,#060812 72%)}
+.layered-wave-art:before{width:78px;height:62px;border-radius:45%;background:conic-gradient(from 15deg,#ff27ca,#5c43ff,#13dfff,#31ff9b,#ff27ca);transform:translate(-50%,-50%) rotateX(56deg);filter:drop-shadow(0 0 10px #19dfff)}
+.layered-wave-art:after{width:43px;height:43px;border-radius:50%;background:#05050a;border:2px solid #dffaff;box-shadow:0 0 10px #19dfff}
+.wave-composer-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px;padding:11px;border:1px solid var(--line);border-radius:11px;background:#0d0b18}
+.wave-composer-controls label{display:block!important;margin:0!important;color:#d8d1e8!important;font-size:11px!important}
+.wave-composer-controls input{display:block;width:100%;margin-top:8px;accent-color:var(--blue)}
+.wave-composer-controls output{float:right;color:#fff;font-weight:800}
+@media(max-width:650px){
+ .editor-overlay{padding:0;align-items:stretch}
+ .editor-shell{width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0}
+ .editor-header{padding:13px 14px}
+ .editor-tabs{gap:5px;padding:8px}
+ .editor-tab{font-size:11px;min-width:0}
+ .editor-content{padding:11px 10px 16px}
+ .editor-page .impact-style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wave-composer-controls{grid-template-columns:1fr 1fr}
+ .editor-footer{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+}
+
+@media(max-width:650px){.shape-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.editor-panel summary{padding:12px}.layer-presets{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-color-controls{grid-template-columns:1fr 1fr}.premium-visual-controls{grid-template-columns:1fr 1fr}}
+
+@media(max-width:650px){.viz-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.viz-thumb{height:94px}}
+@media(max-width:650px){.app{padding:13px 12px 30px}.quick{grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:1fr}.hero{padding:21px 17px}.art{height:100px}.top{margin-bottom:17px}}
+
+/* v2.3: preview-first layout and full preset visibility */
+.top{position:sticky;top:0;z-index:30;padding:8px 0;background:linear-gradient(180deg,#080711 78%,#080711dd);backdrop-filter:blur(12px)}
+#workspace{margin-top:16px}
+@media(max-width:700px){
+  .app{padding:10px 10px 28px}
+  .workspace{grid-template-columns:1fr}
+  .preview,.controls{padding:10px}
+  .preview-screen{aspect-ratio:9/16;min-height:360px;max-height:68vh}
+}
+</style>
 </head>
 <body>
 <div class="app">
 <header class="top">
 <div class="brand">
 <div aria-label="BEATFX DJ logo" class="logo">
-<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 64 64"><path d="M9 34V28a23 23 0 0 1 46 0v6"></path><path d="M9 31h7a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-2A5 5 0 0 1 9 48V31Zm46 0h-7a5 5 0 0 0-5 5v12a5 5 0 0 0 5 5h2a5 5 0 0 0 5-5V31Z"></path><path d="M23 40h5l3-7 5 16 4-12 3 5h4"></path></svg>
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 64 64"><path d="M9 34V28a23 23 0 0 1 46 0v6"></path><path d="M9 31h7a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-2A5 5 0 0 1 9 48V31Zm46 0h-7a5 5 0 0 0-5 5v12a5 5 0 0 0 5 5h2a5 5 0 0 0 5-5V31Z"></path><path d="M23 40h5l3-7 5 16 4-12 3 5h4"></path></svg>
 </div>
 <div><h1>BEATFX DJ</h1><small>MUSIC VISUALIZER &amp; DJ VIDEO MAKER</small></div>
 </div>
 <div class="top-actions">
 <button aria-controls="editorOverlay" aria-haspopup="dialog" class="editor-trigger" id="openEditorBtn" type="button">✎ Editor</button>
-<button class="pro" id="proBtn" type="button">✦ PRO</button>
+<button class="pro" id="proBtn">✦ PRO</button>
 </div>
 </header>
 <section class="hero">
 <div class="eyebrow">CREATE • FEEL • VISUALIZE</div>
 <h2>Turn your music<br/>into a visual experience.</h2>
 <p>Buat visualizer musik, Music Card, dan efek DJ yang bergerak mengikuti irama lagu.</p>
-<button class="primary" id="startBtn" type="button">＋ Buat Proyek Baru</button>
+<button class="primary" id="startBtn">＋ Buat Proyek Baru</button>
 </section><section class="section" id="workspace">
 <div class="section-head"><h3>Live Studio Preview</h3><span id="selectedTemplate">Belum memilih Music Card</span></div>
 <div class="workspace">
@@ -35,7 +205,7 @@
 <label class="file-label">♫ Upload Musik <input accept="audio/*" id="audioFile" type="file"/></label>
 <label class="file-label">▧ Foto Background <input accept="image/*" id="imageFile" type="file"/></label>
 <label class="file-label">◉ Foto Tengah <input accept="image/*" id="centerPhotoFile" type="file"/></label>
-<button class="secondary" id="playBtn" type="button">▶ Play</button>
+<button class="secondary" id="playBtn">▶ Play</button>
 </div>
 <div class="track"><div id="fileName">Belum ada musik dipilih</div><audio controls="" id="audio"></audio></div>
 </div>
@@ -51,19 +221,19 @@
 <section class="section">
 <div class="section-head"><h3>Studio</h3><span>Pilih fitur untuk mulai</span></div>
 <div class="quick">
-<button data-jump="workspace" type="button"><i>◉</i><b>Music Visualizer</b></button>
-<button data-jump="templates" type="button"><i>▣</i><b>Music Card</b></button>
-<button data-jump="effects" type="button"><i>✧</i><b>Beat Effects</b></button>
-<button data-jump="projects" type="button"><i>▤</i><b>Projects</b></button>
+<button data-jump="workspace"><i>◉</i><b>Music Visualizer</b></button>
+<button data-jump="templates"><i>▣</i><b>Music Card</b></button>
+<button data-jump="effects"><i>✧</i><b>Beat Effects</b></button>
+<button data-jump="projects"><i>▤</i><b>Projects</b></button>
 </div>
 </section>
 <section class="section" id="templates">
 <div class="section-head"><h3>Music Card Templates</h3><span>4 gaya awal</span></div>
 <div class="templates">
-<button class="template" data-template="Glass Music" type="button"><div class="art glass"><div class="music-card"><div style="font-size:10px">♫ &nbsp; YOUR MUSIC</div><div class="bars"><i style="--h:9px"></i><i style="--h:18px"></i><i style="--h:13px"></i><i style="--h:22px"></i><i style="--h:11px"></i><i style="--h:19px"></i><i style="--h:8px"></i></div></div></div><strong>Glass Music</strong><small>Transparan seperti kaca</small></button>
-<button class="template" data-template="3D Music Card" type="button"><div class="art"><div class="music-card" style="transform:perspective(300px) rotateY(-9deg);box-shadow:0 12px 24px #000"><div style="font-size:10px">◉ &nbsp; 3D MUSIC</div><div class="bars"><i style="--h:8px"></i><i style="--h:20px"></i><i style="--h:15px"></i><i style="--h:24px"></i><i style="--h:12px"></i><i style="--h:19px"></i></div></div></div><strong>3D Music Card</strong><small>Kartu musik melayang</small></button>
-<button class="template" data-template="Reflection Music" type="button"><div class="art reflection"><div class="music-card" style="border-color:#e6b56d;background:#180e1dcc;box-shadow:0 10px 25px #ff9e3b55"><div style="font-size:10px;text-align:center">REFLECTION</div><div class="bars"><i style="--h:8px"></i><i style="--h:20px"></i><i style="--h:15px"></i><i style="--h:24px"></i><i style="--h:12px"></i><i style="--h:19px"></i></div></div></div><strong>Reflection Music</strong><small>Efek pantulan cahaya</small></button>
-<button class="template" data-template="DJ Neon Card" type="button"><div class="art neon"><div class="music-card" style="border-color:#31eaff;box-shadow:0 0 25px #00cfff88"><div style="font-size:10px;color:#9ff5ff;text-align:center">DJ NEON</div><div class="bars"><i style="--h:8px"></i><i style="--h:20px"></i><i style="--h:15px"></i><i style="--h:24px"></i><i style="--h:12px"></i><i style="--h:19px"></i></div></div></div><strong>DJ Neon Card</strong><small>Neon biru dan cyan</small></button>
+<button class="template" data-template="Glass Music"><div class="art glass"><div class="music-card"><div style="font-size:10px">♫   YOUR MUSIC</div><div class="bars"><i style="--h:9px"></i><i style="--h:18px"></i><i style="--h:13px"></i><i style="--h:22px"></i><i style="--h:11px"></i><i style="--h:19px"></i><i style="--h:8px"></i></div></div></div><strong>Glass Music</strong><small>Transparan seperti kaca</small></button>
+<button class="template" data-template="3D Music Card"><div class="art"><div class="music-card" style="transform:perspective(300px) rotateY(-9deg);box-shadow:0 12px 24px #000"><div style="font-size:10px">◉   3D MUSIC</div><div class="bars"><i style="--h:8px"></i><i style="--h:20px"></i><i style="--h:15px"></i><i style="--h:24px"></i><i style="--h:12px"></i><i style="--h:19px"></i></div></div></div><strong>3D Music Card</strong><small>Kartu musik melayang</small></button>
+<button class="template" data-template="Reflection Music"><div class="art reflection"><div class="music-card" style="border-color:#e6b56d;background:#180e1dcc;box-shadow:0 10px 25px #ff9e3b55"><div style="font-size:10px;text-align:center">REFLECTION</div><div class="bars"><i style="--h:8px"></i><i style="--h:20px"></i><i style="--h:15px"></i><i style="--h:24px"></i><i style="--h:12px"></i><i style="--h:19px"></i></div></div></div><strong>Reflection Music</strong><small>Efek pantulan cahaya</small></button>
+<button class="template" data-template="DJ Neon Card"><div class="art neon"><div class="music-card" style="border-color:#31eaff;box-shadow:0 0 25px #00cfff88"><div style="font-size:10px;color:#9ff5ff;text-align:center">DJ NEON</div><div class="bars"><i style="--h:8px"></i><i style="--h:20px"></i><i style="--h:15px"></i><i style="--h:24px"></i><i style="--h:12px"></i><i style="--h:19px"></i></div></div></div><strong>DJ Neon Card</strong><small>Neon biru dan cyan</small></button>
 </div>
 </section>
 <section class="section" id="visualizer-templates">
@@ -204,7 +374,7 @@
 </label>
 </div>
 <p class="hint" id="impactStyleStatus">Model 3D Organic Wave aktif. Pilih preset lain untuk mengganti bentuk utama.</p>
-<p class="hint">Gelombang organik berlapis menjadi preset awal. Setiap preset mengganti bentuk utama; foto tetap stabil dan efek tambahan diatur terpisah.</p>
+<p class="hint">Gaya hentakan ala Vivu merespons kick/sub-bass dengan shockwave ring dan bar radial. Foto tetap stabil dan efek tambahan diatur terpisah.</p>
 </div>
 </details>
 </div>
@@ -234,7 +404,7 @@
 <p class="hint"><span id="photoSizeValue">72%</span> · Ukuran foto tetap saat musik menghentak.</p>
 <label for="bassImpactInput">Kekuatan efek bass</label>
 <input id="bassImpactInput" max="150" min="0" type="range" value="90"/>
-<p class="hint"><span id="bassImpactValue">90%</span> · Mengatur kekuatan gelombang, bukan ukuran foto.</p>
+<p class="hint"><span id="bassImpactValue">90%</span> · Mengatur kekuatan gelombang dan shockwave Vivu.</p>
 </div>
 </details>
 </div>
@@ -279,7 +449,7 @@
 <summary>♫ Efek Tambahan (Opsional)</summary>
 <div class="editor-panel-body">
 <div class="band-options">
-<label class="band-option"><input checked="" id="bassEffectToggle" type="checkbox"/> <span><b>Bass / Kick Impact</b><br/><small class="hint">Gelombang melebar dengan warna yang berganti saat hentakan.</small></span></label>
+<label class="band-option"><input checked="" id="bassEffectToggle" type="checkbox"/> <span><b>Bass / Kick Impact</b><br/><small class="hint">Hentakan Vivu + shockwave ring saat kick/bass muncul.</small></span></label>
 <label class="band-option"><input checked="" id="midEffectToggle" type="checkbox"/> <span><b>Mid Wave</b><br/><small class="hint">Gelombang kedua bergoyang secara terpisah.</small></span></label>
 <label class="band-option"><input checked="" id="trebleEffectToggle" type="checkbox"/> <span><b>Treble Sparks</b><br/><small class="hint">Percikan kecil muncul saat frekuensi tinggi terdengar.</small></span></label>
 </div>
@@ -315,8 +485,1490 @@
 <div class="section-head"><h3>My Projects</h3><span>Local preview</span></div>
 <div class="preview"><p style="margin:0;color:var(--muted);font-size:13px">Belum ada proyek tersimpan. Sistem penyimpanan proyek akan ditambahkan pada tahap berikutnya.</p></div>
 </section>
-<div class="footer">BEATFX DJ • v2.4 • Avee-style Dual Wave + Music Cards</div>
+<div class="footer">BEATFX DJ • v2.4 • Vivu Impact + Live Music Cards</div>
 </div>
-<script src="js/app.js"></script>
+<script>
+const audio = document.getElementById('audio');
+const fileInput = document.getElementById('audioFile');
+const canvas = document.getElementById('visualizer');
+const ctx = canvas.getContext('2d');
+
+let audioContext = null;
+let analyser = null;
+let source = null;
+let frequencyData = null;
+let currentUrl = null;
+let accent = '#9b55ff';
+let visualizerType = 'circle';
+let visualizerTemplate = 'neon-circle';
+let centerPhoto = null;
+let centerPhotoUrl = null;
+let photoSize = 72;
+let bassImpact = 90;
+let photoShape = 'circle';
+let bassEffectEnabled = true;
+let midEffectEnabled = true;
+let trebleEffectEnabled = true;
+let bassImpactPulse = 0;
+let midWavePulse = 0;
+let trebleSparkPulse = 0;
+
+// Vivu-style transient impulse + expanding shockwave rings
+let vivuPunch = 0;
+let vivuPrevSub = 0;
+let shockwaves = [];
+let lastShockwaveAt = 0;
+
+let drumImpactPulse = 0;
+let previousDrumSpectrum = null;
+let drumAverage = 0.0012;
+let lastDrumAt = 0;
+let currentDrumColor = '#35f5e6';
+const drumPalette = ['#35f5e6', '#54a8ff', '#b5ff36', '#ff4bd8'];
+let drumColorIndex = 0;
+
+let midEnergy = 0;
+let midAverage = 0.035;
+let previousMidEnergy = 0;
+let trebleEnergy = 0;
+let trebleAverage = 0.025;
+let previousTrebleEnergy = 0;
+let lastMidAt = 0;
+let lastTrebleAt = 0;
+const bassPalette = ['#19c8ff','#388bff','#9b55ff','#ff42c8','#38e6c2','#f5a623'];
+const midPalette = ['#ff42c8','#bd68ff','#ff8d5b','#e75cff'];
+const treblePalette = ['#c7ff50','#fff06a','#5dffd1','#8eeaff'];
+let impactStyle = 'layered-wave';
+let waveAmplitude = 100;
+let waveLayerCount = 5;
+let waveThickness = 18;
+let visualDepth = 70;
+let visualRotation = 55;
+let effectColorMode = 'rainbow';
+let customEffectColor = '#18dfff';
+const effectColorPalettes = {
+  'electric-blue':['#00eaff','#168dff','#63f4ff','#2454ff','#b7fbff'],
+  'purple-pink':['#ff29c8','#c13cff','#8e5dff','#ff70e8','#f4b0ff'],
+  fire:['#ff3b24','#ff741f','#ffc22e','#ff286f','#fff05a'],
+  'aqua-green':['#00f5d4','#00c9ff','#72ff45','#00ff91','#a6fff0']
+};
+function getEffectColor(index, band='bass') {
+  if (effectColorMode === 'custom') return customEffectColor;
+  if (effectColorMode === 'rainbow') {
+    const src = band === 'mid' ? midPalette : (band === 'treble' ? treblePalette : bassPalette);
+    return src[index % src.length];
+  }
+  const palette = effectColorPalettes[effectColorMode] || bassPalette;
+  return palette[index % palette.length];
+}
+let bassColorIndex = 0;
+let midColorIndex = 0;
+let trebleColorIndex = 0;
+let currentBassColor = bassPalette[0];
+let currentMidColor = midPalette[0];
+let currentTrebleColor = treblePalette[0];
+let activeMusicCard = null;
+
+let effectLayers = [];
+let selectedLayerId = null;
+let layerIdCounter = 1;
+
+let particlesEnabled = false;
+let particleIntensity = 55;
+let beatSensitivity = 70;
+let particles = [];
+
+let bassEnergy = 0;
+let bassAverage = 0.035;
+let previousBassEnergy = 0;
+let beatPulse = 0;
+let lastBeatAt = 0;
+let lastBeatUiAt = 0;
+let lastFrameAt = 0;
+let beatCount = 0;
+
+const particleColors = ['#b879ff', '#35d7ff', '#ff5bd5', '#ffffff'];
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function hexToRgba(hex, alpha) {
+  const clean = String(hex || '#9b55ff').replace('#', '');
+  const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+  const n = parseInt(full, 16);
+  if (Number.isNaN(n)) return `rgba(155,85,255,${alpha})`;
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+function shadeWaveColor(hex, amount) {
+  const clean = String(hex || '#9b55ff').replace('#', '');
+  const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+  const n = parseInt(full, 16);
+  const r = Math.max(0, Math.min(255, Math.round(((n >> 16) & 255) * amount)));
+  const g = Math.max(0, Math.min(255, Math.round(((n >> 8) & 255) * amount)));
+  const b = Math.max(0, Math.min(255, Math.round((n & 255) * amount)));
+  return `rgb(${r},${g},${b})`;
+}
+
+function seedParticles(width, height) {
+  const count = Math.round(18 + particleIntensity * 0.85);
+  particles = Array.from({ length: count }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    vx: (Math.random() - 0.5) * 0.45,
+    vy: -(0.2 + Math.random() * 0.65),
+    size: 1 + Math.random() * 2.2,
+    phase: Math.random() * Math.PI * 2,
+    color: particleColors[Math.floor(Math.random() * particleColors.length)],
+    boost: 0,
+    burstX: 0,
+    burstY: 0
+  }));
+}
+
+function resizeCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+  canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (particlesEnabled) seedParticles(rect.width, rect.height);
+}
+
+if ('ResizeObserver' in window) {
+  new ResizeObserver(resizeCanvas).observe(canvas);
+} else {
+  window.addEventListener('resize', resizeCanvas);
+}
+resizeCanvas();
+
+async function ensureAudioGraph() {
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) {
+    throw new Error('Browser ini belum mendukung Web Audio API.');
+  }
+
+  if (!audioContext) {
+    audioContext = new AudioContextClass();
+  }
+
+  if (!analyser) {
+    analyser = audioContext.createAnalyser();
+    analyser.fftSize = 2048;
+    analyser.smoothingTimeConstant = 0.14;
+    analyser.minDecibels = -90;
+    analyser.maxDecibels = -18;
+
+    source = audioContext.createMediaElementSource(audio);
+    source.connect(analyser);
+    analyser.connect(audioContext.destination);
+
+    frequencyData = new Uint8Array(analyser.frequencyBinCount);
+  }
+
+  if (audioContext.state === 'suspended') {
+    await audioContext.resume();
+  }
+}
+
+function readAudioBands() {
+  if (!analyser || !frequencyData || audio.paused) {
+    bassEnergy *= 0.85;
+    midEnergy *= 0.87;
+    trebleEnergy *= 0.89;
+    previousBassEnergy *= 0.92;
+    previousMidEnergy *= 0.92;
+    previousTrebleEnergy *= 0.92;
+    vivuPrevSub *= 0.9;
+    return { bass: bassEnergy, mid: midEnergy, treble: trebleEnergy, beat: false, strength: 0, bassHit: false, midHit: false, trebleHit: false, bassStrength: 0, midStrength: 0, trebleStrength: 0 };
+  }
+
+  analyser.getByteFrequencyData(frequencyData);
+  const binHz = audioContext.sampleRate / analyser.fftSize;
+  const averageBand = (lowHz, highHz) => {
+    const first = Math.max(1, Math.floor(lowHz / binHz));
+    const last = Math.min(frequencyData.length - 1, Math.ceil(highHz / binHz));
+    let total = 0, count = 0;
+    for (let i = first; i <= last; i++) { total += frequencyData[i] / 255; count++; }
+    return count ? total / count : 0;
+  };
+
+  // Sub-bass kick emphasis (32-135 Hz) for crisp Vivu-style punch
+  const rawKick = averageBand(32, 135);
+  const mid = averageBand(180, 1800);
+  const treble = averageBand(2500, 10000);
+
+  const smooth = (current, raw, attack, release) => current + (raw - current) * (raw > current ? attack : release);
+  bassEnergy = smooth(bassEnergy, rawKick, 0.72, 0.16);
+  midEnergy = smooth(midEnergy, mid, 0.52, 0.18);
+  trebleEnergy = smooth(trebleEnergy, treble, 0.62, 0.22);
+
+  bassAverage += (bassEnergy - bassAverage) * 0.015;
+  midAverage += (midEnergy - midAverage) * 0.012;
+  trebleAverage += (trebleEnergy - trebleAverage) * 0.012;
+
+  const now = performance.now();
+  const sensitivity = beatSensitivity / 100;
+  const bassRise = bassEnergy - previousBassEnergy;
+  const midRise = midEnergy - previousMidEnergy;
+  const trebleRise = trebleEnergy - previousTrebleEnergy;
+
+  const bassThreshold = Math.max(0.025, bassAverage * (1.28 - sensitivity * 0.34));
+  const midThreshold = Math.max(0.018, midAverage * 1.12);
+  const trebleThreshold = Math.max(0.014, trebleAverage * 1.16);
+
+  const bassHit = bassEffectEnabled && bassEnergy > bassThreshold && bassRise > (0.009 - sensitivity * 0.003) && now - lastBeatAt > 145;
+  const midHit = midEffectEnabled && midEnergy > midThreshold && midRise > 0.0045 && now - lastMidAt > 120;
+  const trebleHit = trebleEffectEnabled && trebleEnergy > trebleThreshold && trebleRise > 0.0035 && now - lastTrebleAt > 80;
+
+  let strength = 0, bassStrength = 0, midStrength = 0, trebleStrength = 0;
+
+  if (bassHit) {
+    bassStrength = clamp(0.42 + (bassEnergy - bassThreshold) * 4.8 + bassRise * 9, 0.42, 1.5);
+    strength = bassStrength;
+    lastBeatAt = now;
+    beatCount++;
+    bassColorIndex = (bassColorIndex + 1) % bassPalette.length;
+    currentBassColor = getEffectColor(bassColorIndex, 'bass');
+    vivuPunch = Math.max(vivuPunch, bassStrength * (0.65 + (bassImpact / 100) * 0.65));
+
+    if (now - lastShockwaveAt > 130 && shockwaves.length < 6) {
+      shockwaves.push({
+        radius: 0,
+        alpha: clamp(0.65 + bassStrength * 0.25, 0.35, 0.92),
+        color: currentBassColor
+      });
+      lastShockwaveAt = now;
+    }
+
+    if (now - lastBeatUiAt > 200) {
+      document.getElementById('beatStatus').textContent = 'Vivu Beat: ' + beatCount;
+      lastBeatUiAt = now;
+    }
+  }
+
+  if (midHit) {
+    midStrength = clamp(0.48 + (midEnergy - midThreshold) * 5.2 + midRise * 13, 0.42, 1.45);
+    lastMidAt = now;
+    midColorIndex = (midColorIndex + 1) % midPalette.length;
+    currentMidColor = getEffectColor(midColorIndex, 'mid');
+  }
+  if (trebleHit) {
+    trebleStrength = clamp(0.42 + (trebleEnergy - trebleThreshold) * 6.0 + trebleRise * 16, 0.38, 1.35);
+    lastTrebleAt = now;
+    trebleColorIndex = (trebleColorIndex + 1) % treblePalette.length;
+    currentTrebleColor = getEffectColor(trebleColorIndex, 'treble');
+  }
+
+  previousBassEnergy = bassEnergy;
+  previousMidEnergy = midEnergy;
+  previousTrebleEnergy = trebleEnergy;
+  vivuPrevSub = rawKick;
+  return { bass: bassEnergy, mid: midEnergy, treble: trebleEnergy, beat: bassHit, strength, bassHit, midHit, trebleHit, bassStrength, midStrength, trebleStrength };
+}
+
+function detectDrumTransient(now) {
+  if (!analyser || !frequencyData || audio.paused) {
+    drumAverage = Math.max(0.0008, drumAverage * 0.97);
+    previousDrumSpectrum = null;
+    drumImpactPulse *= 0.92;
+    return false;
+  }
+
+  const binHz = audioContext.sampleRate / analyser.fftSize;
+  const first = Math.max(1, Math.floor(170 / binHz));
+  const last = Math.min(frequencyData.length - 1, Math.ceil(7600 / binHz));
+
+  if (!previousDrumSpectrum || previousDrumSpectrum.length !== frequencyData.length) {
+    previousDrumSpectrum = new Uint8Array(frequencyData);
+    return false;
+  }
+
+  let positiveFlux = 0;
+  let bins = 0;
+  for (let i = first; i <= last; i++) {
+    const rise = frequencyData[i] - previousDrumSpectrum[i];
+    if (rise > 3) positiveFlux += rise / 255;
+    bins++;
+  }
+  previousDrumSpectrum.set(frequencyData);
+
+  const onset = bins ? positiveFlux / bins : 0;
+  drumAverage += (onset - drumAverage) * (onset > drumAverage ? 0.075 : 0.012);
+  const threshold = Math.max(0.0015, drumAverage * 1.62);
+  const hit = onset > threshold && onset - drumAverage > 0.00055 && now - lastDrumAt > 125;
+
+  if (hit) {
+    lastDrumAt = now;
+    drumColorIndex = (drumColorIndex + 1) % drumPalette.length;
+    currentDrumColor = drumPalette[drumColorIndex];
+    drumImpactPulse = Math.max(drumImpactPulse, clamp(0.68 + (onset - threshold) * 90, 0.68, 1.42));
+  }
+  return hit;
+}
+
+function photoShapePath(shape, width, height) {
+  const hw = width / 2, hh = height / 2;
+  ctx.beginPath();
+  if (shape === 'circle') {
+    ctx.ellipse(0, 0, hw, hh, 0, 0, Math.PI * 2);
+  } else if (shape === 'square') {
+    const side = Math.min(width, height); ctx.rect(-side/2, -side/2, side, side);
+  } else if (shape === 'rounded') {
+    const side = Math.min(width, height); ctx.roundRect(-side/2, -side/2, side, side, side * 0.18);
+  } else if (shape === 'rectangle') {
+    ctx.roundRect(-hw, -hh * 0.68, width, height * 1.36, Math.min(width, height) * 0.10);
+  } else if (shape === 'diamond') {
+    ctx.moveTo(0, -hh); ctx.lineTo(hw, 0); ctx.lineTo(0, hh); ctx.lineTo(-hw, 0); ctx.closePath();
+  } else if (shape === 'hexagon') {
+    for (let i=0;i<6;i++){const a=-Math.PI/2+i*Math.PI/3;const x=Math.cos(a)*hw;const y=Math.sin(a)*hh;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.closePath();
+  } else if (shape === 'triangle') {
+    ctx.moveTo(0,-hh);ctx.lineTo(hw,hh);ctx.lineTo(-hw,hh);ctx.closePath();
+  } else if (shape === 'star') {
+    for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5;const r=i%2?0.48:1;const x=Math.cos(a)*hw*r;const y=Math.sin(a)*hh*r;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.closePath();
+  } else if (shape === 'heart') {
+    ctx.moveTo(0, hh*0.92);ctx.bezierCurveTo(-hw*1.25,hh*0.10,-hw*0.95,-hh*0.86,-hw*0.28,-hh*0.72);ctx.bezierCurveTo(-hw*0.04,-hh*0.66,0,-hh*0.45,0,-hh*0.40);ctx.bezierCurveTo(0,-hh*0.45,hw*0.04,-hh*0.66,hw*0.28,-hh*0.72);ctx.bezierCurveTo(hw*0.95,-hh*0.86,hw*1.25,hh*0.10,0,hh*0.92);ctx.closePath();
+  }
+}
+
+function getPhotoBox(shape, base) {
+  if (shape === 'rectangle') return { width: base * 2.05, height: base * 1.38 };
+  if (shape === 'heart') return { width: base * 1.85, height: base * 1.72 };
+  if (shape === 'triangle' || shape === 'diamond') return { width: base * 1.72, height: base * 1.72 };
+  return { width: base * 1.78, height: base * 1.78 };
+}
+
+function drawTunnelBackdrop(width, height, now, bass, pulse) {
+  const cx = width / 2;
+  const cy = height / 2;
+  const movement = (now * 0.00014 * (0.4 + visualRotation / 55)) % 1;
+  ctx.save();
+  ctx.lineWidth = 1.3;
+  ctx.strokeStyle = accent;
+  ctx.shadowColor = accent;
+  ctx.shadowBlur = 10 + bass * 18 + pulse * 14;
+  for (let i = 0; i < 8; i++) {
+    const progress = ((i / 8) + movement) % 1;
+    const scale = 0.12 + progress * 1.22;
+    const rw = width * 0.12 * scale;
+    const rh = height * 0.11 * scale;
+    ctx.globalAlpha = 0.12 + (1 - progress) * 0.44;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rw + pulse * 7, rh + pulse * 5, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 0.22;
+  for (let i = 0; i < 16; i++) {
+    const angle = (i / 16) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(angle) * width, cy + Math.sin(angle) * height);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawDjNeonFrame(width, height, bass, pulse) {
+  const inset = 15 + pulse * 5;
+  const radius = 13;
+  ctx.save();
+  ctx.strokeStyle = accent;
+  ctx.shadowColor = accent;
+  ctx.shadowBlur = 12 + bass * 22 + pulse * 16;
+  ctx.lineWidth = 2 + pulse * 1.4;
+  ctx.globalAlpha = 0.75 + bass * 0.2;
+  ctx.beginPath();
+  ctx.roundRect(inset, inset, width - inset * 2, height - inset * 2, radius);
+  ctx.stroke();
+  const corner = 26 + pulse * 9;
+  ctx.lineWidth = 3;
+  [[inset,inset,1,1],[width-inset,inset,-1,1],[inset,height-inset,1,-1],[width-inset,height-inset,-1,-1]].forEach(([x,y,sx,sy]) => {
+    ctx.beginPath();
+    ctx.moveTo(x + sx * corner, y);
+    ctx.lineTo(x, y);
+    ctx.lineTo(x, y + sy * corner);
+    ctx.stroke();
+  });
+  ctx.restore();
+}
+
+// Vivu-inspired radial beat shockwaves + crisp kick bars
+function drawVivuShockwaves(baseRadius, delta) {
+  if (!shockwaves.length) return;
+  ctx.save();
+  for (let i = shockwaves.length - 1; i >= 0; i--) {
+    const sw = shockwaves[i];
+    sw.radius += delta * (0.14 + (bassImpact / 100) * 0.12);
+    sw.alpha *= Math.exp(-delta / 260);
+    if (sw.alpha <= 0.02) {
+      shockwaves.splice(i, 1);
+      continue;
+    }
+    const r = baseRadius + sw.radius;
+    ctx.beginPath();
+    ctx.arc(0, 0, r, 0, Math.PI * 2);
+    ctx.strokeStyle = hexToRgba(sw.color || accent, sw.alpha);
+    ctx.lineWidth = 2.2 * sw.alpha + 0.6;
+    ctx.shadowColor = sw.color || accent;
+    ctx.shadowBlur = 14 * sw.alpha;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawVivuRadialSpikes(innerR, sample, bands, now) {
+  const bars = 64;
+  const ampScale = (waveAmplitude / 100) * (0.4 + (bassImpact / 100) * 0.85);
+  const kickBoost = clamp(vivuPunch, 0, 1.5) * 14 * ampScale;
+  const spin = now * 0.00028 * (visualRotation / 55);
+
+  ctx.save();
+  ctx.rotate(spin);
+  for (let i = 0; i < bars; i++) {
+    const mirIdx = i < bars / 2 ? i : (bars - 1 - i);
+    const v = sample(mirIdx, bars / 2);
+    const spikeLen = (3 + v * 28 * ampScale) + kickBoost * (0.55 + v * 0.75);
+    const angle = (i / bars) * Math.PI * 2;
+    const col = getEffectColor(i, 'bass');
+
+    const x1 = Math.cos(angle) * (innerR + 2);
+    const y1 = Math.sin(angle) * (innerR + 2);
+    const x2 = Math.cos(angle) * (innerR + 2 + spikeLen);
+    const y2 = Math.sin(angle) * (innerR + 2 + spikeLen);
+
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = col;
+    ctx.lineWidth = clamp(waveThickness * 0.14, 1.6, 4.2);
+    ctx.lineCap = 'round';
+    ctx.shadowColor = col;
+    ctx.shadowBlur = 8 + v * 10 + vivuPunch * 8;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawMidImpactWave(innerBase, bands, now) {
+  const pulse = clamp(midWavePulse, 0, 1.35);
+  if (pulse < 0.035) return;
+  const points = 140;
+  const phase = now * 0.0011;
+  const color = currentMidColor || '#ff42c8';
+  const rBase = innerBase + 16 + pulse * 6;
+  ctx.save();
+  ctx.beginPath();
+  for (let i = 0; i <= points; i++) {
+    const a = (i / points) * Math.PI * 2;
+    const wave = Math.sin(a * 8 + phase) * (2.5 + pulse * 4.5);
+    const r = rBase + wave;
+    if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+    else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  ctx.closePath();
+  ctx.strokeStyle = hexToRgba(color, 0.72);
+  ctx.lineWidth = 2;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 10 + pulse * 10;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawDrumImpactWave(innerBase, now) {
+  const pulse = clamp(drumImpactPulse, 0, 1.5);
+  if (pulse < 0.035) return;
+  const color = currentDrumColor || '#35f5e6';
+  const r = innerBase + 8 + pulse * 11;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.strokeStyle = hexToRgba(color, 0.85);
+  ctx.lineWidth = 2.4;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 14;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawTrebleSparkWave(innerBase, now) {
+  const pulse = clamp(trebleSparkPulse, 0, 1.35);
+  if (pulse < 0.035) return;
+  const color = currentTrebleColor || '#c7ff50';
+  const count = 36;
+  const rInner = innerBase + 22 + pulse * 7;
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 8;
+  ctx.lineWidth = 1.5;
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2 + now * 0.002;
+    const len = 3 + pulse * 6 * (0.5 + 0.5 * Math.sin(i * 3.1));
+    ctx.beginPath();
+    ctx.moveTo(Math.cos(a) * rInner, Math.sin(a) * rInner);
+    ctx.lineTo(Math.cos(a) * (rInner + len), Math.sin(a) * (rInner + len));
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawCenterPhotoIfAny(baseRadius, kickScale) {
+  if (!centerPhoto || !centerPhoto.complete || centerPhoto.naturalWidth <= 0) return false;
+  const box = getPhotoBox(photoShape, baseRadius * 0.65 * kickScale);
+  ctx.save();
+  photoShapePath(photoShape, box.width, box.height);
+  ctx.clip();
+  const imgRatio = centerPhoto.naturalWidth / centerPhoto.naturalHeight;
+  const boxRatio = box.width / box.height;
+  let drawW = box.width, drawH = box.height;
+  if (imgRatio > boxRatio) {
+    drawW = box.height * imgRatio;
+  } else {
+    drawH = box.width / imgRatio;
+  }
+  ctx.drawImage(centerPhoto, -drawW / 2, -drawH / 2, drawW, drawH);
+  ctx.restore();
+
+  ctx.save();
+  photoShapePath(photoShape, box.width, box.height);
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 2.2;
+  ctx.shadowColor = accent;
+  ctx.shadowBlur = 12 + vivuPunch * 10;
+  ctx.stroke();
+  ctx.restore();
+  return true;
+}
+
+function drawSelectedImpactStyle(style, innerBase, sample, hit, now) {
+  const power = (bassImpact / 100) * Math.max(hit, vivuPunch * 0.85, 0.28);
+  const depthFactor = 0.4 + (visualDepth / 100) * 0.9;
+  const motionFactor = visualRotation / 55;
+  const TAU = Math.PI * 2;
+  const colorAt = i => getEffectColor(i, 'bass');
+
+  ctx.save();
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+
+  if (style === 'neon-petals') {
+    const petals = 12;
+    const len = 14 + power * 18;
+    for (let i = 0; i < petals; i++) {
+      const a = (i / petals) * TAU + now * 0.00015 * motionFactor;
+      const col = colorAt(i);
+      ctx.save();
+      ctx.rotate(a);
+      ctx.fillStyle = hexToRgba(col, 0.35);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2;
+      ctx.shadowColor = col;
+      ctx.shadowBlur = 12;
+      ctx.beginPath();
+      ctx.ellipse(innerBase + len * 0.5, 0, len * 0.55, 5 + power * 3, 0, 0, TAU);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+  } else if (style === 'double-pulse') {
+    for (let ring = 0; ring < 2; ring++) {
+      const r = innerBase + 8 + ring * (11 + depthFactor * 7) + power * 12;
+      const col = colorAt(ring * 2);
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, TAU);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = ring === 0 ? 3 : 2;
+      ctx.shadowColor = col;
+      ctx.shadowBlur = 14;
+      ctx.stroke();
+    }
+  } else if (style === 'energy-burst') {
+    const rays = 24;
+    for (let i = 0; i < rays; i++) {
+      const a = (i / rays) * TAU;
+      const v = sample(i, rays);
+      const reach = innerBase + 6 + (10 + v * 26 + power * 18) * (waveAmplitude / 100);
+      const col = colorAt(i);
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * innerBase, Math.sin(a) * innerBase);
+      ctx.lineTo(Math.cos(a) * reach, Math.sin(a) * reach);
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 2.4;
+      ctx.shadowColor = col;
+      ctx.shadowBlur = 12;
+      ctx.stroke();
+    }
+  } else if (style === 'liquid-wave') {
+    const layers = clamp(waveLayerCount, 2, 7);
+    for (let l = 0; l < layers; l++) {
+      const rBase = innerBase + 6 + l * (waveThickness * 0.45);
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const a = (i / 120) * TAU;
+        const ripple = Math.sin(a * 6 + now * 0.002 * motionFactor + l) * (4 + power * 10);
+        const r = rBase + ripple;
+        if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+        else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = colorAt(l);
+      ctx.lineWidth = 2;
+      ctx.shadowColor = colorAt(l);
+      ctx.shadowBlur = 10;
+      ctx.stroke();
+    }
+  } else if (style === 'equalizer-orbit') {
+    const bars = 48;
+    for (let i = 0; i < bars; i++) {
+      const a = (i / bars) * TAU + now * 0.0002 * motionFactor;
+      const v = sample(i, bars);
+      const h = 5 + v * 28 + power * 12;
+      const col = colorAt(i);
+      ctx.save();
+      ctx.rotate(a);
+      ctx.fillStyle = col;
+      ctx.shadowColor = col;
+      ctx.shadowBlur = 8;
+      ctx.fillRect(innerBase + 3, -1.6, h, 3.2);
+      ctx.restore();
+    }
+  } else if (style === 'prism-tunnel') {
+    for (let k = 1; k <= 5; k++) {
+      const r = innerBase + k * (8 + depthFactor * 5) + power * 7;
+      ctx.beginPath();
+      for (let s = 0; s < 8; s++) {
+        const a = (s / 8) * TAU + now * 0.0003 * motionFactor;
+        const x = Math.cos(a) * r;
+        const y = Math.sin(a) * r * 0.75;
+        if (s === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = colorAt(k);
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  } else if (style === 'helix-orbit') {
+    for (let strand = 0; strand < 2; strand++) {
+      ctx.beginPath();
+      for (let i = 0; i <= 140; i++) {
+        const t = (i / 140) * TAU * 2;
+        const r = innerBase + 10 + Math.sin(t * 2 + now * 0.002 * motionFactor + strand * Math.PI) * (6 + power * 9);
+        const x = Math.cos(t + strand * Math.PI) * r;
+        const y = Math.sin(t + strand * Math.PI) * r * 0.7;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = colorAt(strand * 2);
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+    }
+  } else if (style === 'crystal-shards') {
+    const shards = 16;
+    for (let i = 0; i < shards; i++) {
+      const a = (i / shards) * TAU;
+      const v = sample(i, shards);
+      const len = 12 + v * 24 + power * 14;
+      ctx.save();
+      ctx.rotate(a);
+      ctx.beginPath();
+      ctx.moveTo(innerBase, -4);
+      ctx.lineTo(innerBase + len, 0);
+      ctx.lineTo(innerBase, 4);
+      ctx.closePath();
+      ctx.fillStyle = hexToRgba(colorAt(i), 0.35);
+      ctx.strokeStyle = colorAt(i);
+      ctx.lineWidth = 1.6;
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+  } else if (style === 'plasma-vortex') {
+    ctx.beginPath();
+    for (let i = 0; i <= 180; i++) {
+      const p = i / 180;
+      const a = p * TAU * 2.5 + now * 0.0012 * motionFactor;
+      const r = innerBase + 4 + p * (22 + power * 18);
+      const x = Math.cos(a) * r;
+      const y = Math.sin(a) * r * 0.75;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = colorAt(1);
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+  } else {
+    const layers = clamp(waveLayerCount, 2, 7);
+    for (let l = 0; l < layers; l++) {
+      const r = innerBase + 5 + l * 6 + vivuPunch * 9;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, TAU);
+      ctx.strokeStyle = hexToRgba(colorAt(l), 0.55 - l * 0.06);
+      ctx.lineWidth = Math.max(1.5, waveThickness * 0.12);
+      ctx.stroke();
+    }
+  }
+
+  ctx.restore();
+}
+
+function updateLiveMusicCardBars(bands) {
+  const card = document.getElementById('liveMusicCard');
+  if (!card || !card.classList.contains('show')) return;
+  const bars = card.querySelectorAll('.live-card-bars i');
+  bars.forEach((bar, idx) => {
+    const wave = 0.45 + 0.55 * Math.abs(Math.sin(performance.now() * 0.008 + idx * 0.85));
+    const energy = (bands.bass * 0.65 + bands.mid * 0.35 + vivuPunch * 0.35) * wave;
+    const px = Math.round(7 + energy * 20);
+    bar.style.setProperty('--h', px + 'px');
+  });
+}
+
+function draw() {
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  const now = performance.now();
+  const delta = lastFrameAt ? Math.min(40, now - lastFrameAt) : 16;
+  lastFrameAt = now;
+
+  ctx.clearRect(0, 0, width, height);
+
+  const bands = readAudioBands();
+  detectDrumTransient(now);
+  updateLiveMusicCardBars(bands);
+
+  if (visualizerTemplate === '3d-tunnel') {
+    drawTunnelBackdrop(width, height, now, bands.bass, beatPulse);
+  }
+
+  const values = frequencyData || new Uint8Array(128);
+  const centerX = width / 2;
+  const centerY = height / 2 + 12;
+  const baseRadius = Math.min(width, height) * 0.21 * (photoSize / 72);
+
+  if (bands.beat) {
+    beatPulse = Math.max(beatPulse, bands.strength);
+    bassImpactPulse = Math.max(bassImpactPulse, bands.bassStrength);
+    if (particlesEnabled) {
+      particles.forEach(p => {
+        const dx = p.x - centerX, dy = p.y - centerY;
+        const distance = Math.max(1, Math.hypot(dx, dy));
+        p.burstX = (dx / distance) * (1.1 + bands.strength * 2.1);
+        p.burstY = (dy / distance) * (1.1 + bands.strength * 2.1);
+        p.boost = bands.strength;
+      });
+    }
+  }
+  if (bands.midHit) midWavePulse = Math.max(midWavePulse, bands.midStrength);
+  if (bands.trebleHit) trebleSparkPulse = Math.max(trebleSparkPulse, bands.trebleStrength);
+
+  beatPulse *= Math.exp(-delta / 170);
+  bassImpactPulse *= Math.exp(-delta / 135);
+  vivuPunch *= Math.exp(-delta / 140);
+  midWavePulse *= Math.exp(-delta / 215);
+  trebleSparkPulse *= Math.exp(-delta / 95);
+  drumImpactPulse *= Math.exp(-delta / 195);
+
+  const bandStatus = document.getElementById('bandStatus');
+  if (bandStatus && !audio.paused) {
+    bandStatus.textContent = `Bass ${Math.round(bands.bass*100)}% · Mid ${Math.round(bands.mid*100)}% · Treble ${Math.round(bands.treble*100)}%`;
+  }
+
+  const sample = (i, total) => values[Math.min(values.length - 1, Math.floor((i / total) * values.length * 0.85))] / 255;
+  const kickScale = 1 + vivuPunch * 0.14 * (bassImpact / 100);
+  const activeRingRadius = baseRadius * kickScale;
+
+  ctx.save();
+  ctx.translate(centerX, centerY);
+
+  drawVivuShockwaves(activeRingRadius, delta);
+
+  if (visualizerTemplate === 'photo-bass-circle') {
+    drawVivuRadialSpikes(activeRingRadius, sample, bands, now);
+    drawSelectedImpactStyle(impactStyle, activeRingRadius + 10, sample, beatPulse, now);
+    drawMidImpactWave(activeRingRadius, bands, now);
+    drawDrumImpactWave(activeRingRadius, now);
+    drawTrebleSparkWave(activeRingRadius, now);
+
+    const hasPhoto = drawCenterPhotoIfAny(baseRadius, kickScale);
+    if (!hasPhoto) {
+      ctx.beginPath();
+      ctx.arc(0, 0, activeRingRadius, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(20,16,38,0.85)';
+      ctx.fill();
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    }
+  } else if (visualizerType === 'bars' || visualizerType === 'spectrum') {
+    const count = visualizerType === 'spectrum' ? 42 : 36;
+    const barGap = width * 0.006;
+    const barWidth = Math.max(2, (width * 0.78 - barGap * (count - 1)) / count);
+    const totalWidth = count * barWidth + (count - 1) * barGap;
+    for (let i = 0; i < count; i++) {
+      const v = sample(i, count);
+      const h = 7 + v * height * (visualizerType === 'spectrum' ? 0.46 : 0.38) + vivuPunch * 24 * (bassImpact / 100);
+      const x = -totalWidth / 2 + i * (barWidth + barGap);
+      const y = height * 0.26 - h;
+      const col = i % 3 === 0 ? '#ff42c8' : (i % 2 ? '#19c8ff' : accent);
+      ctx.fillStyle = col;
+      ctx.shadowColor = col;
+      ctx.shadowBlur = 10 + vivuPunch * 10;
+      ctx.fillRect(x, y, barWidth, h);
+    }
+    drawCenterPhotoIfAny(baseRadius * 0.75, kickScale);
+  } else if (visualizerType === 'wave') {
+    ctx.beginPath();
+    for (let i = 0; i <= 150; i++) {
+      const x = -width * 0.43 + (i / 149) * width * 0.86;
+      const v = sample(i, 150);
+      const y = Math.sin(i * 0.16 + now * 0.0035) * (6 + v * height * 0.22 + vivuPunch * 18);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = accent;
+    ctx.shadowColor = accent;
+    ctx.shadowBlur = 14;
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    drawCenterPhotoIfAny(baseRadius * 0.7, kickScale);
+  } else if (visualizerType === 'hexagon' || visualizerType === 'triangle' || visualizerType === 'star' || visualizerType === 'heart') {
+    const sides = visualizerType === 'hexagon' ? 6 : (visualizerType === 'triangle' ? 3 : (visualizerType === 'star' ? 10 : 64));
+    const points = [];
+    for (let i = 0; i < sides; i++) {
+      const angle = -Math.PI / 2 + (i / sides) * Math.PI * 2;
+      let r = activeRingRadius * 1.05 + sample(i, sides) * 22;
+      if (visualizerType === 'star' && i % 2) r *= 0.48;
+      if (visualizerType === 'heart') {
+        const t = angle;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        points.push([hx * (activeRingRadius / 15), hy * (activeRingRadius / 15)]);
+      } else {
+        points.push([Math.cos(angle) * r, Math.sin(angle) * r]);
+      }
+    }
+    drawVivuRadialSpikes(activeRingRadius * 0.95, sample, bands, now);
+    ctx.beginPath();
+    points.forEach((pt, i) => { if (i === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]); });
+    ctx.closePath();
+    ctx.strokeStyle = accent;
+    ctx.shadowColor = accent;
+    ctx.shadowBlur = 16;
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+    drawCenterPhotoIfAny(baseRadius * 0.72, kickScale);
+  } else {
+    drawVivuRadialSpikes(activeRingRadius, sample, bands, now);
+    drawSelectedImpactStyle(impactStyle, activeRingRadius + 6, sample, beatPulse, now);
+    drawMidImpactWave(activeRingRadius, bands, now);
+    drawDrumImpactWave(activeRingRadius, now);
+    drawTrebleSparkWave(activeRingRadius, now);
+
+    ctx.beginPath();
+    for (let i = 0; i <= 112; i++) {
+      const angle = (i / 112) * Math.PI * 2;
+      const radialDistance = activeRingRadius + sample(i, 112) * 22;
+      const x = Math.cos(angle) * radialDistance;
+      const y = Math.sin(angle) * radialDistance;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = accent;
+    ctx.shadowColor = accent;
+    ctx.shadowBlur = 15 + vivuPunch * 14;
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+
+    drawCenterPhotoIfAny(baseRadius * 0.85, kickScale);
+  }
+
+  ctx.restore();
+
+  if (particlesEnabled) {
+    const expectedCount = Math.round(18 + particleIntensity * 0.85);
+    if (particles.length !== expectedCount) seedParticles(width, height);
+
+    particles.forEach(p => {
+      p.phase += 0.025 + bands.treble * 0.06;
+      p.x += p.vx + Math.sin(p.phase) * 0.12;
+      p.y += p.vy * (0.75 + bands.bass * 1.8);
+
+      if (p.boost > 0.01) {
+        p.x += p.burstX * p.boost;
+        p.y += p.burstY * p.boost;
+        p.boost *= 0.87;
+      }
+
+      p.vx *= 0.997;
+      p.vy *= 0.999;
+
+      if (p.y < -10 || p.y > height + 10 || p.x < -10 || p.x > width + 10) {
+        p.x = Math.random() * width;
+        p.y = height + 8;
+        p.vx = (Math.random() - 0.5) * 0.45;
+        p.vy = -(0.2 + Math.random() * 0.65);
+        p.boost = 0;
+      }
+
+      const beatSize = beatPulse * 2.3 + p.boost * 1.8;
+      ctx.beginPath();
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = 0.42 + bands.bass * 0.38 + beatPulse * 0.2;
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = 6 + bands.treble * 10 + beatPulse * 13;
+      ctx.arc(p.x, p.y, p.size + beatSize, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+  }
+
+  if (visualizerTemplate === 'dj-neon-frame') {
+    drawDjNeonFrame(width, height, bands.bass, beatPulse);
+  }
+
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+fileInput.addEventListener('change', event => {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  if (currentUrl) URL.revokeObjectURL(currentUrl);
+  currentUrl = URL.createObjectURL(file);
+  audio.src = currentUrl;
+
+  const title = file.name.replace(/\.[^.]+$/, '');
+  document.getElementById('fileName').textContent = file.name;
+  document.getElementById('songTitle').textContent = title;
+  document.getElementById('titleInput').value = title;
+  document.getElementById('liveCardTitle').textContent = title;
+  document.getElementById('beatStatus').textContent = 'Beat Sync: siap menganalisis';
+  beatCount = 0;
+  vivuPunch = 0;
+  shockwaves = [];
+  bassEnergy = 0; bassAverage = 0.035; previousBassEnergy = 0;
+  midEnergy = 0; midAverage = 0.035; previousMidEnergy = 0;
+  trebleEnergy = 0; trebleAverage = 0.025; previousTrebleEnergy = 0;
+  beatPulse = 0; bassImpactPulse = 0; midWavePulse = 0; trebleSparkPulse = 0;
+  drumImpactPulse = 0; drumAverage = 0.0012; previousDrumSpectrum = null;
+  document.getElementById('bandStatus').textContent = 'Audio bands: siap menganalisis';
+});
+
+audio.addEventListener('play', () => {
+  ensureAudioGraph().then(() => {
+    document.getElementById('beatStatus').textContent = 'Beat Sync: mendengarkan kick & bass…';
+  }).catch(error => {
+    document.getElementById('beatStatus').textContent = 'Audio analysis tidak tersedia';
+    console.error('BEATFX audio graph:', error);
+  });
+  document.getElementById('playBtn').textContent = 'Ⅱ Pause';
+});
+
+audio.addEventListener('pause', () => {
+  document.getElementById('playBtn').textContent = '▶ Play';
+});
+
+audio.addEventListener('ended', () => {
+  document.getElementById('playBtn').textContent = '▶ Play';
+  document.getElementById('beatStatus').textContent = 'Beat Sync: lagu selesai';
+});
+
+document.getElementById('playBtn').addEventListener('click', async () => {
+  if (!audio.src) {
+    alert('Upload file musik terlebih dahulu.');
+    return;
+  }
+
+  try {
+    await ensureAudioGraph();
+    if (audio.paused) await audio.play();
+    else audio.pause();
+  } catch (error) {
+    document.getElementById('beatStatus').textContent = 'Gagal mengaktifkan analisis audio';
+    console.error('BEATFX playback:', error);
+    alert('Audio belum dapat dianalisis. Coba muat ulang halaman dan pilih musik lagi.');
+  }
+});
+
+document.getElementById('titleInput').addEventListener('input', event => {
+  const val = event.target.value || 'BEATFX DJ';
+  document.getElementById('songTitle').textContent = val;
+  document.getElementById('liveCardTitle').textContent = val;
+});
+
+document.getElementById('artistInput').addEventListener('input', event => {
+  const val = event.target.value || 'Your Artist';
+  document.getElementById('songArtist').textContent = val;
+  document.getElementById('liveCardArtist').textContent = val;
+});
+
+document.getElementById('accentInput').addEventListener('input', event => {
+  accent = event.target.value;
+});
+
+function applyMusicCardTemplate(name) {
+  activeMusicCard = name;
+  const card = document.getElementById('liveMusicCard');
+  const title = document.getElementById('liveCardTitle');
+  const artist = document.getElementById('liveCardArtist');
+  card.className = 'live-music-card show';
+  card.style.transform = 'translateY(-50%)';
+  card.style.borderColor = '#ffffff88';
+  card.style.background = '#ffffff1c';
+  card.style.boxShadow = '0 0 24px #9b55ff66';
+  if (name === '3D Music Card') {
+    card.style.transform = 'translateY(-50%) perspective(500px) rotateY(-8deg)';
+    card.style.background = 'linear-gradient(120deg,#211a3dcc,#090914ee)';
+    card.style.boxShadow = '12px 15px 25px #000b,0 0 20px #8755ff66';
+  } else if (name === 'Reflection Music') {
+    card.style.borderColor = '#e6b56d';
+    card.style.background = 'linear-gradient(#180e1dcc,#4a241fcc)';
+    card.style.boxShadow = '0 12px 28px #ff9e3b77';
+  } else if (name === 'DJ Neon Card') {
+    card.style.borderColor = '#31eaff';
+    card.style.background = '#071b2ddd';
+    card.style.boxShadow = '0 0 28px #00cfffaa,inset 0 0 18px #00cfff33';
+  }
+  title.textContent = document.getElementById('titleInput').value || 'BEATFX DJ';
+  artist.textContent = document.getElementById('artistInput').value || 'YOUR MUSIC';
+  document.getElementById('selectedTemplate').textContent = 'Card: ' + name;
+}
+
+document.querySelectorAll('.template').forEach(button => {
+  button.addEventListener('click', () => {
+    const card = document.getElementById('liveMusicCard');
+    const selectedLabel = document.getElementById('selectedTemplate');
+
+    if (button.classList.contains('active')) {
+      button.classList.remove('active');
+      card.classList.remove('show');
+      activeMusicCard = null;
+      selectedLabel.textContent = 'Belum memilih Music Card';
+      return;
+    }
+
+    document.querySelectorAll('.template').forEach(item => item.classList.remove('active'));
+    button.classList.add('active');
+    applyMusicCardTemplate(button.dataset.template);
+  });
+});
+
+document.querySelectorAll('[data-jump]').forEach(button => {
+  button.addEventListener('click', () => {
+    document.getElementById(button.dataset.jump).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  document.getElementById('workspace').scrollIntoView({ behavior: 'smooth' });
+});
+
+document.getElementById('proBtn').addEventListener('click', () => {
+  alert('Paket Free dan Pro akan kita aktifkan pada tahap pengembangan berikutnya.');
+});
+
+const visualizerNames = {
+  circle: 'Circular: hentakan Vivu + shockwave mengikuti kick dan bass.',
+  bars: 'Equalizer Bars: batang frekuensi naik turun mengikuti energi musik.',
+  wave: 'Waveform: gelombang horizontal bergerak mengikuti dinamika audio.',
+  spectrum: '3D Spectrum: terowongan dan spektrum berlapis dengan nuansa kedalaman.',
+  hexagon: 'Hexagon: bentuk enam sisi yang berdenyut mengikuti musik.',
+  triangle: 'Triangle: bentuk segitiga neon dengan respons audio.',
+  star: 'Star: bentuk bintang yang mengembang dan menyusut mengikuti musik.',
+  heart: 'Heart: bentuk hati neon yang berdenyut mengikuti audio.'
+};
+const visualizerTemplateNames = {
+  'neon-circle': 'Neon Bass Circle',
+  '3d-tunnel': '3D Tunnel',
+  'neon-equalizer': 'Neon Equalizer',
+  'energy-wave': 'Energy Wave',
+  'hexagon-pulse': 'Hexagon Pulse',
+  'dj-neon-frame': 'DJ Neon Frame',
+  'photo-bass-circle': 'Photo Bass Circle',
+  'triangle-pulse': 'Triangle Pulse',
+  'star-pulse': 'Star Pulse',
+  'heart-pulse': 'Heart Pulse'
+};
+
+document.querySelectorAll('[data-viz-template]').forEach(button => {
+  button.addEventListener('click', () => {
+    visualizerTemplate = button.dataset.vizTemplate;
+    visualizerType = button.dataset.vizShape;
+
+    document.querySelectorAll('[data-viz-template]').forEach(item => {
+      item.classList.toggle('active', item === button);
+    });
+
+    const templateName = visualizerTemplateNames[visualizerTemplate];
+    document.getElementById('visualizerTemplateStatus').textContent = 'Template aktif: ' + templateName;
+    document.getElementById('visualizerHint').textContent =
+      templateName + ': ' + visualizerNames[visualizerType];
+    document.getElementById('selectedTemplate').textContent = templateName;
+    document.querySelector('.preview-info').style.display = visualizerTemplate === 'photo-bass-circle' ? 'none' : 'block';
+  });
+});
+
+const magicButton = document.getElementById('magicParticlesBtn');
+const particleSlider = document.getElementById('particleIntensity');
+const sensitivitySlider = document.getElementById('beatSensitivity');
+
+magicButton.addEventListener('click', () => {
+  particlesEnabled = !particlesEnabled;
+  magicButton.classList.toggle('effect-active', particlesEnabled);
+  magicButton.setAttribute('aria-pressed', String(particlesEnabled));
+  document.getElementById('particleStatus').textContent = 'Magic Particles: ' + (particlesEnabled ? 'ON' : 'OFF');
+  document.getElementById('effectSectionStatus').textContent = particlesEnabled
+    ? 'Magic Particles aktif'
+    : 'Pilih efek untuk preview';
+  if (particlesEnabled) seedParticles(canvas.clientWidth, canvas.clientHeight);
+});
+
+particleSlider.addEventListener('input', event => {
+  particleIntensity = Number(event.target.value);
+  document.getElementById('particleIntensityValue').textContent = particleIntensity + '%';
+  if (particlesEnabled) seedParticles(canvas.clientWidth, canvas.clientHeight);
+});
+
+sensitivitySlider.addEventListener('input', event => {
+  beatSensitivity = Number(event.target.value);
+  document.getElementById('beatSensitivityValue').textContent = beatSensitivity + '%';
+});
+
+document.querySelectorAll('[data-photo-shape]').forEach(button => {
+  button.addEventListener('click', () => {
+    photoShape = button.dataset.photoShape;
+    document.querySelectorAll('[data-photo-shape]').forEach(item => item.classList.toggle('active', item === button));
+    document.getElementById('visualizerTemplateStatus').textContent = 'Bentuk foto: ' + button.textContent.trim();
+  });
+});
+
+function updateBandEffectState() {
+  bassEffectEnabled = document.getElementById('bassEffectToggle').checked;
+  midEffectEnabled = document.getElementById('midEffectToggle').checked;
+  trebleEffectEnabled = document.getElementById('trebleEffectToggle').checked;
+  const enabled = [bassEffectEnabled,midEffectEnabled,trebleEffectEnabled].filter(Boolean).length;
+  document.getElementById('bandEffectStatus').textContent = enabled + ' dari 3 efek audio aktif.';
+}
+['bassEffectToggle','midEffectToggle','trebleEffectToggle'].forEach(id => {
+  document.getElementById(id).addEventListener('change', updateBandEffectState);
+});
+
+const impactStyleNames = {
+  'layered-wave':'3D Organic Wave',
+  'neon-petals':'3D Petal Crown',
+  'double-pulse':'3D Thunder Orbit',
+  'energy-burst':'3D Reactor Burst',
+  'liquid-wave':'3D Liquid Chrome',
+  'equalizer-orbit':'3D Equalizer Rings',
+  'prism-tunnel':'3D Prism Tunnel',
+  'helix-orbit':'3D Helix Orbit',
+  'crystal-shards':'3D Crystal Shards',
+  'plasma-vortex':'3D Plasma Vortex'
+};
+const colorModeNames = {
+  rainbow:'Neon Mix',
+  'electric-blue':'Electric Blue',
+  'purple-pink':'Purple Pink',
+  fire:'Fire',
+  'aqua-green':'Aqua Green',
+  custom:'Warna Sendiri'
+};
+function refreshEffectColors() {
+  currentBassColor = getEffectColor(bassColorIndex, 'bass');
+  currentMidColor = getEffectColor(midColorIndex, 'mid');
+  currentTrebleColor = getEffectColor(trebleColorIndex, 'treble');
+  document.getElementById('customEffectColor').disabled = effectColorMode !== 'custom';
+  document.getElementById('impactStyleStatus').textContent = 'Model utama: ' + impactStyleNames[impactStyle] + ' · warna ' + colorModeNames[effectColorMode] + ' · hentakan Vivu aktif.';
+}
+document.querySelectorAll('[data-impact-style]').forEach(button => {
+  button.addEventListener('click', () => {
+    impactStyle = button.dataset.impactStyle;
+    document.querySelectorAll('[data-impact-style]').forEach(item => {
+      const active = item === button;
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-pressed', String(active));
+    });
+    refreshEffectColors();
+  });
+});
+document.getElementById('effectColorPalette').addEventListener('change', event => {
+  effectColorMode = event.target.value;
+  refreshEffectColors();
+});
+document.getElementById('customEffectColor').addEventListener('input', event => {
+  customEffectColor = event.target.value;
+  refreshEffectColors();
+});
+refreshEffectColors();
+
+document.getElementById('visualDepthInput').addEventListener('input', event => {
+  visualDepth = Number(event.target.value);
+  document.getElementById('visualDepthValue').textContent = visualDepth + '%';
+});
+document.getElementById('visualRotationInput').addEventListener('input', event => {
+  visualRotation = Number(event.target.value);
+  document.getElementById('visualRotationValue').textContent = visualRotation + '%';
+});
+document.getElementById('waveAmplitudeInput').addEventListener('input', event => {
+  waveAmplitude = Number(event.target.value);
+  document.getElementById('waveAmplitudeValue').textContent = waveAmplitude + '%';
+});
+document.getElementById('waveLayerCountInput').addEventListener('input', event => {
+  waveLayerCount = Number(event.target.value);
+  document.getElementById('waveLayerCountValue').textContent = String(waveLayerCount);
+});
+document.getElementById('waveThicknessInput').addEventListener('input', event => {
+  waveThickness = Number(event.target.value);
+  document.getElementById('waveThicknessValue').textContent = String(waveThickness);
+});
+
+const centerPhotoInput = document.getElementById('centerPhotoFile');
+centerPhotoInput.addEventListener('change', event => {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  if (centerPhotoUrl) URL.revokeObjectURL(centerPhotoUrl);
+  centerPhotoUrl = URL.createObjectURL(file);
+  const image = new Image();
+  image.onload = () => {
+    centerPhoto = image;
+    const photoTemplate = document.querySelector('[data-viz-template="photo-bass-circle"]');
+    if (photoTemplate) photoTemplate.click();
+    document.getElementById('visualizerTemplateStatus').textContent = 'Template aktif: Photo Bass Circle · Foto siap';
+  };
+  image.onerror = () => {
+    if (centerPhotoUrl) URL.revokeObjectURL(centerPhotoUrl);
+    centerPhotoUrl = null;
+    alert('Foto tengah tidak dapat dibuka. Coba pilih gambar lain.');
+  };
+  image.src = centerPhotoUrl;
+});
+
+const photoSizeInput = document.getElementById('photoSizeInput');
+photoSizeInput.addEventListener('input', event => {
+  photoSize = Number(event.target.value);
+  document.getElementById('photoSizeValue').textContent = photoSize + '%';
+});
+
+const bassImpactInput = document.getElementById('bassImpactInput');
+bassImpactInput.addEventListener('input', event => {
+  bassImpact = Number(event.target.value);
+  document.getElementById('bassImpactValue').textContent = bassImpact + '%';
+});
+
+const editorOverlay = document.getElementById('editorOverlay');
+const openEditorButton = document.getElementById('openEditorBtn');
+const closeEditor = () => {
+  editorOverlay.classList.remove('open');
+  editorOverlay.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  openEditorButton.focus();
+};
+openEditorButton.addEventListener('click', () => {
+  editorOverlay.classList.add('open');
+  editorOverlay.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('doneEditorBtn').focus();
+});
+document.getElementById('closeEditorBtn').addEventListener('click', closeEditor);
+document.getElementById('doneEditorBtn').addEventListener('click', closeEditor);
+editorOverlay.addEventListener('click', event => {
+  if (event.target === editorOverlay) closeEditor();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && editorOverlay.classList.contains('open')) closeEditor();
+});
+document.querySelectorAll('[data-editor-tab]').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.editorTab;
+    document.querySelectorAll('[data-editor-tab]').forEach(item => item.classList.toggle('active', item === tab));
+    document.querySelectorAll('.editor-page').forEach(page => page.classList.toggle('active', page.id === 'editorPage' + target.charAt(0).toUpperCase() + target.slice(1)));
+    const labels = {presets:'Preset visualizer terbuka',photo:'Pengaturan foto terbuka',layers:'Editor layer terbuka',audio:'Pengaturan audio terbuka'};
+    document.getElementById('editorSaveStatus').textContent = labels[target] || 'Perubahan terlihat langsung di preview.';
+  });
+});
+
+const layerRoot = document.getElementById('effectLayerRoot');
+const layerList = document.getElementById('layerList');
+const layerPresets = {
+  halo: { name:'Neon Halo', cls:'layer-halo', width:36, height:36, markup:'' },
+  orbit: { name:'Orbit Ring', cls:'layer-orbit', width:43, height:43, markup:'' },
+  spark: { name:'Star Sparks', cls:'layer-spark', width:42, height:34, markup:'✦　✧　✦' },
+  laser: { name:'Laser Beam', cls:'layer-laser', width:58, height:9, markup:'' },
+  frame: { name:'Neon Frame', cls:'layer-frame', width:46, height:46, markup:'' }
+};
+
+function saveLayers() {
+  try { localStorage.setItem('beatfx_v07_layers', JSON.stringify(effectLayers)); } catch (error) { console.warn('BEATFX local layer save:', error); }
+}
+function selectedLayer() { return effectLayers.find(layer => layer.id === selectedLayerId) || null; }
+function selectLayer(id) {
+  selectedLayerId = id;
+  renderLayers();
+}
+function renderLayers() {
+  layerRoot.innerHTML = '';
+  effectLayers.forEach(layer => {
+    const preset = layerPresets[layer.type];
+    if (!preset) return;
+    const el = document.createElement('div');
+    el.className = 'effect-layer ' + preset.cls + (layer.id === selectedLayerId ? ' selected' : '');
+    el.dataset.layerId = String(layer.id);
+    el.style.left = layer.x + '%';
+    el.style.top = layer.y + '%';
+    el.style.width = layer.width + '%';
+    el.style.height = layer.height + '%';
+    el.style.opacity = String(layer.opacity / 100);
+    el.style.zIndex = String(layer.z || 1);
+    el.style.transform = `translate(-50%,-50%) rotate(${layer.rotation || 0}deg)`;
+    if (preset.markup) el.textContent = preset.markup;
+    el.setAttribute('role','button');
+    el.setAttribute('aria-label',preset.name + ', dapat digeser');
+    el.addEventListener('pointerdown', event => {
+      event.preventDefault(); event.stopPropagation();
+      selectedLayerId = layer.id;
+      layerRoot.querySelectorAll('.effect-layer').forEach(node => node.classList.toggle('selected', node === el));
+      layerList.querySelectorAll('.layer-list-item').forEach((node, index) => node.classList.toggle('active', effectLayers[index] && effectLayers[index].id === layer.id));
+      document.getElementById('layerSizeInput').disabled = false;
+      document.getElementById('layerOpacityInput').disabled = false;
+      document.getElementById('layerRotationInput').disabled = false;
+      document.getElementById('layerSizeInput').value = layer.width;
+      document.getElementById('layerOpacityInput').value = layer.opacity;
+      document.getElementById('layerRotationInput').value = layer.rotation || 0;
+      document.getElementById('layerSizeValue').textContent = Math.round(layer.width) + '%';
+      document.getElementById('layerOpacityValue').textContent = Math.round(layer.opacity) + '%';
+      document.getElementById('layerRotationValue').textContent = Math.round(layer.rotation || 0) + '°';
+      ['layerFrontBtn','layerBackBtn','layerDuplicateBtn','layerDeleteBtn'].forEach(id => document.getElementById(id).disabled = false);
+      const rect = document.querySelector('.preview-screen').getBoundingClientRect();
+      const startX = event.clientX, startY = event.clientY;
+      const originX = layer.x, originY = layer.y;
+      try { el.setPointerCapture(event.pointerId); } catch (captureError) {}
+      const move = moveEvent => {
+        layer.x = clamp(originX + (moveEvent.clientX - startX) / rect.width * 100, 4, 96);
+        layer.y = clamp(originY + (moveEvent.clientY - startY) / rect.height * 100, 5, 95);
+        el.style.left = layer.x + '%';
+        el.style.top = layer.y + '%';
+      };
+      const finish = () => {
+        el.removeEventListener('pointermove', move);
+        el.removeEventListener('pointerup', finish);
+        el.removeEventListener('pointercancel', finish);
+        saveLayers();
+        renderLayers();
+      };
+      el.addEventListener('pointermove', move);
+      el.addEventListener('pointerup', finish);
+      el.addEventListener('pointercancel', finish);
+    });
+    layerRoot.appendChild(el);
+  });
+
+  if (!effectLayers.length) {
+    layerList.innerHTML = '<div class="layer-empty">Belum ada layer tambahan. Pilih efek di atas untuk menambahkannya.</div>';
+  } else {
+    layerList.innerHTML = '';
+    effectLayers.forEach(layer => {
+      const preset = layerPresets[layer.type];
+      const item = document.createElement('div');
+      item.className = 'layer-list-item' + (layer.id === selectedLayerId ? ' active' : '');
+      const select = document.createElement('button');
+      select.type = 'button'; select.className = 'layer-select-btn';
+      select.textContent = preset.name + ' · ' + Math.round(layer.x) + '%, ' + Math.round(layer.y) + '%';
+      select.addEventListener('click', () => selectLayer(layer.id));
+      const remove = document.createElement('button');
+      remove.type = 'button'; remove.className = 'layer-delete-mini'; remove.textContent = 'Hapus';
+      remove.setAttribute('aria-label','Hapus ' + preset.name);
+      remove.addEventListener('click', () => {
+        effectLayers = effectLayers.filter(item => item.id !== layer.id);
+        if (selectedLayerId === layer.id) selectedLayerId = effectLayers.length ? effectLayers[effectLayers.length-1].id : null;
+        renderLayers(); saveLayers();
+      });
+      item.append(select,remove);
+      layerList.appendChild(item);
+    });
+  }
+  const layer = selectedLayer();
+  const controls = [
+    ['layerSizeInput',layer ? layer.width : 35],
+    ['layerOpacityInput',layer ? layer.opacity : 100],
+    ['layerRotationInput',layer ? layer.rotation : 0]
+  ];
+  controls.forEach(([id,value]) => { const input=document.getElementById(id);input.disabled=!layer;input.value=value; });
+  document.getElementById('layerSizeValue').textContent = layer ? Math.round(layer.width)+'%' : '—';
+  document.getElementById('layerOpacityValue').textContent = layer ? Math.round(layer.opacity)+'%' : '—';
+  document.getElementById('layerRotationValue').textContent = layer ? Math.round(layer.rotation)+'°' : '—';
+  ['layerFrontBtn','layerBackBtn','layerDuplicateBtn','layerDeleteBtn'].forEach(id => document.getElementById(id).disabled = !layer);
+}
+
+document.querySelectorAll('[data-add-layer]').forEach(button => {
+  button.addEventListener('click', () => {
+    const type = button.dataset.addLayer, preset = layerPresets[type];
+    if (!preset) return;
+    const slot = effectLayers.length;
+    const offsets = [[50,50],[27,28],[73,28],[27,72],[73,72],[50,22],[50,78]];
+    const [startX,startY] = offsets[slot % offsets.length];
+    const layer = { id: layerIdCounter++, type, x:startX, y:startY, width:preset.width, height:preset.height, opacity:100, rotation:0, z:effectLayers.length+1 };
+    effectLayers.push(layer);
+    selectedLayerId = layer.id;
+    renderLayers(); saveLayers();
+    document.getElementById('layerManagerPanel').open = true;
+  });
+});
+
+function updateSelectedLayer(key, value) {
+  const layer = selectedLayer(); if (!layer) return;
+  layer[key] = Number(value);
+  if (key === 'width') {
+    const preset = layerPresets[layer.type];
+    const ratio = preset.height / preset.width;
+    layer.height = Math.max(5, Math.min(100, layer.width * ratio));
+  }
+  renderLayers(); saveLayers();
+}
+document.getElementById('layerSizeInput').addEventListener('input', event => updateSelectedLayer('width',event.target.value));
+document.getElementById('layerOpacityInput').addEventListener('input', event => updateSelectedLayer('opacity',event.target.value));
+document.getElementById('layerRotationInput').addEventListener('input', event => updateSelectedLayer('rotation',event.target.value));
+document.getElementById('layerFrontBtn').addEventListener('click', () => { const l=selectedLayer();if(!l)return;l.z=Math.max(1,...effectLayers.map(x=>x.z||1))+1;renderLayers();saveLayers(); });
+document.getElementById('layerBackBtn').addEventListener('click', () => { const l=selectedLayer();if(!l)return;l.z=Math.min(0,...effectLayers.map(x=>x.z||1))-1;renderLayers();saveLayers(); });
+document.getElementById('layerDuplicateBtn').addEventListener('click', () => {
+  const layer = selectedLayer();
+  if (!layer) return;
+  const copy = {...layer, id:layerIdCounter++, x:clamp(layer.x + 5,4,96), y:clamp(layer.y + 5,5,95), z:Math.max(1,...effectLayers.map(item=>item.z||1))+1};
+  effectLayers.push(copy);
+  selectedLayerId = copy.id;
+  renderLayers();
+  saveLayers();
+});
+document.getElementById('layerDeleteBtn').addEventListener('click', () => { if(!selectedLayer())return;effectLayers=effectLayers.filter(x=>x.id!==selectedLayerId);selectedLayerId=effectLayers.length?effectLayers[effectLayers.length-1].id:null;renderLayers();saveLayers(); });
+try {
+  const saved = JSON.parse(localStorage.getItem('beatfx_v07_layers') || '[]');
+  if (Array.isArray(saved)) {
+    effectLayers = saved.filter(layer => layer && layerPresets[layer.type] && Number.isFinite(layer.x) && Number.isFinite(layer.y)).slice(0,30);
+    layerIdCounter = effectLayers.reduce((max,layer)=>Math.max(max,Number(layer.id)||0),0)+1;
+  }
+} catch (error) { console.warn('BEATFX local layer restore:', error); }
+renderLayers();
+
+document.getElementById('imageFile').addEventListener('change', event => {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  const imageUrl = URL.createObjectURL(file);
+  const image = new Image();
+  image.onload = () => {
+    canvas.style.backgroundImage = `url(${imageUrl})`;
+    canvas.style.backgroundSize = 'cover';
+    canvas.style.backgroundPosition = 'center';
+  };
+  image.onerror = () => {
+    URL.revokeObjectURL(imageUrl);
+    alert('Foto tidak dapat dibuka. Coba pilih gambar lain.');
+  };
+  image.src = imageUrl;
+});
+</script>
 </body>
 </html>
