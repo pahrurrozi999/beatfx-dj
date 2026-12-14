@@ -176,7 +176,6 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
   .preview,.controls{padding:10px}
   .preview-screen{aspect-ratio:9/16;min-height:360px;max-height:68vh}
 }
-.quick button.effect-active{border-color:#19dfff;box-shadow:0 0 18px #19dfff33;background:linear-gradient(145deg,#18294a,#151126)}
 </style>
 </head>
 <body>
@@ -471,9 +470,9 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
 <div class="section-head"><h3>Beat Effects</h3><span id="effectSectionStatus">Pilih efek untuk preview</span></div>
 <div class="quick">
 <button aria-pressed="false" id="magicParticlesBtn" type="button"><i>✦</i><b>Magic Particles</b></button>
-<button aria-pressed="false" class="effect-toggle" data-effect="snow" type="button"><i>❄</i><b>Snow Fall</b></button>
-<button aria-pressed="false" class="effect-toggle" data-effect="storm" type="button"><i>⚡</i><b>Electric Storm</b></button>
-<button aria-pressed="false" class="effect-toggle" data-effect="galaxy" type="button"><i>✧</i><b>Galaxy Orbit</b></button>
+<button disabled="" style="opacity:.55" type="button"><i>❄</i><b>Snow — segera</b></button>
+<button disabled="" style="opacity:.55" type="button"><i>⚡</i><b>Electric Storm — segera</b></button>
+<button disabled="" style="opacity:.55" type="button"><i>✧</i><b>Galaxy — segera</b></button>
 </div>
 <div class="effect-controls">
 <label><input id="particleIntensity" max="100" min="10" type="range" value="55"/> Intensitas <b id="particleIntensityValue">55%</b></label>
@@ -487,7 +486,7 @@ button,input{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:aut
 <div class="section-head"><h3>My Projects</h3><span>Local preview</span></div>
 <div class="preview"><p style="margin:0;color:var(--muted);font-size:13px">Belum ada proyek tersimpan. Sistem penyimpanan proyek akan ditambahkan pada tahap berikutnya.</p></div>
 </section>
-<div class="footer">BEATFX DJ • Effects Test Build • Dual Wave + Music Cards</div>
+<div class="footer">BEATFX DJ • v2.4 • Avee-style Dual Wave + Music Cards</div>
 </div>
 <script>
 const audio = document.getElementById('audio');
@@ -564,7 +563,6 @@ let particlesEnabled = false;
 let particleIntensity = 55;
 let beatSensitivity = 70;
 let particles = [];
-let extraEffects = { snow:false, storm:false, galaxy:false };
 
 let bassEnergy = 0;
 let bassAverage = 0.035;
@@ -1387,69 +1385,6 @@ function drawPhotoBassCircle(radius, bands, sample, now) {
   ctx.restore();
 }
 
-function drawExtraEffects(width, height, bands, now) {
-  const cx = width / 2, cy = height / 2 + 15;
-  const intensity = particleIntensity / 100;
-  ctx.save();
-  if (extraEffects.snow) {
-    const count = Math.round(24 + intensity * 56);
-    for (let i=0;i<count;i++) {
-      const speed = 0.35 + (i % 7) * 0.11 + bands.treble * 1.1;
-      const x = ((i * 73.17 + now * (0.008 + (i%4)*0.001)) % (width + 24)) - 12;
-      const y = ((i * 47.31 + now * speed * 0.045) % (height + 18)) - 9;
-      const r = 0.8 + (i % 4) * 0.48;
-      ctx.globalAlpha = 0.42 + (i%5)*0.1;
-      ctx.fillStyle = i%3===0 ? '#bceeff' : '#ffffff';
-      ctx.shadowColor = '#8fe8ff'; ctx.shadowBlur = 5 + bands.treble*8;
-      ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();
-      if (i%6===0) { ctx.strokeStyle='#dffaff'; ctx.lineWidth=0.8; ctx.beginPath();ctx.moveTo(x-3,y);ctx.lineTo(x+3,y);ctx.moveTo(x,y-3);ctx.lineTo(x,y+3);ctx.stroke(); }
-    }
-  }
-  if (extraEffects.galaxy) {
-    const arms = 3, count = Math.round(70 + intensity*100);
-    for (let i=0;i<count;i++) {
-      const arm = i % arms;
-      const t = ((i * 0.61803398875) % 1);
-      const angle = arm * Math.PI*2/arms + t*5.3 + now*0.00018;
-      const radius = 8 + t * Math.min(width,height)*0.46;
-      const x = cx + Math.cos(angle)*radius;
-      const y = cy + Math.sin(angle)*radius*0.62;
-      const size = 0.7 + (1-t)*1.6 + bands.mid*1.2;
-      ctx.globalAlpha = 0.25 + (1-t)*0.65;
-      ctx.fillStyle = ['#b879ff','#35d7ff','#ff5bd5','#ffffff'][i%4];
-      ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=4+bands.treble*8;
-      ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fill();
-    }
-    ctx.globalAlpha=.6;ctx.strokeStyle='#9c72ff';ctx.lineWidth=1.1;ctx.shadowColor='#9c72ff';ctx.shadowBlur=12;
-    ctx.beginPath();ctx.ellipse(cx,cy,Math.min(width,height)*.34,Math.min(width,height)*.22,now*.00012,0,Math.PI*2);ctx.stroke();
-  }
-  if (extraEffects.storm) {
-    const flash = Math.max(0, beatPulse - 0.12);
-    if (flash > 0.02) {
-      ctx.globalAlpha = Math.min(.24, flash*.18);
-      ctx.fillStyle = '#8ceeff'; ctx.fillRect(0,0,width,height);
-    }
-    const boltCount = 2 + Math.round(intensity*3);
-    for (let b=0;b<boltCount;b++) {
-      const seed = Math.floor(now/170) + b*31;
-      let x = ((b+1)*width/(boltCount+1)) + Math.sin(seed*12.989)*width*.12;
-      let y = -8;
-      ctx.beginPath();ctx.moveTo(x,y);
-      const segments = 7;
-      for(let j=0;j<segments;j++){
-        x += Math.sin((seed+j)*78.233)*width*.055;
-        y += height/(segments-1);
-        ctx.lineTo(x,y);
-      }
-      const alpha = .16 + bands.treble*.62 + flash*.35;
-      ctx.globalAlpha=alpha;ctx.strokeStyle=b%2?'#ff65df':'#a8f7ff';ctx.lineWidth=1.1+bands.treble*2.4;
-      ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=8+bands.treble*20+flash*15;ctx.stroke();
-      if (bands.treble>.2 || flash>.35) { ctx.globalAlpha=alpha*.45;ctx.lineWidth=5+bands.treble*5;ctx.stroke(); }
-    }
-  }
-  ctx.restore();
-}
-
 function draw() {
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
@@ -1608,10 +1543,6 @@ function draw() {
 
     ctx.globalAlpha = 1;
     ctx.shadowBlur = 0;
-  }
-
-  if (extraEffects.snow || extraEffects.storm || extraEffects.galaxy) {
-    drawExtraEffects(width, height, bands, now);
   }
 
   if (visualizerTemplate === 'dj-neon-frame') {
@@ -1812,19 +1743,6 @@ magicButton.addEventListener('click', () => {
     ? 'Magic Particles aktif'
     : 'Pilih efek untuk preview';
   if (particlesEnabled) seedParticles(canvas.clientWidth, canvas.clientHeight);
-});
-
-document.querySelectorAll('.effect-toggle[data-effect]').forEach(button => {
-  button.addEventListener('click', () => {
-    const effect = button.dataset.effect;
-    extraEffects[effect] = !extraEffects[effect];
-    button.classList.toggle('effect-active', extraEffects[effect]);
-    button.setAttribute('aria-pressed', String(extraEffects[effect]));
-    const names = { snow:'Snow Fall', storm:'Electric Storm', galaxy:'Galaxy Orbit' };
-    const active = Object.keys(extraEffects).filter(key => extraEffects[key]).map(key => names[key]);
-    document.getElementById('effectSectionStatus').textContent = active.length ? active.join(' + ') + ' aktif' : (particlesEnabled ? 'Magic Particles aktif' : 'Pilih efek untuk preview');
-    document.getElementById('particleStatus').textContent = 'Efek aktif: ' + (active.length ? active.join(', ') : 'tidak ada');
-  });
 });
 
 particleSlider.addEventListener('input', event => {
