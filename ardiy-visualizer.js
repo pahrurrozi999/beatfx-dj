@@ -23,7 +23,7 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '1.0.0';
+  const VERSION = '1.1.0';
   const TAU = Math.PI * 2;
   const DEFAULT_COLORS = ['#18dcff', '#8b5cf6', '#ff4fb8', '#eafaff'];
 
@@ -140,16 +140,102 @@
   }
 
   function drawShieldWave(ctx, options) {
-    const { radius, colors } = options;
-    // Two different filled layers create a clear 2D shield/crest profile.
-    drawRadialWave(ctx, { ...options, gap: 3, amplitude: 35, alpha: 0.78, glow: 22, phase: 0, punchScale: 12 });
-    drawRadialWave(ctx, { ...options, gap: 6, amplitude: 21, alpha: 0.54, glow: 13, phase: 0.42, punchScale: 7, lineWidth: 1.15 });
+    const { radius, bands, spectrum, time } = options;
+    // Ardiy Team-style 2D shield: dark solid scalloped body, six broad peaks,
+    // crisp white rim and a cyan halo. The center photo is drawn by index.html.
+    const tune = options.tune || { punch: 1.55, snapBack: 1.0, mode: 'bass-snap' };
+    const bass = readBand(bands, 'bass');
+    const punch = readBand(bands, 'punch');
+    const rawBass = Math.max(0, bass * (1.05 * finite(tune.punch, 1.55)) + punch * (1.18 * finite(tune.punch, 1.55)) - 0.12);
+    const snapGate = Math.pow(Math.min(2.3, rawBass), 0.88 + clamp(finite(tune.snapBack, 1), 0, 1.5) * 0.42);
+    const modeFactor = tune.mode === 'hard-kick' ? 1.28 : (tune.mode === 'elastic-wave' ? 0.94 : 1.04);
+    const wingPunch = Math.min(0.46, snapGate * 0.28 * modeFactor + punch * 0.14);
+    const mid = readBand(bands, 'mid');
+    const baseR = radius * 0.94;
+    const photoR = radius * 0.90;
+    const steps = 200;
+    const t = time * 0.001;
+
+    // Six-peak envelope: rounded upper/lower crowns and strong left/right wings.
+    const envelope = (angle) => {
+      const side = Math.pow(Math.abs(Math.cos(angle)), 3.2);
+      const diagonal = Math.pow(Math.abs(Math.sin(angle * 2)), 2.2) * 0.78;
+      const centerDip = Math.pow(Math.abs(Math.sin(angle)), 4.0) * 0.18;
+      return Math.max(side * 1.05, diagonal) - centerDip * 0.35;
+    };
+
+    const traceShield = (pad, ampMul, fftMul) => {
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const a = (i / steps) * TAU;
+        const env = Math.max(0, envelope(a));
+        const sample = spectrumValue(spectrum, Math.abs(Math.sin(a)), bands);
+        const fftRipple = (sample - 0.22) * fftMul;
+        const fineRipple = Math.sin(a * 18 + t * 2.2) * (0.004 + mid * 0.004);
+        const beatRipple = Math.sin(a * 6 + t * 2.8) * 0.008 * (0.25 + snapGate * 0.35);
+        const r = baseR * (1 + pad + env * (0.10 + wingPunch * ampMul) + fftRipple + fineRipple + beatRipple);
+        const x = Math.cos(a) * r;
+        const y = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+    };
+
+    // Soft cyan halo behind the solid shield.
+    traceShield(0.032, 1.18, 0.010);
+    ctx.fillStyle = 'rgba(56,189,248,0.13)';
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = 16 + wingPunch * 34;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(125,211,252,0.92)';
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Main solid black shield with sharp white outer contour.
+    traceShield(0.006, 0.96, 0.007);
+    ctx.fillStyle = '#03050a';
+    ctx.fill();
+    ctx.strokeStyle = '#f8fdff';
+    ctx.lineWidth = 2.0;
+    ctx.shadowColor = '#7dd3fc';
+    ctx.shadowBlur = 7 + wingPunch * 20;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Inner dark backing keeps the photo boundary clean when no photo is loaded.
     ctx.beginPath();
-    ctx.arc(0, 0, radius + 2, 0, TAU);
-    ctx.strokeStyle = colors[3];
-    ctx.lineWidth = 2;
-    ctx.shadowColor = colors[0];
-    ctx.shadowBlur = 13 + readBand(options.bands, 'punch') * 6;
+    ctx.arc(0, 0, photoR * 1.035, 0, TAU);
+    ctx.fillStyle = '#020308';
+    ctx.fill();
+
+    // Eight small inward-facing notches, matching the reference emblem edge.
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * TAU + Math.PI / 8;
+      const notchLength = photoR * 0.075;
+      const spread = photoR * 0.068;
+      ctx.save();
+      ctx.rotate(a);
+      ctx.beginPath();
+      ctx.moveTo(photoR * 1.025, -spread);
+      ctx.lineTo(photoR * 1.025 - notchLength, 0);
+      ctx.lineTo(photoR * 1.025, spread);
+      ctx.closePath();
+      ctx.fillStyle = '#03050a';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(224,242,254,0.88)';
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Photo-side rim is drawn again by index.html after clipping the photo.
+    ctx.beginPath();
+    ctx.arc(0, 0, photoR * 1.018, 0, TAU);
+    ctx.strokeStyle = 'rgba(255,255,255,0.88)';
+    ctx.lineWidth = 1.8;
+    ctx.shadowColor = '#38bdf8';
+    ctx.shadowBlur = 7 + wingPunch * 12;
     ctx.stroke();
     ctx.shadowBlur = 0;
   }
