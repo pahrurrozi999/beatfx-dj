@@ -2346,14 +2346,21 @@ function draw() {
       // The photo is drawn afterward at the original activeR, so its size stays fixed.
       window.ArdiyVisualizer2D.draw(ctx, {
         preset: ardiyPresetMap[visualizerTemplate],
-        radius: activeR,
+        radius: photoRadius,
         bands: { bass: bands.bass, mid: bands.mid, treble: bands.treble, punch: vivuPunch },
         spectrum: values,
         time: now,
         accent: accent,
+        tune: window.__beatfxBeatTune || { punch: 1.55, snapBack: 1.0, mode: 'bass-snap' },
         colors: [accent, '#38bdf8', '#f472b6', '#eafaff']
       });
-      drawCenterPhotoClipped(activeR);
+      // The new 2D presets keep the center photo fixed; only the shield/wave moves.
+      drawCenterPhotoClipped(photoRadius * 0.90);
+      ctx.beginPath();
+      ctx.arc(0, 0, photoRadius * 0.90 * 1.018, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+      ctx.lineWidth = 1.7;
+      ctx.stroke();
     } else if (visualizerTemplate === 'vivu-rk-crest') {
       drawVivuRkStyle(activeR * 0.78, 'crest');
     } else if (visualizerTemplate === 'vivu-rk-pulse') {
