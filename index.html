@@ -1071,6 +1071,11 @@ button{cursor:pointer}
   <button class="viz-template" data-viz-shape="circle" data-viz-template="vivu-prism-butterfly" type="button"><strong>Vivu Prism Butterfly</strong><small>Sayap kupu-kupu atas + pita</small></button>
   <button class="viz-template" data-viz-shape="circle" data-viz-template="vivu-liquid-neon" type="button"><strong>Vivu Liquid Neon</strong><small>Blob padat 2 lapis (Aksen + Putih)</small></button>
   <button class="viz-template" data-viz-shape="circle" data-viz-template="vivu-soft-glow" type="button"><strong>Vivu Soft Glow</strong><small>Sayap malaikat lebar + ekor bawah</small></button>
+  <button class="viz-template" data-viz-shape="circle" data-viz-template="ardiy-2d-shield-wave" type="button"><strong>Ardiy Shield Wave 2D</strong><small>Gelombang padat simetris mengelilingi foto</small></button>
+  <button class="viz-template" data-viz-shape="circle" data-viz-template="ardiy-2d-mirror-wing" type="button"><strong>Ardiy Mirror Wing 2D</strong><small>Sayap spektrum atas-bawah simetris</small></button>
+  <button class="viz-template" data-viz-shape="circle" data-viz-template="ardiy-2d-radial-bars" type="button"><strong>Ardiy Radial Equalizer 2D</strong><small>Batang equalizer melingkar mengikuti musik</small></button>
+  <button class="viz-template" data-viz-shape="circle" data-viz-template="ardiy-2d-dual-wave" type="button"><strong>Ardiy Dual Wave 2D</strong><small>Dua lapisan gelombang neon</small></button>
+  <button class="viz-template" data-viz-shape="circle" data-viz-template="ardiy-2d-bass-shockwave" type="button"><strong>Ardiy Bass Shockwave 2D</strong><small>Cincin gelombang yang bereaksi pada Bass</small></button>
   <div id="visualizerTemplateStatus">Template aktif: Vivu Tri-Lobe Shield</div>
 </div>
 
@@ -1223,6 +1228,7 @@ button{cursor:pointer}
 </div>
 </div>
 
+<script src="./ardiy-visualizer.js"></script>
 <script>
 const audio = document.getElementById('audio');
 const fileInput = document.getElementById('audioFile');
@@ -2328,7 +2334,27 @@ function draw() {
       }
     };
 
-    if (visualizerTemplate === 'vivu-rk-crest') {
+    const ardiyPresetMap = {
+      'ardiy-2d-shield-wave': 'shield-wave',
+      'ardiy-2d-mirror-wing': 'mirror-wing',
+      'ardiy-2d-radial-bars': 'radial-bars',
+      'ardiy-2d-dual-wave': 'dual-wave',
+      'ardiy-2d-bass-shockwave': 'bass-shockwave'
+    };
+    if (ardiyPresetMap[visualizerTemplate] && window.ArdiyVisualizer2D) {
+      // Additive 2D renderer: reuses the existing analyser data and Bass pulse.
+      // The photo is drawn afterward at the original activeR, so its size stays fixed.
+      window.ArdiyVisualizer2D.draw(ctx, {
+        preset: ardiyPresetMap[visualizerTemplate],
+        radius: activeR,
+        bands: { bass: bands.bass, mid: bands.mid, treble: bands.treble, punch: vivuPunch },
+        spectrum: values,
+        time: now,
+        accent: accent,
+        colors: [accent, '#38bdf8', '#f472b6', '#eafaff']
+      });
+      drawCenterPhotoClipped(activeR);
+    } else if (visualizerTemplate === 'vivu-rk-crest') {
       drawVivuRkStyle(activeR * 0.78, 'crest');
     } else if (visualizerTemplate === 'vivu-rk-pulse') {
       drawVivuRkStyle(activeR * 0.76, 'pulse');
@@ -4242,7 +4268,12 @@ const visualizerTemplateNames = {
   'vivu-rainbow-shield':'Vivu Rainbow Shield',
   'vivu-prism-butterfly':'Vivu Prism Butterfly',
   'vivu-liquid-neon':'Vivu Liquid Neon',
-  'vivu-soft-glow':'Vivu Soft Glow'
+  'vivu-soft-glow':'Vivu Soft Glow',
+  'ardiy-2d-shield-wave':'Ardiy Shield Wave 2D',
+  'ardiy-2d-mirror-wing':'Ardiy Mirror Wing 2D',
+  'ardiy-2d-radial-bars':'Ardiy Radial Equalizer 2D',
+  'ardiy-2d-dual-wave':'Ardiy Dual Wave 2D',
+  'ardiy-2d-bass-shockwave':'Ardiy Bass Shockwave 2D'
 };
 document.querySelectorAll('[data-viz-template]').forEach(btn => {
   btn.addEventListener('click', () => {
