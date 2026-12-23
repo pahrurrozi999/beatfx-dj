@@ -1,5 +1,5 @@
 /* ================================================================
-   BEATFX DJ — ARDIY VISUALIZER 2D v1.0
+   BEATFX DJ — ARDIY VISUALIZER 2D v1.2
    Original 2D audio-reactive visualizer module.
 
    - Does NOT create an AudioContext or analyser.
@@ -23,7 +23,7 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '1.1.0';
+  const VERSION = '1.2.0';
   const TAU = Math.PI * 2;
   const DEFAULT_COLORS = ['#18dcff', '#8b5cf6', '#ff4fb8', '#eafaff'];
 
@@ -140,102 +140,145 @@
   }
 
   function drawShieldWave(ctx, options) {
-    const { radius, bands, spectrum, time } = options;
-    // Ardiy Team-style 2D shield: dark solid scalloped body, six broad peaks,
-    // crisp white rim and a cyan halo. The center photo is drawn by index.html.
-    const tune = options.tune || { punch: 1.55, snapBack: 1.0, mode: 'bass-snap' };
+    const { radius, bands, spectrum, time, colors } = options;
+    const tune = options.tune || { punch: 1.55, snapBack: 1.0, pullBack: 0.35, mode: 'bass-snap' };
     const bass = readBand(bands, 'bass');
-    const punch = readBand(bands, 'punch');
-    const rawBass = Math.max(0, bass * (1.05 * finite(tune.punch, 1.55)) + punch * (1.18 * finite(tune.punch, 1.55)) - 0.12);
-    const snapGate = Math.pow(Math.min(2.3, rawBass), 0.88 + clamp(finite(tune.snapBack, 1), 0, 1.5) * 0.42);
-    const modeFactor = tune.mode === 'hard-kick' ? 1.28 : (tune.mode === 'elastic-wave' ? 0.94 : 1.04);
-    const wingPunch = Math.min(0.46, snapGate * 0.28 * modeFactor + punch * 0.14);
     const mid = readBand(bands, 'mid');
-    const baseR = radius * 0.94;
-    const photoR = radius * 0.90;
-    const steps = 200;
+    const treble = readBand(bands, 'treble');
+    const punch = readBand(bands, 'punch');
+
+    // Keep the original beat detector untouched. The renderer only shapes its existing signal.
+    const rawBass = Math.max(0,
+      bass * (0.95 * finite(tune.punch, 1.55)) +
+      punch * (1.05 * finite(tune.punch, 1.55)) - 0.16
+    );
+    const snapGate = Math.pow(Math.min(2.4, rawBass), 0.92 + clamp(finite(tune.snapBack, 1), 0.3, 2.2) * 0.45);
+    const modeFactor = tune.mode === 'hard-kick' ? 1.24 : (tune.mode === 'elastic-wave' ? 0.94 : 1.0);
+    const kick = clamp(snapGate * 0.62 * modeFactor, 0, 1.15);
+    const pull = clamp(finite(tune.pullBack, 0.35), 0, 1.2) * 0.045 * (1 - Math.min(1, snapGate * 0.9));
+
+    // The reference is a portrait shield/crest, not a circular ring.
+    // X and Y radii are intentionally independent to create the tall silhouette.
+    const rx = radius * finite(options.widthRatio, 0.68);
+    const ry = radius * finite(options.heightRatio, 1.12);
+    const innerRx = rx * 0.91;
+    const innerRy = ry * 0.91;
+    const steps = 240;
     const t = time * 0.001;
 
-    // Six-peak envelope: rounded upper/lower crowns and strong left/right wings.
-    const envelope = (angle) => {
-      const side = Math.pow(Math.abs(Math.cos(angle)), 3.2);
-      const diagonal = Math.pow(Math.abs(Math.sin(angle * 2)), 2.2) * 0.78;
-      const centerDip = Math.pow(Math.abs(Math.sin(angle)), 4.0) * 0.18;
-      return Math.max(side * 1.05, diagonal) - centerDip * 0.35;
+    // Six mirrored shoulders (left/right plus four diagonal wings), with a slight
+    // inward crown at top and bottom. This follows the older v4.71 Avee mirror profile.
+    const envelope = (a) => {
+      const side = Math.pow(Math.abs(Math.cos(a)), 3.2);
+      const diagonal = Math.pow(Math.abs(Math.sin(a * 2)), 2.2) * 0.78;
+      const crownDip = Math.pow(Math.abs(Math.sin(a)), 4.0) * 0.18;
+      return Math.max(0, Math.max(side * 1.05, diagonal) - crownDip * 0.35);
     };
 
-    const traceShield = (pad, ampMul, fftMul) => {
+    const edgeFactor = (a, dynamic, pad) => {
+      const env = envelope(a);
+      const sample = spectrumValue(spectrum, Math.abs(Math.sin(a)), bands);
+      if (!dynamic) return 1 + env * 0.065 + pad;
+
+      // Smooth spectral contour: bass drives the big shoulders, mids/treble add
+      // restrained surface movement so the outline remains clean rather than spiky.
+      const fftWave = (sample - 0.10) * (0.025 + env * 0.035);
+      const midWave = Math.sin(a * 10 + t * 4.2) * (0.002 + mid * 0.006);
+      const trebleWave = Math.sin(a * 24 - t * 8.6) * (0.0015 + treble * 0.005);
+      const lowRipple = Math.sin(a * 6 + t * 2.8) * (0.002 + bass * 0.003);
+      const kickOut = kick * (0.035 + env * 0.19);
+      const crownIndent = Math.pow(Math.abs(Math.sin(a)), 12) * 0.026;
+      return Math.max(0.82, 1 + env * 0.065 + kickOut + fftWave + midWave + trebleWave + lowRipple - pull - crownIndent + pad);
+    };
+
+    const traceShield = (targetRx, targetRy, dynamic, pad = 0) => {
       ctx.beginPath();
       for (let i = 0; i <= steps; i++) {
         const a = (i / steps) * TAU;
-        const env = Math.max(0, envelope(a));
-        const sample = spectrumValue(spectrum, Math.abs(Math.sin(a)), bands);
-        const fftRipple = (sample - 0.22) * fftMul;
-        const fineRipple = Math.sin(a * 18 + t * 2.2) * (0.004 + mid * 0.004);
-        const beatRipple = Math.sin(a * 6 + t * 2.8) * 0.008 * (0.25 + snapGate * 0.35);
-        const r = baseR * (1 + pad + env * (0.10 + wingPunch * ampMul) + fftRipple + fineRipple + beatRipple);
-        const x = Math.cos(a) * r;
-        const y = Math.sin(a) * r;
+        const factor = edgeFactor(a, dynamic, pad);
+        const x = Math.cos(a) * targetRx * factor;
+        const y = Math.sin(a) * targetRy * factor;
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.closePath();
     };
 
-    // Soft cyan halo behind the solid shield.
-    traceShield(0.032, 1.18, 0.010);
-    ctx.fillStyle = 'rgba(56,189,248,0.13)';
-    ctx.shadowColor = '#38bdf8';
-    ctx.shadowBlur = 16 + wingPunch * 34;
+    // 1) Cyan halo follows the live audio contour.
+    traceShield(rx, ry, true, 0.055);
+    ctx.fillStyle = 'rgba(34, 211, 238, 0.15)';
+    ctx.shadowColor = colors[0];
+    ctx.shadowBlur = 18 + kick * 24;
     ctx.fill();
-    ctx.strokeStyle = 'rgba(125,211,252,0.92)';
-    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = 'rgba(125, 211, 252, 0.95)';
+    ctx.lineWidth = 2.5;
     ctx.stroke();
     ctx.shadowBlur = 0;
 
-    // Main solid black shield with sharp white outer contour.
-    traceShield(0.006, 0.96, 0.007);
-    ctx.fillStyle = '#03050a';
-    ctx.fill();
-    ctx.strokeStyle = '#f8fdff';
-    ctx.lineWidth = 2.0;
-    ctx.shadowColor = '#7dd3fc';
-    ctx.shadowBlur = 7 + wingPunch * 20;
-    ctx.stroke();
-    ctx.shadowBlur = 0;
-
-    // Inner dark backing keeps the photo boundary clean when no photo is loaded.
-    ctx.beginPath();
-    ctx.arc(0, 0, photoR * 1.035, 0, TAU);
+    // 2) Main solid shield. The body itself is elongated; no circular center disc.
+    traceShield(rx, ry, true, 0);
     ctx.fillStyle = '#020308';
     ctx.fill();
+    ctx.strokeStyle = '#f8fdff';
+    ctx.lineWidth = 2.2;
+    ctx.shadowColor = '#7dd3fc';
+    ctx.shadowBlur = 7 + kick * 17;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
 
-    // Eight small inward-facing notches, matching the reference emblem edge.
+    // 3) Fixed, portrait shield mask for the user's center photo/logo.
+    // Its dimensions do not react to Bass; only the outer shield contour moves.
+    traceShield(innerRx, innerRy, false, 0);
+    ctx.save();
+    ctx.clip();
+    const photo = options.photo;
+    if (photo && (photo.complete === undefined || photo.complete) &&
+        (photo.naturalWidth || photo.width) > 0 && (photo.naturalHeight || photo.height) > 0) {
+      const iw = photo.naturalWidth || photo.width;
+      const ih = photo.naturalHeight || photo.height;
+      const fit = options.photoFit === 'cover' ? Math.max(innerRx * 1.82 / iw, innerRy * 1.82 / ih)
+                                                : Math.min(innerRx * 1.82 / iw, innerRy * 1.82 / ih);
+      const dw = iw * fit;
+      const dh = ih * fit;
+      ctx.drawImage(photo, -dw / 2, -dh / 2, dw, dh);
+    }
+    ctx.restore();
+
+    // 4) Subtle fixed inner edge keeps the uploaded image framed without a round ring.
+    traceShield(innerRx * 0.985, innerRy * 0.985, false, 0);
+    ctx.strokeStyle = 'rgba(224, 242, 254, 0.52)';
+    ctx.lineWidth = 1.25;
+    ctx.stroke();
+
+    // 5) Eight small inward-pointing crest teeth, matching the reference emblem.
     for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * TAU + Math.PI / 8;
-      const notchLength = photoR * 0.075;
-      const spread = photoR * 0.068;
-      ctx.save();
-      ctx.rotate(a);
+      const a = -Math.PI / 2 + (i / 8) * TAU;
+      const bx = Math.cos(a) * innerRx * 0.985;
+      const by = Math.sin(a) * innerRy * 0.985;
+      let nx = Math.cos(a) / Math.max(1, innerRx);
+      let ny = Math.sin(a) / Math.max(1, innerRy);
+      const nl = Math.hypot(nx, ny) || 1;
+      nx /= nl; ny /= nl;
+      const tx = -ny, ty = nx;
+      const len = radius * 0.085;
+      const spread = radius * 0.052;
       ctx.beginPath();
-      ctx.moveTo(photoR * 1.025, -spread);
-      ctx.lineTo(photoR * 1.025 - notchLength, 0);
-      ctx.lineTo(photoR * 1.025, spread);
+      ctx.moveTo(bx + tx * spread, by + ty * spread);
+      ctx.lineTo(bx - nx * len, by - ny * len);
+      ctx.lineTo(bx - tx * spread, by - ty * spread);
       ctx.closePath();
-      ctx.fillStyle = '#03050a';
+      ctx.fillStyle = 'rgba(2, 4, 9, 0.92)';
       ctx.fill();
-      ctx.strokeStyle = 'rgba(224,242,254,0.88)';
-      ctx.lineWidth = 1.1;
+      ctx.strokeStyle = 'rgba(248, 253, 255, 0.92)';
+      ctx.lineWidth = 1.15;
       ctx.stroke();
-      ctx.restore();
     }
 
-    // Photo-side rim is drawn again by index.html after clipping the photo.
-    ctx.beginPath();
-    ctx.arc(0, 0, photoR * 1.018, 0, TAU);
-    ctx.strokeStyle = 'rgba(255,255,255,0.88)';
-    ctx.lineWidth = 1.8;
+    // 6) Secondary outer contour is drawn last for a crisp white/cyan edge.
+    traceShield(rx, ry, true, 0.012);
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.5;
     ctx.shadowColor = '#38bdf8';
-    ctx.shadowBlur = 7 + wingPunch * 12;
+    ctx.shadowBlur = 5 + kick * 12;
     ctx.stroke();
     ctx.shadowBlur = 0;
   }
